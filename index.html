@@ -1370,6 +1370,20 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
 @media (prefers-reduced-motion:reduce){#hov{transition:none}}
 @media (hover:none){#hov{display:none}}
 .mob #hov{display:none}
+
+/* v2.64: ajustes FX (delay / reverb / directo) plegables */
+.fx .fxx{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.fx .fxx .fxt{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;padding:5px 8px;font:300 .56rem var(--f-act);letter-spacing:.12em;text-transform:uppercase}
+.fx .fxx .fxt .rch{width:12px;height:12px;transition:transform .15s}
+.fx .fxx.open .fxt .rch{transform:rotate(180deg)}
+.fx .fxx:not(.open)>:not(.fxt){display:none!important}
+.fx .fxg{display:flex;flex-direction:column;gap:4px;padding:6px 8px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.25)}
+.fx .fxh{font:500 .6rem "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--on)}
+.fx .fxr{display:grid;grid-template-columns:70px minmax(0,1fr) 58px;align-items:center;gap:8px}
+.fx .fxr label{font:300 .56rem var(--f-act);letter-spacing:.1em;text-transform:uppercase;color:var(--mut,#9a9aa2);white-space:nowrap}
+.fx .fxr b{text-align:right;font:300 .62rem var(--f-txt);color:#3dff7a;white-space:nowrap}
+.fx .fxb{display:flex;gap:6px;padding-top:2px}
+.fx .fxb button{min-width:0;padding:4px 10px;font-size:.58rem;flex:0 0 auto}
 </style>
 </head>
 <body class="booting">
@@ -1397,6 +1411,26 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
           <button id="rvb" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10" opacity=".55"/></svg>Reverb</button>
           <input id="rev" type="range" min="0" max="100" step="1" value="0" aria-label="Cantidad de reverb">
           <span class="num"><input id="rnum" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" aria-label="Reverb en porcentaje (escribir valor exacto)"><i>%</i></span>
+          <div class="fxx" id="fxx">
+            <button type="button" class="fxt" id="fxtog" aria-expanded="false" aria-controls="fxx" title="Ajustes finos del delay y la reverb: feedback, mezcla, tono, pre-delay, decay, tamaño y damping"><span>Ajustes FX · delay y reverb</span><svg class="ic rch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="fxg"><span class="fxh">Delay</span>
+            <div class="fxr" title="Mezcla (wet) del delay: cuánto se escuchan los ecos frente a la señal directa. Doble clic: valor de fábrica."><label for="fdmx">Mezcla</label><input id="fdmx" type="range" min="0" max="100" step="1" value="65" aria-label="Mezcla"><b id="fdmxv"></b></div>
+            <div class="fxr" title="Repeticiones: 0 = un solo eco, alto = muchos rebotes. Doble clic: valor de fábrica."><label for="fdfb">Feedback</label><input id="fdfb" type="range" min="0" max="90" step="1" value="50" aria-label="Feedback"><b id="fdfbv"></b></div>
+            <div class="fxr" title="Tono de los ecos: a la izquierda oscuros (como cinta), a la derecha brillantes. Doble clic: valor de fábrica."><label for="fdtn">Tono</label><input id="fdtn" type="range" min="0" max="100" step="1" value="61" aria-label="Tono"><b id="fdtnv"></b></div>
+            <div class="fxr" title="Ping-pong: 0 = los ecos suenan al centro, 100 = rebotan de izquierda a derecha. Doble clic: valor de fábrica."><label for="fdsp">Estéreo</label><input id="fdsp" type="range" min="0" max="100" step="1" value="100" aria-label="Estéreo"><b id="fdspv"></b></div>
+            <div class="fxb"><button type="button" id="fxtap" title="TAP: tocá al ritmo que querés y el delay toma ese tiempo (entre 20 y 800 ms) y se enciende">TAP tempo</button></div>
+            </div>
+            <div class="fxg"><span class="fxh">Reverb</span>
+            <div class="fxr" title="Pre-delay: milisegundos antes de que arranque la reverb. Sirve para que la voz quede clara y para compensar la latencia. Doble clic: valor de fábrica."><label for="frpr">Pre-delay</label><input id="frpr" type="range" min="0" max="250" step="1" value="0" aria-label="Pre-delay"><b id="frprv"></b></div>
+            <div class="fxr" title="Decay: cuánto dura la cola de la reverb (de 0,3 a 8 s). Doble clic: valor de fábrica."><label for="frdc">Decay</label><input id="frdc" type="range" min="3" max="80" step="1" value="22" aria-label="Decay"><b id="frdcv"></b></div>
+            <div class="fxr" title="Tamaño de la sala: a más tamaño la reverb entra más lenta y suave. Doble clic: valor de fábrica."><label for="frsz">Tamaño</label><input id="frsz" type="range" min="0" max="100" step="1" value="30" aria-label="Tamaño"><b id="frszv"></b></div>
+            <div class="fxr" title="Damping: apaga los agudos de la cola (sala con cortinas). Doble clic: valor de fábrica."><label for="frdm">Damping</label><input id="frdm" type="range" min="0" max="100" step="1" value="35" aria-label="Damping"><b id="frdmv"></b></div>
+            </div>
+            <div class="fxg"><span class="fxh">Entrada en vivo</span>
+            <div class="fxr" title="Directo (dry): nivel de la voz sin efecto en Live audio FX. Bajalo si la latencia hace que te escuches doble; la mezcla de delay y reverb no cambia. No afecta a la botonera ni a las listas. Doble clic: valor de fábrica."><label for="fdry">Directo</label><input id="fdry" type="range" min="0" max="100" step="1" value="100" aria-label="Directo"><b id="fdryv"></b></div>
+            <div class="fxb"><button type="button" id="fxrst" title="Vuelve todos los ajustes de delay, reverb y directo a los valores de fábrica">Restablecer</button></div>
+            </div>
+          </div>
           <button id="mic" aria-pressed="false" title="Live audio FX: la entrada de la placa suena con delay y reverb. Arranca en MUTE para regular el nivel. Usá auriculares."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>Live audio FX</button>
           <div class="micr" id="micr">
             <button type="button" id="reclive" class="recb" title="REC LIVE: graba SOLO lo que entra por la entrada de línea elegida abajo (nunca el micrófono de la compu). No incluye botonera, lista, editor ni YouTube: es la cinta testigo."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M3 9v6M6 6v12M18 6v12M21 9v6"/></svg><span>REC LIVE</span></button>
@@ -1552,7 +1586,7 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.63 · 20 nov 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.63</span></footer>
+<footer id="sig" title="Versión 2.64 · 2 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.64</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1676,31 +1710,71 @@ busPad.connect(ctx.destination);busPl.connect(ctx.destination);busEd.connect(ctx
 const lp=()=>{const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=3200;return f};
 const gn=v=>{const g=ctx.createGain();g.gain.value=v;return g};
 const pan=v=>{if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=v;return p}return ctx.createGain()};
-const REVBUF=(function(){const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
-  for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<len;i++){y+=((Math.random()*2-1)-y)*.45;d[i]=y*Math.pow(1-i/len,2.8)}}
-  return b})();
-function mkFx(out){ // delay estéreo (ping-pong) + reverb, con salida propia
-  const o={dry:ctx.createGain(),dlyIn:ctx.createGain(),wet:ctx.createGain(),revSend:ctx.createGain(),reverb:ctx.createConvolver(),dL:ctx.createDelay(1),dR:ctx.createDelay(1)};
+// reverb: respuesta al impulso generada con ruido fijo (siempre suena igual) y moldeada por decay / tamaño / damping
+const REVN=(function(){const len=Math.floor(ctx.sampleRate*8.5),n=[new Float32Array(len),new Float32Array(len)];n.forEach(d=>{for(let i=0;i<len;i++)d[i]=Math.random()*2-1});return n})();
+function mkIR(dec,size,damp){ // dec en segundos (tiempo hasta -60 dB), size/damp 0-100
+  const sr=ctx.sampleRate,len=Math.max(1024,Math.min(REVN[0].length,Math.floor(sr*dec*1.15))),b=ctx.createBuffer(2,len,sr);
+  const att=Math.max(1,Math.floor(sr*(.002+size/100*.09))),a=.05+.95*Math.pow(1-damp/100,2),k=6.9/(dec*sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c),n=REVN[c];let y=0;
+    for(let i=0;i<len;i++){y+=(n[i]-y)*a;const env=Math.exp(-k*i)*(i<att?i/att:1),fade=i>len*.9?(len-i)/(len*.1):1;d[i]=y*env*fade}}
+  // normaliza para que el nivel no cambie al mover decay / damping
+  let e=0;for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)e+=d[i]*d[i]}
+  const g=.035/Math.sqrt(e/(2*len)+1e-12)*Math.sqrt(Math.min(1,.6/Math.max(.3,dec*.35)+.55));
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]*=g}
+  return b}
+function mkFx(out){ // delay estéreo (ping-pong) + reverb con pre-delay, con salida propia
+  const o={dry:ctx.createGain(),dlyIn:ctx.createGain(),wet:ctx.createGain(),revSend:ctx.createGain(),reverb:ctx.createConvolver(),dL:ctx.createDelay(1),dR:ctx.createDelay(1),pre:ctx.createDelay(.5)};
   o.dlyIn.channelCount=1;o.dlyIn.channelCountMode="explicit"; // el delay recibe mono para poder mandar cada rebote a un lado
-  const pL=pan(-1),pR=pan(1),l1=lp(),l2=lp(),f1=gn(.5),f2=gn(.5); // .5 = cada rebote suena a la mitad y se va apagando
+  const pL=pan(-1),pR=pan(1),l1=lp(),l2=lp(),f1=gn(.5),f2=gn(.5); // f = feedback: cada rebote suena a esa proporción y se va apagando
+  o.pL=pL;o.pR=pR;o.l1=l1;o.l2=l2;o.f1=f1;o.f2=f2;
   o.dlyIn.connect(o.dL);o.dL.connect(pL);pL.connect(o.wet);
   o.dL.connect(l1);l1.connect(f1);f1.connect(o.dR);o.dR.connect(pR);pR.connect(o.wet);
   o.dR.connect(l2);l2.connect(f2);f2.connect(o.dL);
   o.wet.gain.value=0;o.wet.connect(out);o.dry.connect(out);
-  o.reverb.buffer=REVBUF;o.revSend.gain.value=0;o.revSend.connect(o.reverb);o.reverb.connect(out);return o}
+  o.reverb.buffer=REVBUF;o.revSend.gain.value=0;o.revSend.connect(o.pre);o.pre.connect(o.reverb);o.reverb.connect(out);return o}
+const FXD={on:false,ms:120,rev:30,revOn:false,dFb:50,dMix:65,dTone:61,dSpr:100,rPre:0,rDec:22,rSize:30,rDamp:35,live:100}; // valores de fábrica (suenan como antes)
+let REVBUF=mkIR(2.2,30,35);
 const FXP=mkFx(busPad),FXL=mkFx(busPl),{dry,dlyIn,wet,revSend,reverb,dL,dR}=FXP;var PLFX=[FXL]; // una cadena de efectos por lista
-let fx={on:false,ms:120,rev:30,revOn:false};
-try{const f=JSON.parse(localStorage.getItem("botonera_fx")||"null");if(f&&typeof f.ms==="number")fx={on:!!f.on,ms:Math.min(800,Math.max(0,f.ms)),rev:+f.rev>0?Math.min(100,+f.rev):30,revOn:f.revOn===undefined?+f.rev>0:!!f.revOn}}catch(e){}
+let fx=Object.assign({},FXD);
+try{const f=JSON.parse(localStorage.getItem("botonera_fx")||"null");if(f&&typeof f.ms==="number"){
+  const c=(v,lo,hi,d)=>{v=+v;return isFinite(v)&&v>=lo?Math.min(hi,v):d};
+  fx={on:!!f.on,ms:Math.min(800,Math.max(0,f.ms)),rev:+f.rev>0?Math.min(100,+f.rev):30,revOn:f.revOn===undefined?+f.rev>0:!!f.revOn,
+    dFb:c(f.dFb,0,90,FXD.dFb),dMix:c(f.dMix,0,100,FXD.dMix),dTone:c(f.dTone,0,100,FXD.dTone),dSpr:c(f.dSpr,0,100,FXD.dSpr),
+    rPre:c(f.rPre,0,250,FXD.rPre),rDec:c(f.rDec,3,80,FXD.rDec),rSize:c(f.rSize,0,100,FXD.rSize),rDamp:c(f.rDamp,0,100,FXD.rDamp),live:c(f.live,0,100,FXD.live)}}}catch(e){}
+const toneHz=v=>Math.round(400*Math.pow(30,v/100)); // 400 Hz (oscuro) a 12 kHz (brillante)
+// el directo de la voz en vivo tiene su propio nivel (la botonera y la lista no se tocan)
+const liveDry=ctx.createGain();liveDry.gain.value=1;
+let irKey="",irTimer=0;
+function rebuildIR(){const key=fx.rDec+"|"+fx.rSize+"|"+fx.rDamp;if(key===irKey)return;irKey=key;
+  const b=mkIR(fx.rDec/10,fx.rSize,fx.rDamp);REVBUF=b;[FXP].concat(PLFX).forEach(F=>{try{F.reverb.buffer=b}catch(e){}})}
 function applyFx(){
-  const t=ctx.currentTime;
-  [FXP].concat(PLFX).forEach(F=>{F.wet.gain.setTargetAtTime(fx.on?0.65:0,t,.01);
+  const t=ctx.currentTime,hz=toneHz(fx.dTone),fb=fx.dFb/100,sp=fx.dSpr/100;
+  [FXP].concat(PLFX).forEach(F=>{F.wet.gain.setTargetAtTime(fx.on?fx.dMix/100:0,t,.01);
   F.dL.delayTime.setTargetAtTime(fx.ms/1000,t,.02);F.dR.delayTime.setTargetAtTime(fx.ms/1000,t,.02);
+  F.f1.gain.setTargetAtTime(fb,t,.02);F.f2.gain.setTargetAtTime(fb,t,.02);F.l1.frequency.setTargetAtTime(hz,t,.02);F.l2.frequency.setTargetAtTime(hz,t,.02);
+  if(F.pL.pan){F.pL.pan.setTargetAtTime(-sp,t,.02);F.pR.pan.setTargetAtTime(sp,t,.02)}
+  F.pre.delayTime.setTargetAtTime(fx.rPre/1000,t,.02);
   F.revSend.gain.setTargetAtTime(fx.revOn?fx.rev/100*0.9:0,t,.02)});
+  liveDry.gain.setTargetAtTime(fx.live/100,t,.02);
+  clearTimeout(irTimer);irTimer=setTimeout(rebuildIR,irKey?140:0);
   $("rvb").classList.toggle("active",fx.revOn);$("rvb").setAttribute("aria-pressed",fx.revOn);$("dly").classList.toggle("active",fx.on);$("dly").setAttribute("aria-pressed",fx.on);
   $("dms").value=fx.ms;if(document.activeElement!==$("dnum"))$("dnum").value=fx.ms;
   $("rev").value=fx.rev;if(document.activeElement!==$("rnum"))$("rnum").value=fx.rev;
+  FXS.forEach(([id,k,fmt])=>{const e=$(id);if(!e)return;e.value=fx[k];const v=$(id+"v");if(v)v.textContent=fmt(fx[k]);if(typeof rngPaint==="function")rngPaint(e)});
+  [$("dms"),$("rev")].forEach(e=>{if(typeof rngPaint==="function")rngPaint(e)});
   try{localStorage.setItem("botonera_fx",JSON.stringify(fx))}catch(e){}
 }
+// deslizadores del panel «Ajustes FX»: [id, clave, formato del valor]
+const FXS=[["fdfb","dFb",v=>v+"%"],["fdmx","dMix",v=>v+"%"],["fdtn","dTone",v=>{const h=toneHz(v);return h>=1000?(h/1000).toFixed(1)+" kHz":h+" Hz"}],["fdsp","dSpr",v=>v+"%"],
+  ["frpr","rPre",v=>v+" ms"],["frdc","rDec",v=>(v/10).toFixed(1)+" s"],["frsz","rSize",v=>v+"%"],["frdm","rDamp",v=>v+"%"],["fdry","live",v=>v+"%"]];
+FXS.forEach(([id,k])=>{const e=$(id);if(!e)return;e.addEventListener("input",()=>{fx[k]=+e.value;applyFx()});e.addEventListener("dblclick",()=>{fx[k]=FXD[k];applyFx()})});
+$("fxrst")&&$("fxrst").addEventListener("click",()=>{const keep={on:fx.on,revOn:fx.revOn};fx=Object.assign({},FXD,keep);applyFx()});
+{let taps=[];$("fxtap")&&$("fxtap").addEventListener("click",()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>5)taps.shift();
+  if(taps.length>1){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);fx.ms=Math.round(Math.min(800,Math.max(20,d)));fx.on=true;applyFx()}})}
+// plegable
+{const x=$("fxx"),b=$("fxtog");if(x&&b){let o=false;try{o=localStorage.getItem("botonera_fxopen")==="1"}catch(e){}
+  const ap=()=>{x.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+  b.addEventListener("click",()=>{o=!o;try{localStorage.setItem("botonera_fxopen",o?"1":"0")}catch(e){}ap()});ap()}}
 $("dly").addEventListener("click",()=>{fx.on=!fx.on;applyFx()});
 $("rvb").addEventListener("click",()=>{fx.revOn=!fx.revOn;applyFx()});
 $("dms").addEventListener("input",e=>{fx.ms=+e.target.value;applyFx()});
@@ -1730,7 +1804,7 @@ const inGain=ctx.createGain(),monGain=ctx.createGain(),an=ctx.createAnalyser(),r
 an.fftSize=2048;mute.gain.value=0;monGain.gain.value=0;
 inGain.connect(an);an.connect(mute);mute.connect(ctx.destination);
 inGain.connect(recDest);
-inGain.connect(monGain);monGain.connect(dry);monGain.connect(dlyIn);monGain.connect(revSend);
+inGain.connect(monGain);monGain.connect(liveDry);liveDry.connect(dry);monGain.connect(dlyIn);monGain.connect(revSend);
 function applyGain(){
   inGain.gain.setTargetAtTime(Math.pow(10,mic.gainDb/20),ctx.currentTime,.01);
   $("gain").value=mic.gainDb;$("gval").textContent=(mic.gainDb>0?"+":"")+mic.gainDb+" dB";
@@ -5579,6 +5653,12 @@ if(MIDI.ok){let on="0";try{on=localStorage.getItem(MK_ON)||"0"}catch(e){}
   if(on==="1"){const go=()=>midiEnable(true);
     if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"midi"}).then(p=>{if(p.state==="granted")go()}).catch(()=>{});else go()}}
 (function(){const D={"NUEVO":"NEW","Limpiar audio":"Clean audio","Escuchando: limpio":"Listening: clean","Escuchando: original":"Listening: original","Bajar ruido de fondo":"Reduce background noise","Quitar zumbido y graves":"Remove hum and rumble","Realzar la voz":"Enhance the voice","Dejar solo la voz (IA)":"Keep only the voice (AI)","Ruido a sacar":"Noise to remove","Crear audio nuevo":"Create new audio","Un botón por pista":"One button per track","Voz y música":"Voice and music","Separar pistas":"Separate tracks","MIDI apagado":"MIDI off","Activar MIDI":"Turn MIDI on","pide permiso":"asks permission","Última señal":"Last signal","ninguna todavía":"none yet","Asignar a un botón":"Assign to a button","clic derecho → letra":"right-click → key","Parar todo":"Stop all","Parar el más antiguo":"Stop the oldest","asignar":"assign","Borrar asignaciones":"Clear assignments","Apagar MIDI":"Turn MIDI off","Por qué no está":"Why it is not available","No disponible en este navegador":"Not available in this browser","Quitar MIDI":"Remove MIDI","Activar MIDI para usar un controlador":"Turn MIDI on to use a controller","MIDI: usar un controlador con pads o botones físicos para disparar la botonera":"MIDI: use a controller with physical pads or buttons to trigger the soundboard"};
+  if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
+/* v2.64 · ayuda (manual + F.A.Q.): F1 la abre */
+document.addEventListener("keydown",e=>{if(e.key==="F1"&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.open("ayuda.html","_blank","noopener")}});
+(function(){const D={"? Ayuda":"? Help","Ayuda: manual de usuario y preguntas frecuentes (F1)":"Help: user manual and FAQ (F1)"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
+/* v2.64 · ajustes FX */
+(function(){const D={"Ajustes FX · delay y reverb": "FX settings · delay & reverb", "Mezcla": "Mix", "Feedback": "Feedback", "Tono": "Tone", "Estéreo": "Stereo", "TAP tempo": "TAP tempo", "Pre-delay": "Pre-delay", "Decay": "Decay", "Tamaño": "Size", "Damping": "Damping", "Entrada en vivo": "Live input", "Directo": "Direct", "Restablecer": "Reset", "Ajustes finos del delay y la reverb: feedback, mezcla, tono, pre-delay, decay, tamaño y damping": "Fine delay and reverb settings: feedback, mix, tone, pre-delay, decay, size and damping", "Mezcla (wet) del delay: cuánto se escuchan los ecos frente a la señal directa. Doble clic: valor de fábrica.": "Delay mix (wet): how loud the echoes are against the direct signal. Double-click: factory value.", "Repeticiones: 0 = un solo eco, alto = muchos rebotes. Doble clic: valor de fábrica.": "Repeats: 0 = a single echo, high = many bounces. Double-click: factory value.", "Tono de los ecos: a la izquierda oscuros (como cinta), a la derecha brillantes. Doble clic: valor de fábrica.": "Echo tone: left = dark (tape-like), right = bright. Double-click: factory value.", "Ping-pong: 0 = los ecos suenan al centro, 100 = rebotan de izquierda a derecha. Doble clic: valor de fábrica.": "Ping-pong: 0 = echoes in the center, 100 = bounce left to right. Double-click: factory value.", "TAP: tocá al ritmo que querés y el delay toma ese tiempo (entre 20 y 800 ms) y se enciende": "TAP: tap the rhythm you want and the delay takes that time (20 to 800 ms) and turns on", "Pre-delay: milisegundos antes de que arranque la reverb. Sirve para que la voz quede clara y para compensar la latencia. Doble clic: valor de fábrica.": "Pre-delay: milliseconds before the reverb starts. Keeps the voice clear and helps with latency. Double-click: factory value.", "Decay: cuánto dura la cola de la reverb (de 0,3 a 8 s). Doble clic: valor de fábrica.": "Decay: how long the reverb tail lasts (0.3 to 8 s). Double-click: factory value.", "Tamaño de la sala: a más tamaño la reverb entra más lenta y suave. Doble clic: valor de fábrica.": "Room size: the bigger, the slower and softer the reverb builds. Double-click: factory value.", "Damping: apaga los agudos de la cola (sala con cortinas). Doble clic: valor de fábrica.": "Damping: darkens the tail's highs (curtained room). Double-click: factory value.", "Directo (dry): nivel de la voz sin efecto en Live audio FX. Bajalo si la latencia hace que te escuches doble; la mezcla de delay y reverb no cambia. No afecta a la botonera ni a las listas. Doble clic: valor de fábrica.": "Direct (dry): level of the unprocessed voice in Live audio FX. Lower it if latency makes you hear yourself twice; delay and reverb mix stay the same. Does not affect the soundboard or lists. Double-click: factory value.", "Vuelve todos los ajustes de delay, reverb y directo a los valores de fábrica": "Resets all delay, reverb and direct settings to factory values"};
   if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 </script>
 </body>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botonera al aire · Manual y F.A.Q.</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#141418;--line:rgba(255,255,255,.12);--tx:#f4f4f6;--mut:#a0a0a8;--on:#e8232a;--ok:#3dff7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#ff6a70}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:rgba(11,11,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top h1{margin:0;font:700 1rem "Space Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header.top h1 span{color:var(--on)}
+header.top .ver{margin-left:auto;font:.75rem ui-monospace,monospace;color:var(--mut)}
+header.top nav{display:flex;gap:6px}
+header.top nav a{padding:6px 12px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+header.top nav a.on{background:#fff;color:#0b0b0d;border-color:#fff}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+aside.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.88rem}
+aside.toc a{display:block;padding:4px 10px;border-left:2px solid var(--line);color:var(--mut);text-decoration:none}
+aside.toc a:hover{color:#fff;border-color:var(--on)}
+aside.toc b{display:block;margin:12px 0 4px;font:600 .68rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--on)}
+main h2{margin:44px 0 8px;padding-top:8px;font:700 1.35rem "Space Mono",ui-monospace,monospace;letter-spacing:.04em;border-top:1px solid var(--line)}
+main h2:first-child{margin-top:0;border-top:0}
+main h3{margin:22px 0 4px;font-size:1.02rem;color:#fff}
+main p,main li{color:#d6d6dc}
+main ul,main ol{padding-left:22px}
+kbd{padding:1px 6px;border:1px solid rgba(255,255,255,.3);border-bottom-width:2px;background:#1b1b20;font:.82em ui-monospace,monospace;color:#fff}
+code{font:.88em ui-monospace,monospace;color:var(--ok)}
+.tip,.warn{margin:12px 0;padding:10px 14px;border-left:3px solid var(--ok);background:rgba(61,255,122,.07)}
+.warn{border-color:var(--on);background:rgba(232,35,42,.09)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}
+th,td{padding:7px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#1a1a1f;font-weight:600}
+details{margin:8px 0;border:1px solid var(--line);background:var(--panel)}
+details summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";display:inline-block;width:1.2em;color:var(--on);font-weight:700}
+details[open] summary::before{content:"−"}
+details div{padding:0 14px 12px}
+#q{width:100%;padding:10px 12px;margin:6px 0 14px;background:#050506;border:1px solid var(--line);color:#fff;font:inherit}
+.rule{margin-top:50px;padding:12px 14px;border:1px dashed var(--line);color:var(--mut);font-size:.85rem}
+.sec[hidden]{display:none}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside.toc{position:static;max-height:none}}
+@media print{header.top,aside.toc,#q{display:none}body{background:#fff;color:#000}main p,main li{color:#000}details{border-color:#999}details>*{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span>●</span> Botonera al aire</h1>
+  <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
+  <span class="ver">Ayuda para la versión 2.64 · 2 dic 2026</span>
+</header>
+
+<div class="wrap">
+<aside class="toc" aria-label="Índice">
+  <b>Manual de usuario</b>
+  <a href="#m-inicio">1. Primeros pasos</a>
+  <a href="#m-botonera">2. La botonera</a>
+  <a href="#m-listas">3. Las listas</a>
+  <a href="#m-editor">4. El editor de audio</a>
+  <a href="#m-fx">5. Live FX (delay y reverb)</a>
+  <a href="#m-rec">6. Grabar: REC LIVE y REC BACK</a>
+  <a href="#m-helper">7. Helper, links y monitor</a>
+  <a href="#m-voz">8. Voz IA</a>
+  <a href="#m-midi">9. MIDI</a>
+  <a href="#m-movil">10. Móvil en vivo</a>
+  <a href="#m-sesion">11. Usuarios, sesiones y Media</a>
+  <a href="#m-cel">12. Versión celular</a>
+  <a href="#m-teclas">13. Atajos de teclado</a>
+  <b>Preguntas frecuentes</b>
+  <a href="#faq">F.A.Q.</a>
+</aside>
+
+<main>
+<section id="manual">
+<h2 id="m-inicio">1. Primeros pasos</h2>
+<p><b>Botonera al aire</b> es una botonera de sonidos para radio y streaming que funciona en el navegador (se recomienda <b>Chrome</b> o Edge en la computadora). Tiene botonera, listas de reproducción, editor de audio, efectos en vivo (delay y reverb), grabación y un <i>helper</i> opcional que baja audios y videos de links y hace las funciones de inteligencia artificial.</p>
+<ol>
+  <li>Entrá a <a href="https://pecallega.github.io/botonera/">pecallega.github.io/botonera</a>.</li>
+  <li>Apretá <b>Cargar audios</b> (o arrastrá archivos MP3, WAV, OGG, M4A o FLAC a cualquier parte de la página). Se crea un botón por cada archivo.</li>
+  <li>Tocá un botón o apretá su letra/número para que suene. <b>Stop</b> corta todo.</li>
+  <li>Elegí tu carpeta <b>Media</b> (menú Media de la barra de arriba) para que los audios y la botonera queden guardados en tu computadora.</li>
+  <li>Elegí la placa de sonido en <b>Salida</b>: la botonera, la lista y el editor pueden salir por placas distintas.</li>
+</ol>
+<div class="tip">Los audios se decodifican en memoria. En el pie de la página se ve cuánta RAM ocupan; con 8 GB de RAM la zona sana llega a unos 1500 MB.</div>
+
+<h2 id="m-botonera">2. La botonera</h2>
+<h3>Cargar y disparar</h3>
+<ul>
+  <li><b>Cargar audios</b>: un botón por archivo. También se puede arrastrar y soltar.</li>
+  <li><b>Letra o número</b>: cada botón puede tener una tecla. Se configura desde el menú del botón o desde el ícono de teclas (☰): tocá <i>Cambiar</i> y apretá la tecla. <kbd>Backspace</kbd> deja el botón sin tecla y <kbd>Esc</kbd> cancela.</li>
+  <li><b>Grabar</b>: graba con el micrófono y crea un botón nuevo con lo grabado.</li>
+</ul>
+<h3>Menú del botón (clic derecho o ícono de engranaje)</h3>
+<table>
+<tr><th>Opción</th><th>Qué hace</th></tr>
+<tr><td>Editar audio</td><td>Abre el audio en el editor.</td></tr>
+<tr><td>Descargar</td><td>Baja el audio como archivo.</td></tr>
+<tr><td>Cambiar nombre</td><td>Cambia el nombre del botón sin perder color, tecla, marcas ni audio.</td></tr>
+<tr><td>Cambiar letra o número</td><td>Asigna la tecla de atajo.</td></tr>
+<tr><td>Agregar como próximo tema</td><td>Pone el audio como siguiente tema de la lista en vivo.</td></tr>
+<tr><td>Agregar al final de la lista</td><td>Lo suma al final de la lista.</td></tr>
+<tr><td>Ocultar botón</td><td>Lo oculta; aparece en «Botones ocultos» del mismo menú para volver a mostrarlo.</td></tr>
+<tr><td>Eliminar botón</td><td>Lo borra de la botonera.</td></tr>
+<tr><td>Color</td><td>Paleta de 30 colores y un color personalizado.</td></tr>
+</table>
+<h3>Selección, orden y marcas</h3>
+<ul>
+  <li>Arrastrá un recuadro sobre la botonera o usá <kbd>Ctrl</kbd>/<kbd>Shift</kbd> + clic para seleccionar varios. Los seleccionados se pueden <b>agregar a la lista</b> (o arrastrar hasta ella) o quitar de la selección.</li>
+  <li>Cada botón tiene un ícono de <b>mover</b>: arrastralo o usá las flechas del teclado para cambiarlo de lugar.</li>
+  <li><b>Acomodar secciones</b>: arrastrá el título de la <i>Botonera</i>, de cada <i>Lista</i> o del <i>Editor</i> para ponerlas de un lado u otro (el editor va arriba o abajo de todo).</li>
+  <li>Las <b>marcas</b> (M, I, O, C) se colocan sobre un botón; al tocar una marca podés cambiar su tipo o eliminarla.</li>
+  <li>Al pasar el mouse sobre la botonera, listas, monitor, helper, FX o editor aparece un resalte claro que indica sobre qué sección estás.</li>
+</ul>
+
+<h2 id="m-listas">3. Las listas</h2>
+<p>La lista reproduce temas en orden. Se pueden tener hasta <b>3 listas</b> (botón <b>+ Lista</b>) y cada una puede salir por su propia placa de sonido y tiene sus propios efectos.</p>
+<ul>
+  <li><b>Agregar audios</b>: botón de la lista, arrastrando archivos o botones, o desde el menú del botón.</li>
+  <li><b>Controles</b>: anterior / stop / siguiente, retroceder o adelantar 1 y 5 segundos. «Anterior» y «Siguiente» funcionan mientras suena y pasan con un fade corto. Con el tema detenido, cada toque en Stop borra su cue más antiguo.</li>
+  <li><b>Play actual</b> (<kbd>Ctrl</kbd>+<kbd>A</kbd>): lleva la lista hasta el tema que suena o el elegido.</li>
+  <li><b>Un solo archivo por vez</b>: al terminar el tema no suena el siguiente; queda listo.</li>
+  <li><b>Guardar / abrir</b>: guarda la lista en el navegador, reemplaza la actual por una guardada, la borra, o la baja/abre como archivo <code>.botolista</code> (incluye los audios).</li>
+  <li><b>Vaciar</b>: quita todos los temas y stops; pide confirmar con un segundo clic.</li>
+</ul>
+
+<h2 id="m-editor">4. El editor de audio</h2>
+<p>Se abre con <i>Editar audio</i> desde el menú de un botón. Muestra la forma de onda (si el archivo es estéreo, canal izquierdo y derecho; si es mono, uno solo). La <b>rueda</b> hace zoom, <kbd>Shift</kbd>+rueda mueve la vista y doble clic selecciona todo. Podés arrastrar la selección (la «manito») hasta la botonera para crear un botón.</p>
+<h3>Edición básica</h3>
+<ul>
+  <li><b>Selección</b>: arrastrá sobre la onda. Copiar <kbd>Ctrl+C</kbd>, cortar <kbd>Ctrl+X</kbd>, pegar <kbd>Ctrl+V</kbd> (en el cursor o reemplazando la selección), borrar <kbd>Supr</kbd>. <b>Deshacer</b> <kbd>Ctrl+Z</kbd> y <b>rehacer</b> <kbd>Ctrl+Y</kbd>.</li>
+  <li><b>Play / pausa</b>: <kbd>Espacio</kbd>. <kbd>Inicio</kbd> y <kbd>Fin</kbd> llevan el cursor al principio o al final.</li>
+  <li><b>Crear botón con la selección</b>: genera un botón nuevo solo con ese fragmento.</li>
+  <li><b>Fade in / Fade out</b> y <b>Comprimir</b> (umbral y ratio; 0 o 1 = sin compresión) se aplican a la selección, o a todo el audio si no hay selección.</li>
+</ul>
+<h3>Guardar</h3>
+<ul>
+  <li><b>Guardar</b> modifica el botón; <b>Guardar como botón nuevo</b> deja el original intacto. Podés escribir un nombre (vacío = se mantiene).</li>
+  <li><b>Descargar</b> baja el audio editado como WAV.</li>
+  <li><b>Agregar como próximo tema / al final de la lista</b> manda el audio tal como está en el editor a la lista en vivo.</li>
+  <li>Mientras hay cambios sin guardar o un proceso en curso, el editor <b>mantiene su archivo</b> y la botonera sigue funcionando en paralelo. Hasta que guardes o descartes, el editor no cambia de audio.</li>
+</ul>
+<h3>Separar pistas</h3>
+<p>Separa voz y música (o hasta 6 instrumentos) para subir o bajar cada pista con faders. Hay modo rápido (en el navegador) y modo con IA (<b>Demucs</b>, requiere el helper): tarda más pero separa mucho mejor y es lo único que sirve con audios mono. Con 4 pistas: voz, batería, bajo y resto; con 6 además guitarra y piano. Podés usar <b>M</b> (mute) y <b>S</b> (solo), y después:</p>
+<ul>
+  <li>crear <b>un botón</b> con la mezcla, o <b>un botón por pista</b> que esté sonando,</li>
+  <li><b>descargar</b> la mezcla (WAV o MP3),</li>
+  <li><b>aplicar al editor</b> (se puede deshacer) o cerrar sin cambios.</li>
+</ul>
+<p>Atajos: voz al mínimo y música al 100 % deja la base para cantar encima; lo inverso deja solo la voz.</p>
+<h3>Limpiar audio</h3>
+<p>Baja el ruido de fondo, saca el zumbido (50/60 Hz) y los graves molestos, y realza la claridad de la voz. Opciones: <i>bajar ruido</i>, <i>quitar zumbido y graves</i>, <i>realzar voz y nivelar</i> y <i>aislar voz con IA</i> (helper). El control de cantidad se puede mover en vivo mientras suena. <b>Comparar</b> alterna entre limpio y original. Después podés crear botón nuevo, descargar o reemplazar el audio del editor. El original no se toca hasta que aplicás el resultado.</p>
+<div class="tip">Mientras la IA trabaja, los controles del editor se ven en gris y se muestran porcentaje y tiempo restante. Al terminar vuelven a color.</div>
+
+<h2 id="m-fx">5. Live FX: delay y reverb</h2>
+<p>El panel <b>FX</b> (a la izquierda de la botonera) aplica delay y reverb a la botonera, a cada lista y a la entrada en vivo.</p>
+<h3>Controles principales</h3>
+<table>
+<tr><th>Control</th><th>Qué hace</th></tr>
+<tr><td><b>Delay</b> (botón)</td><td>Enciende o apaga el eco. Es un delay <b>ping-pong</b> estéreo.</td></tr>
+<tr><td>Deslizador / campo en <b>ms</b></td><td>Tiempo entre ecos (0–800 ms). 80–150 ms = «slapback» rockabilly. Se puede escribir el valor exacto.</td></tr>
+<tr><td><b>Reverb</b> (botón)</td><td>Enciende o apaga la reverb de sala.</td></tr>
+<tr><td>Deslizador / campo en <b>%</b></td><td>Mezcla de la reverb (cuánto se escucha).</td></tr>
+</table>
+<h3>Ajustes FX · delay y reverb (panel plegable)</h3>
+<p>Apretá la barra <b>Ajustes FX · delay y reverb</b> para desplegarlo. Se recuerda abierto o cerrado. Doble clic en cualquier deslizador lo vuelve a su valor de fábrica.</p>
+<table>
+<tr><th>Grupo</th><th>Control</th><th>Rango</th><th>Para qué sirve</th></tr>
+<tr><td rowspan="5">Delay</td><td>Mezcla</td><td>0–100 %</td><td>Volumen de los ecos frente a la señal directa (wet).</td></tr>
+<tr><td>Feedback</td><td>0–90 %</td><td>Cantidad de repeticiones. 0 = un solo eco; alto = muchos rebotes.</td></tr>
+<tr><td>Tono</td><td>400 Hz–12 kHz</td><td>Oscuridad de los ecos: a la izquierda suenan opacos (cinta), a la derecha brillantes.</td></tr>
+<tr><td>Estéreo</td><td>0–100 %</td><td>Apertura del ping-pong: 0 = los ecos suenan al centro; 100 = rebotan de lado a lado.</td></tr>
+<tr><td>TAP tempo</td><td>20–800 ms</td><td>Tocá varias veces al ritmo deseado: toma ese tiempo y enciende el delay (se promedian los últimos toques; pasados 2 s empieza de nuevo).</td></tr>
+<tr><td rowspan="4">Reverb</td><td>Pre-delay</td><td>0–250 ms</td><td>Retrasa el arranque de la reverb. Deja la voz clara y compensa la latencia.</td></tr>
+<tr><td>Decay</td><td>0,3–8 s</td><td>Duración de la cola de la reverb.</td></tr>
+<tr><td>Tamaño</td><td>0–100 %</td><td>Tamaño de sala: más grande = la reverb entra más lenta y suave.</td></tr>
+<tr><td>Damping</td><td>0–100 %</td><td>Apaga los agudos de la cola (sala «con cortinas»).</td></tr>
+<tr><td>Entrada en vivo</td><td>Directo</td><td>0–100 %</td><td>Nivel de la voz <b>sin efecto</b> en Live audio FX. Bajalo si por la latencia te escuchás doble. No afecta a la botonera ni a las listas.</td></tr>
+</table>
+<p><b>Restablecer</b> vuelve todos estos ajustes a los valores de fábrica (no apaga ni enciende Delay y Reverb).</p>
+<div class="tip"><b>Receta para la latencia:</b> bajá <i>Directo</i> y subí un poco el <i>Pre-delay</i> de la reverb. Para un efecto de sala natural en la voz: Decay 1,5–2,5 s, Damping 40–60 %, Mezcla de reverb 20–35 %.</div>
+<p>Cada vez que se mueve <i>Decay</i>, <i>Tamaño</i> o <i>Damping</i> la reverb se recalcula (puede notarse un pequeño corte si suena en ese momento). Todos los ajustes se guardan en el navegador.</p>
+<h3>Live audio FX (entrada de la placa)</h3>
+<ul>
+  <li><b>Live audio FX</b> hace sonar la entrada de la placa con delay y reverb. <b>Arranca en MUTE</b> para regular el nivel: ajustá <b>Nivel</b> (pico objetivo −6 a −3 dB, mirando el VU; aparece CLIP si se pasa) y pulsá <b>ON</b> para emitir.</li>
+  <li><b>Entrada del Live Audio FX</b>: entrada predeterminada, un dispositivo, el reproductor del buscador (sin micrófono) o el audio del sistema/pestaña.</li>
+  <li>Usá <b>auriculares</b>: con parlantes hay acople.</li>
+</ul>
+
+<h2 id="m-rec">6. Grabar: REC LIVE y REC BACK</h2>
+<ul>
+  <li><b>REC LIVE</b>: graba solo lo que entra por la <i>entrada de línea</i> elegida (nunca el micrófono de la compu). No incluye botonera, lista, editor ni YouTube: es la «cinta testigo».</li>
+  <li><b>REC BACK</b>: graba la entrada más todo lo que suene en botonera, lista y editor, <b>sin delay ni reverb</b>. Si suena material protegido (audios, cortinas o mensajes), la grabación queda protegida y no se puede descargar.</li>
+  <li><b>Niveles y grabaciones REC</b> (plegable): entrada de REC LIVE, vúmetros, nivel de cada grabación (doble clic = 0 dB), <i>Probar nivel</i> (enciende la entrada solo para ver el vúmetro, sin grabar) y las últimas grabaciones.</li>
+</ul>
+
+<h2 id="m-helper">7. Helper, links y monitor</h2>
+<p>El <b>helper</b> es un programa pequeño que corre en tu PC (<code>botonera-helper.py</code>). Habilita descargar audio y video de links y las funciones de IA (Demucs, aislar voz). El estado se ve en la barra de arriba («HLP»). Sin helper, el resto de la botonera funciona igual.</p>
+<ul>
+  <li><b>Buscador de links</b>: pegá un link (YouTube, Instagram abierto, etc.) o buscá. Podés pedir <i>solo la imagen (sin sonido)</i> o <i>imagen y sonido</i>. Los videos de más de 4 horas se rechazan.</li>
+  <li><b>Monitor en vivo</b>: un canal siempre en mute para ver el aire o la competencia.</li>
+  <li><b>Pantalla de salida</b>: se elige la pantalla (física o virtual, para OBS / vMix) y la salida de audio del video; <b>Enviar</b> manda el video del reproductor a esa salida.</li>
+</ul>
+<div class="warn">Si el helper dice «sin conexión», verificá que esté abierto en tu PC. Si lo actualizás, reemplazá el archivo y volvé a abrirlo.</div>
+
+<h2 id="m-voz">8. Voz IA</h2>
+<p>Escribí un texto corto en español o inglés (hasta 400 caracteres), elegí idioma y voz (femenina o masculina) y apretá <b>Escuchar</b> (<kbd>Enter</kbd> también). <b>Crear botón</b> guarda esa voz como un botón nuevo.</p>
+
+<h2 id="m-midi">9. MIDI</h2>
+<p>Permite disparar la botonera con un controlador de pads. Botón <b>MIDI</b> de la barra superior (solo Chrome o Edge en la compu; Safari y iPhone no lo soportan). Tocá el botón de aprendizaje, luego un botón de la botonera y por último el pad. Seguí con el siguiente. Para salir, tocá MIDI otra vez o <kbd>Esc</kbd>.</p>
+
+<h2 id="m-movil">10. Móvil en vivo</h2>
+<p>Permite usar un celular como móvil de exterior: video y audio en los dos sentidos mediante VDO.Ninja. Se abre desde el botón <b>Móvil en vivo</b>; se genera un link para el celular. El panel del móvil se ve chico junto al helper y al monitor y puede abrirse en una ventana emergente (pop-up) para enviarlo a otra pantalla. Como fuente de audio se puede elegir el micrófono o el sonido interno de la computadora.</p>
+<div class="tip">En un móvil en vivo se usan auriculares y micrófono, por eso la realimentación no suele ser problema. Si solo querés imagen, silenciá el audio que se envía desde el móvil.</div>
+
+<h2 id="m-sesion">11. Usuarios, sesiones y Media</h2>
+<ul>
+  <li><b>Usuario</b>: cada mail es un escritorio distinto (botonera, listas y ajustes). Se puede crear, cambiar o eliminar.</li>
+  <li><b>Media</b>: elegí una carpeta donde se copian tus audios y se guarda tu botonera.</li>
+  <li><b>Sesión</b>: <i>Guardar</i> baja un archivo con botones, posiciones, colores, teclas, listas y ajustes (no incluye audios; se vuelven a tomar de la carpeta Media). <i>Abrir</i> restaura una sesión guardada. <i>Limpiar</i> deja la botonera y las listas en cero; las cortinas y mensajes de las carpetas siempre se muestran.</li>
+  <li>El idioma (Español / English) se cambia desde el botón de idioma de la barra superior.</li>
+</ul>
+
+<h2 id="m-cel">12. Versión celular</h2>
+<p>Al entrar desde un <b>celular</b> (no tablet) se muestra solo la botonera, con grabación desde el micrófono y carga de audios desde el teléfono. Si necesitás la versión completa, pedí «sitio para ordenador» en el navegador. En celulares se usa un modo liviano (sin desenfoques) para que ande fluido.</p>
+
+<h2 id="m-teclas">13. Atajos de teclado</h2>
+<table>
+<tr><th>Tecla</th><th>Acción</th></tr>
+<tr><td>Letra o número del botón</td><td>Dispara ese sonido</td></tr>
+<tr><td><kbd>Ctrl</kbd>/<kbd>Shift</kbd> + clic</td><td>Selección múltiple</td></tr>
+<tr><td><kbd>Supr</kbd></td><td>Elimina los botones seleccionados (botonera) o la selección (editor)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Play actual de la lista</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Deshacer / rehacer (editor)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>Copiar / cortar / pegar (editor)</td></tr>
+<tr><td><kbd>Espacio</kbd></td><td>Play / pausa en el editor</td></tr>
+<tr><td><kbd>Inicio</kbd> / <kbd>Fin</kbd></td><td>Principio / final en el editor</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Cancela asignación de tecla, sale del modo MIDI o cierra diálogos</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Abre esta ayuda</td></tr>
+</table>
+</section>
+
+<section id="faq">
+<h2>F.A.Q. · Preguntas frecuentes</h2>
+<input id="q" type="search" placeholder="Buscar en las preguntas…" aria-label="Buscar en las preguntas">
+<div id="faqs">
+
+<details><summary>¿Qué navegador tengo que usar?</summary><div>Chrome o Edge en la computadora. MIDI y varias funciones de salida de audio no existen en Safari ni en iPhone.</div></details>
+
+<details><summary>¿Se pierden mis botones si cierro el navegador?</summary><div>La botonera se guarda en el navegador y, si elegiste una carpeta <b>Media</b>, también en tu computadora. Además podés bajar una <b>sesión</b> desde el menú Sesión como respaldo.</div></details>
+
+<details><summary>¿Dónde se guardan mis audios?</summary><div>En el navegador (IndexedDB) y, si la elegiste, en la carpeta Media. Las sesiones guardadas no incluyen audios: se vuelven a tomar de esa carpeta. Las listas guardadas como <code>.botolista</code> sí los incluyen.</div></details>
+
+<details><summary>¿Necesito el helper?</summary><div>No para tocar botones, listas, editor, efectos ni grabar. Sí para bajar audio/video de links y para las funciones de IA (Separar pistas con Demucs, aislar voz).</div></details>
+
+<details><summary>El helper dice «sin conexión»</summary><div>Abrilo en tu PC (<code>iniciar-helper.bat</code>) y dejá la ventana abierta. Si lo actualizaste, reemplazá <code>botonera-helper.py</code> y reabrilo.</div></details>
+
+<details><summary>Quiero bajar un video de Instagram y falla</summary><div>Solo funcionan publicaciones abiertas (públicas). Usá la última versión del helper. Si sigue fallando, probá con otro link para descartar que sea ese contenido en particular.</div></details>
+
+<details><summary>¿Qué hace cada control de la reverb?</summary><div><b>Mezcla</b> (el % de arriba) es cuánto se escucha; <b>Pre-delay</b> retrasa su arranque; <b>Decay</b> es cuánto dura; <b>Tamaño</b> cambia qué tan lenta y suave entra; <b>Damping</b> oscurece la cola. Mirá la tabla del apartado 5 del manual.</div></details>
+
+<details><summary>¿Qué hace cada control del delay?</summary><div><b>Tiempo (ms)</b> separa los ecos; <b>Mezcla</b> es el volumen de los ecos; <b>Feedback</b> cuántas veces se repiten; <b>Tono</b> los hace más oscuros o brillantes; <b>Estéreo</b> abre o cierra el ping-pong; <b>TAP tempo</b> toma el tiempo a mano.</div></details>
+
+<details><summary>Me escucho con retraso (eco) cuando hablo con Live audio FX</summary><div>Es la latencia de la placa y del navegador. Usá auriculares, bajá el control <b>Directo</b> para que no se sume tu voz sin efecto y, en la reverb, subí un poco el <b>Pre-delay</b>. Si usás un micrófono con monitoreo directo en la placa, desactivá ese monitoreo o el del sistema para no escuchar doble.</div></details>
+
+<details><summary>Live audio FX no suena</summary><div>Arranca en <b>MUTE</b> a propósito: ajustá el Nivel con el VU y pulsá <b>ON</b>. Verificá además la entrada elegida en «Entrada del Live Audio FX» y que el navegador tenga permiso de micrófono.</div></details>
+
+<details><summary>¿Por qué los efectos no aparecen en REC BACK?</summary><div>REC BACK graba la mezcla «tal cual suenan los archivos», sin delay ni reverb, para que la grabación sea limpia. Lo que entra por la placa se graba con su nivel.</div></details>
+
+<details><summary>¿Por qué no puedo descargar una grabación de REC BACK?</summary><div>Si durante la grabación sonaron audios, cortinas o mensajes, la grabación queda protegida y no se puede descargar.</div></details>
+
+<details><summary>Cambié el nombre de un botón y quiero conservar todo lo demás</summary><div>Usá <b>Cambiar nombre</b> en el menú del botón: mantiene color, tecla, marcas y audio.</div></details>
+
+<details><summary>¿Cómo pongo más colores a los botones?</summary><div>En el menú del botón, opción <b>Color</b>: hay 30 colores y un selector de color personalizado.</div></details>
+
+<details><summary>Oculté un botón. ¿Cómo lo recupero?</summary><div>Abrí el menú de cualquier botón: en «Botones ocultos» aparece la lista para volver a mostrarlos.</div></details>
+
+<details><summary>Estoy editando un audio y quiero seguir usando la botonera</summary><div>Se puede. Mientras el editor tiene cambios sin guardar o un proceso de IA en marcha, mantiene su archivo y la botonera sigue funcionando en paralelo.</div></details>
+
+<details><summary>Los controles del editor están en gris</summary><div>Hay un proceso de IA corriendo (por ejemplo, separar pistas o limpiar audio). Se ve el porcentaje y el tiempo restante; al terminar vuelven a color.</div></details>
+
+<details><summary>¿Cómo separo la voz de la música?</summary><div>En el editor, <b>Separar pistas</b>. El modo rápido anda en el navegador; el modo IA (Demucs) necesita el helper, tarda más y separa mucho mejor. Después usá los faders o creá botones.</div></details>
+
+<details><summary>¿Cómo dejo la base para cantar encima?</summary><div>En Separar pistas, bajá la voz al mínimo y dejá la música al 100 %. Luego creá un botón o descargá la mezcla.</div></details>
+
+<details><summary>La voz suena metálica o «bajo el agua» al limpiar audio</summary><div>Bajaste demasiado el ruido: reducí la cantidad. Subila de a poco hasta que moleste el ruido y no se note el efecto en la voz.</div></details>
+
+<details><summary>¿Cómo uso un controlador MIDI?</summary><div>Botón <b>MIDI</b>, tocá un botón de la botonera y después el pad. Requiere Chrome o Edge.</div></details>
+
+<details><summary>¿Cómo mando el video a otra pantalla (OBS/vMix)?</summary><div>Elegí la pantalla de salida (física o virtual) y la salida de audio en el panel del helper y apretá <b>Enviar</b>. Para el móvil en vivo podés abrir el panel en una ventana emergente.</div></details>
+
+<details><summary>Desde el celular solo veo la botonera</summary><div>Es a propósito. Con el celular podés grabar con el micrófono y cargar audios. Para la versión completa pedí «sitio para ordenador» en el navegador.</div></details>
+
+<details><summary>La app se ve cortada o muy grande en mi pantalla</summary><div>Probá con el zoom del navegador (<kbd>Ctrl</kbd> + <kbd>−</kbd>) entre 80 % y 100 %. Estamos trabajando para que todas las secciones se adapten solas a cada resolución.</div></details>
+
+<details><summary>¿Qué significa el número de MB que aparece abajo?</summary><div>La memoria que ocupan los audios decodificados. En una computadora de 8 GB conviene mantenerse por debajo de unos 1500 MB.</div></details>
+
+<details><summary>¿Cómo cambio el idioma?</summary><div>Botón de idioma en la barra superior: Español / English.</div></details>
+
+</div>
+</section>
+
+<p class="rule">Regla de mantenimiento: cada vez que se agrega o cambia algo en la Botonera al aire, este manual y la F.A.Q. se actualizan en la misma versión.</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById("q"),items=[].slice.call(document.querySelectorAll("#faqs details"));
+  q.addEventListener("input",function(){var t=q.value.trim().toLowerCase();items.forEach(function(d){var m=!t||d.textContent.toLowerCase().indexOf(t)>-1;d.hidden=!m;if(t&&m)d.open=true;else if(!t)d.open=false})});
+  var n1=document.getElementById("n1"),n2=document.getElementById("n2");
+  function nav(){var on=(location.hash||"").indexOf("faq")>-1;n1.classList.toggle("on",!on);n2.classList.toggle("on",on)}
+  addEventListener("hashchange",nav);nav();
+  if(location.hash==="#faq")setTimeout(function(){document.getElementById("faq").scrollIntoView()},50);
+})();
+</script>
+</body>
+</html>
