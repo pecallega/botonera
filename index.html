@@ -1722,7 +1722,7 @@ body.rszing.rsz-row *{cursor:row-resize!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.77 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.77</span></footer>
+<footer id="sig" title="Versión 2.78 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.78</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -3447,7 +3447,7 @@ function layWrap(){[$("lstL"),$("lstR")].forEach(c=>{if(!c)return;const ls=[...c
   const w=window.innerWidth>=901&&ls.length>=2&&c.offsetParent!==null&&ls.some(e=>e.offsetTop>ls[0].offsetTop+8);c.classList.toggle("wrapped",w)})}
 let layWT=0;const layWrapSoon=()=>{cancelAnimationFrame(layWT);layWT=requestAnimationFrame(()=>{layWrap();setTimeout(layWrap,250)})};
 try{const ro=new ResizeObserver(layWrapSoon);["stage","lstL","lstR","rcol","gcol"].forEach(i=>{const e=$(i);if(e)ro.observe(e)})}catch(e){}
-window.addEventListener("resize",()=>layWrap());
+window.addEventListener("resize",()=>{try{rszApply()}catch(e){}layWrap()});
 function laySave(){try{localStorage.setItem(LAYK,JSON.stringify(LAY))}catch(e){}}
 /* una lista quitada o cerrada no recuerda su lugar: al volver, entra a la derecha de todas, como una nueva */
 function layForget(id){if(Array.isArray(LAY.order))LAY.order=LAY.order.filter(i=>i!==id);if(LAY.sides)delete LAY.sides[id];laySave()}
@@ -3532,13 +3532,20 @@ document.addEventListener("pointerdown",e=>{
   LAY.plws={};if(j&&j.plws&&typeof j.plws==="object")Object.keys(j.plws).forEach(i=>{const n=Math.round(+j.plws[i]);if(n>=0&&n<=2000)LAY.plws[i]=n});try{if(typeof rszApply==='function')rszApply()}catch(e){}})();
 window.addEventListener('DOMContentLoaded',()=>{try{rszApply()}catch(e){}});
 function plEff(p){const w=LAY.plws||{};return (p.id in w)?(+w[p.id]||0):(+LAY.plw||0)}
+/* v2.78 · ancho máximo de una lista: lo que queda en la fila después de la botonera (mínimo 496 px), las otras listas y los espacios.
+   Si una lista se pasa de ahí, salta debajo de la otra: por eso el tope se calcula con lo que realmente entra en la fila. */
+function plCap(me){const st=$("stage");if(!st)return 720;const ls=[...document.querySelectorAll("#stage .plp")].filter(p=>!p.classList.contains("plclosed")&&(p===me||p.offsetParent!==null||p.getBoundingClientRect().width>0));
+  const oth=ls.filter(p=>p!==me).reduce((a,p)=>{const e=Math.round(plEff(p));return a+(e>0?e:p.getBoundingClientRect().width)},0);
+  const rc=$("rcol"),rw=rc?rc.getBoundingClientRect().width:0,bx=new Set(ls.map(p=>p.parentNode)).size||1; // mismas cuentas que el acomodo de listas (v2.37): botonera 496 mín., cajas de listas, columna de la derecha y espacios
+  const room=st.clientWidth-496-rw-16*(bx+(rw>0?1:0))-14*Math.max(0,ls.length-bx);
+  return Math.max(220,Math.min(720,Math.floor(room-oth-3)))}
 function rszApply(){const h=document.documentElement,b=document.body;
-  document.querySelectorAll("#stage .plp").forEach(p=>{const n=Math.round(plEff(p));if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});
+  document.querySelectorAll("#stage .plp").forEach(p=>{let n=Math.round(plEff(p));if(n>0&&window.innerWidth>=901&&$("stage").classList.contains("mpl"))n=Math.min(n,plCap(p));p._w=n>0?n:0;if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});
   [["lkw","--lkw","s-lkw"],["stgh","--stgh","s-stgh"],["rcw","--rcw","s-rcw"]].forEach(([k,v,c])=>{const n=Math.round(+LAY[k]||0);if(n>0){h.style.setProperty(v,n+"px");b.classList.add(c)}else{h.style.removeProperty(v);b.classList.remove(c)}})}
 const RSZ_DEF={edh:150};
 const rszBox={ // cada manija: tamaño actual, límites y de qué lado se agranda
   lkw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>document.body.classList.contains("lay-heads")?1:-1,min:340,max:()=>{const hd=document.querySelector("header"),lb=document.querySelector(".lb");return Math.max(400,(hd?hd.clientWidth:1200)-(lb?lb.getBoundingClientRect().width:150)-300-36)}},
-  plw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>h.parentNode.closest("#lstL")?1:-1,min:220,max:h=>{const me=h&&h.parentNode,o=[...document.querySelectorAll("#stage .plp")].filter(p=>p!==me&&p.getBoundingClientRect().width>0).reduce((a,p)=>a+p.getBoundingClientRect().width+16,0);return Math.max(260,Math.min(720,($("stage").clientWidth||1200)-380-o))}},
+  plw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>h.parentNode.closest("#lstL")?1:-1,min:220,max:h=>plCap(h&&h.parentNode)},
   rcw:{dir:"v",cur:h=>{const r=$("rcol").getBoundingClientRect().width;return Math.max(300,r-16)},sg:-1,min:300,max:()=>Math.max(340,Math.min(900,($("stage").clientWidth||1200)-380))},
   stgh:{dir:"h",cur:()=>$("gcol").getBoundingClientRect().height,sg:1,min:240,max:()=>2000},
   edh:{dir:"h",cur:()=>Math.max(80,+LAY.edh||150),sg:1,min:80,max:()=>700}};
@@ -5560,14 +5567,22 @@ window.addEventListener("error",e=>{if(/ResizeObserver loop/i.test(e.message||""
   function fit(){raf=0;
     for(const x of[L,R]){x.style.flex="";x.style.width=""}
     if(!st.classList.contains("mpl")||matchMedia("(max-width:900px)").matches)return;
-    const a=vis(L),b=vis(R);const w=Math.max(0,...a.concat(b).map(e=>e.getBoundingClientRect().width));if(!w)return;
+    const a=vis(L),b=vis(R);if(!a.length&&!b.length)return;
     const rw=rc?rc.getBoundingClientRect().width:0;
     const items=1+(a.length?1:0)+(b.length?1:0)+(rc&&rw>0?1:0);
     const avail=st.clientWidth-MINC-rw-(items-1)*SG;
-    let cL=a.length,cR=b.length;const tw=()=>(cL?cL*w+(cL-1)*G:0)+(cR?cR*w+(cR-1)*G:0);
-    while(tw()>avail&&(cL>1||cR>1)){if(cL>=cR&&cL>1)cL--;else if(cR>1)cR--;else cL--}
-    if(a.length)L.style.flex="0 0 "+Math.ceil(cL*w+(cL-1)*G+1)+"px";
-    if(b.length)R.style.flex="0 0 "+Math.ceil(cR*w+(cR-1)*G+1)+"px"}
+    /* v2.78 · las listas pueden tener anchos distintos (manijas por lista): se arman filas según el ancho REAL de cada una.
+       Antes se suponía que todas medían lo mismo que la más ancha y, con dos listas desparejas, la segunda saltaba debajo. */
+    const W=l=>l.map(e=>Math.round(e._w||e.getBoundingClientRect().width));
+    const rowsW=(ws,lim)=>{let mx=0,cur=0,n=0;ws.forEach(x=>{if(n&&cur+G+x>lim){mx=Math.max(mx,cur);cur=x;n=1}else{cur=n?cur+G+x:x;n++}});return Math.max(mx,cur)};
+    const wa=W(a),wb=W(b);let la=1e9,lb=1e9;
+    const boxW=()=>[a.length?rowsW(wa,la):0,b.length?rowsW(wb,lb):0];
+    for(let k=0;k<20;k++){const[ba,bb]=boxW();if(ba+bb+(ba&&bb?0:0)<=avail)break;
+      const minA=wa.length?Math.max(...wa):0,minB=wb.length?Math.max(...wb):0;
+      if(ba>=bb&&ba>minA)la=ba-1;else if(bb>minB)lb=bb-1;else if(ba>minA)la=ba-1;else break}
+    const[fa,fb]=boxW();
+    if(a.length)L.style.flex="0 0 "+(fa+1)+"px";
+    if(b.length)R.style.flex="0 0 "+(fb+1)+"px"}
   const go=()=>{if(!raf)raf=requestAnimationFrame(fit)};
   new ResizeObserver(go).observe(st);if(rc)new ResizeObserver(go).observe(rc);
   new MutationObserver(go).observe(L,{childList:true});new MutationObserver(go).observe(R,{childList:true});
