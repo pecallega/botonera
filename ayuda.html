@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.65 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.66 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -68,8 +68,9 @@ details div{padding:0 14px 12px}
   <a href="#m-midi">9. MIDI, modo instrumento y colores del pad</a>
   <a href="#m-movil">10. Móvil en vivo</a>
   <a href="#m-sesion">11. Usuarios, sesiones y Media</a>
-  <a href="#m-cel">12. Versión celular</a>
-  <a href="#m-teclas">13. Atajos de teclado</a>
+  <a href="#m-tam">12. Tamaño de las cajas y resolución</a>
+  <a href="#m-cel">13. Versión celular</a>
+  <a href="#m-teclas">14. Atajos de teclado</a>
   <b>Preguntas frecuentes</b>
   <a href="#faq">F.A.Q.</a>
 </aside>
@@ -247,10 +248,28 @@ details div{padding:0 14px 12px}
   <li>El idioma (Español / English) se cambia desde el botón de idioma de la barra superior.</li>
 </ul>
 
-<h2 id="m-cel">12. Versión celular</h2>
+<h2 id="m-tam">12. Tamaño de las cajas y resolución</h2>
+<p>La app se acomoda sola al ancho de la pantalla: desde 1200 px de ancho, <b>Live FX y el helper quedan siempre en la misma fila</b> (por ejemplo en una pantalla de 1366×768 al 100 % de zoom, sin necesidad de bajar el zoom del navegador). Además podés <b>cambiar el tamaño de cada caja</b> arrastrando el borde que las separa.</p>
+<table>
+<tr><th>Caja</th><th>Dónde está la manija</th><th>Qué cambia</th></tr>
+<tr><td>Helper y voz IA</td><td>Borde izquierdo de la caja</td><td>Ancho (el Live FX cede o recupera lugar; tiene un tope para no romperlo)</td></tr>
+<tr><td>Listas</td><td>Borde de la lista que da hacia la botonera</td><td>Ancho de las listas (la botonera usa el resto)</td></tr>
+<tr><td>Monitor y video</td><td>Borde izquierdo de la columna de la derecha</td><td>Ancho del monitor y del video</td></tr>
+<tr><td>Botonera y listas</td><td>Borde de abajo, en el centro</td><td>Alto de la botonera y de las listas</td></tr>
+<tr><td>Editor</td><td>Borde de abajo del editor</td><td>Alto de la forma de onda. El editor siempre queda al pie ocupando todo el ancho</td></tr>
+</table>
+<ul>
+  <li>La manija aparece al pasar el mouse por la caja (cursor de flechas ↔ o ↕). Arrastrala y soltá.</li>
+  <li><b>Doble clic</b> en la manija vuelve esa caja a su tamaño automático. También con el teclado: enfocá la manija con <kbd>Tab</kbd>, usá las <kbd>flechas</kbd> (<kbd>Shift</kbd> = pasos más grandes) y <kbd>Supr</kbd> o <kbd>Inicio</kbd> para volver a lo automático.</li>
+  <li>Menú <b>Sesión → Restablecer tamaños de las cajas</b> deja todo automático de una vez.</li>
+  <li>Los tamaños se guardan en este navegador y se mantienen al recargar. En pantallas de menos de 900 px las manijas no se muestran.</li>
+</ul>
+<div class="tip">Si necesitás más lugar para la botonera, agrandá el alto con la manija de abajo; si querés una lista más ancha, arrastrá su borde. No hace falta bajar el zoom del navegador.</div>
+
+<h2 id="m-cel">13. Versión celular</h2>
 <p>Al entrar desde un <b>celular</b> (no tablet) se muestra solo la botonera, con grabación desde el micrófono y carga de audios desde el teléfono. Si necesitás la versión completa, pedí «sitio para ordenador» en el navegador. En celulares se usa un modo liviano (sin desenfoques) para que ande fluido.</p>
 
-<h2 id="m-teclas">13. Atajos de teclado</h2>
+<h2 id="m-teclas">14. Atajos de teclado</h2>
 <table>
 <tr><th>Tecla</th><th>Acción</th></tr>
 <tr><td>Letra o número del botón</td><td>Dispara ese sonido</td></tr>
@@ -330,7 +349,9 @@ details div{padding:0 14px 12px}
 
 <details><summary>Desde el celular solo veo la botonera</summary><div>Es a propósito. Con el celular podés grabar con el micrófono y cargar audios. Para la versión completa pedí «sitio para ordenador» en el navegador.</div></details>
 
-<details><summary>La app se ve cortada o muy grande en mi pantalla</summary><div>Probá con el zoom del navegador (<kbd>Ctrl</kbd> + <kbd>−</kbd>) entre 80 % y 100 %. Estamos trabajando para que todas las secciones se adapten solas a cada resolución.</div></details>
+<details><summary>La app se ve desalineada o muy grande en mi pantalla (por ejemplo 1366×768)</summary><div>Desde la versión 2.66 las secciones se acomodan solas desde 1200 px de ancho, también con el zoom del navegador al 100 %. Si querés más lugar, arrastrá los bordes entre las cajas (ver el apartado 12 del manual). Si algo no se ve bien, usá <b>Sesión → Restablecer tamaños de las cajas</b> y recargá con <kbd>Ctrl</kbd>+<kbd>F5</kbd>.</div></details>
+<details><summary>¿Cómo cambio el tamaño de las cajas (helper, listas, botonera, editor)?</summary><div>Pasá el mouse por el borde de la caja: aparece una manija. Arrastrala para agrandar o achicar. Doble clic en la manija vuelve al tamaño automático. El editor siempre queda al pie ocupando todo el ancho; solo cambia su alto.</div></details>
+<details><summary>Cambié tamaños y quedó todo raro, ¿cómo vuelvo atrás?</summary><div>Menú <b>Sesión → Restablecer tamaños de las cajas</b>, o doble clic en cada manija.</div></details>
 
 <details><summary>¿Qué significa el número de MB que aparece abajo?</summary><div>La memoria que ocupan los audios decodificados. En una computadora de 8 GB conviene mantenerse por debajo de unos 1500 MB.</div></details>
 
