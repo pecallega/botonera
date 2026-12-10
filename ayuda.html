@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.75 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.76 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -94,6 +94,14 @@ details div{padding:0 14px 12px}
   <li><b>Cargar audios</b>: un botón por archivo. También se puede arrastrar y soltar.</li>
   <li><b>Letra o número</b>: cada botón puede tener una tecla. Se configura desde el menú del botón o desde el ícono de teclas (☰): tocá <i>Cambiar</i> y apretá la tecla. <kbd>Backspace</kbd> deja el botón sin tecla y <kbd>Esc</kbd> cancela.</li>
   <li><b>Grabar</b>: graba con el micrófono y crea un botón nuevo con lo grabado.</li>
+</ul>
+<h3>Nivel, vúmetro y fade out de cada botón</h3>
+<ul>
+  <li><b>Fader de nivel</b> (nuevo en 2.76): la tira angosta sobre el margen derecho de cada botón, entre el engranaje y la manija de mover. Arrastrá arriba o abajo para subir o bajar el volumen de ESE botón (arriba = 0 dB, abajo = silencio; mientras arrastrás aparece el valor en dB). También se puede tocar un punto de la tira, usar la rueda del mouse o hacer <b>doble clic</b> para volver a 0 dB. Funciona en vivo, aunque el botón esté sonando.</li>
+  <li><b>Mini vúmetro</b>: las dos barritas al lado del fader (izquierdo y derecho) se mueven mientras el botón suena y ya reflejan el nivel que pusiste.</li>
+  <li><b>Fade out</b>: el ícono de rampa descendente, pegado a la letra del botón. Mientras el botón suena, un toque baja el volumen hasta apagarlo en 2,5 segundos y frena el audio; mientras baja, el ícono parpadea. Un segundo toque en pleno fade corta de inmediato. El fade usa el nivel del momento, así que no cambia lo que dejaste en el fader.</li>
+  <li>El nivel se guarda por botón en este navegador (y viaja dentro de la sesión que guardás desde <i>Sesión</i>). Va antes de los efectos: si bajás un botón, su delay y su reverb bajan con él.</li>
+  <li>Solo está en la botonera: las listas y el editor no tienen este control.</li>
 </ul>
 <h3>Menú del botón (clic derecho o ícono de engranaje)</h3>
 <table>
@@ -355,6 +363,12 @@ details div{padding:0 14px 12px}
 
 <details><summary>¿Qué significa el número de MB que aparece abajo?</summary><div>La memoria que ocupan los audios en memoria (guardados en 16 bits, más los que se armaron un momento en 32 bits para tocarlos o editarlos). En una computadora de 8 GB conviene mantenerse por debajo de unos 1500 MB. Tocá el número para ver el detalle: te dice cuánto ocupan los botones, las grabaciones y los temas de las listas, y cuáles son los audios más pesados.</div></details>
 <details><summary>Cargo una lista y sube la RAM. ¿Se puede gastar menos?</summary><div>Desde la versión 2.74 los audios (botones, listas y grabaciones) se guardan en 16 bits, la mitad de memoria que antes (unos 11 MB por minuto estéreo), y los que tienen los dos canales idénticos (mono grabado como estéreo) se guardan con un solo canal. Desde la 2.75 hay además un <b>modo ahorro automático</b>: si los audios guardados pasan de unos 350 MB, los temas de las listas que no se usan (y que no son botones) se sueltan de la memoria y se vuelven a preparar desde su archivo cuando hacen falta. El tema que suena y los dos que siguen nunca se sueltan. Si tocás un tema que estaba suelto, aparece «Preparando…» y arranca en menos de un segundo. Para gastar todavía menos, quitá de la botonera las grabaciones largas que ya no uses (una hora estéreo son unos 650 MB): los botones nunca se sueltan, para que suenen al instante.</div></details>
+
+<details><summary>¿Cómo bajo el volumen de un solo botón?</summary><div>Con el fader del margen derecho del botón: arrastralo hacia abajo (doble clic lo devuelve a 0 dB). No afecta a los otros botones, a las listas ni al editor. Queda guardado para ese botón.</div></details>
+
+<details><summary>¿Cómo hago un fade out de un botón que está sonando?</summary><div>Tocá el ícono de rampa que está junto a la letra del botón: baja el volumen hasta apagarlo en 2,5 segundos. Si volvés a tocarlo mientras baja, corta en seco. Si querés cortar de una, tocá el botón como siempre.</div></details>
+
+<details><summary>El vúmetro de un botón no se mueve</summary><div>Solo se mueve mientras ese botón suena. Si el fader está abajo del todo el botón suena en silencio y las barritas casi no se encienden: subilo (doble clic = 0 dB).</div></details>
 
 <details><summary>¿Cómo cambio el idioma?</summary><div>Botón de idioma en la barra superior: Español / English.</div></details>
 

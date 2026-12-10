@@ -1488,6 +1488,39 @@ body.rszing.rsz-row *{cursor:row-resize!important}
   body.s-stgh .plp{min-height:calc(var(--stgh) - 26px);max-height:none!important}
   body.s-rcw .vpa.open.h,body.s-rcw .vpa.open.a,body.s-rcw .mon.open{width:var(--rcw)!important}
 }
+
+/* ---- v2.76 · botonera: nivel por botón (fader + mini vúmetro a la derecha) y fade out junto a la letra ---- */
+.cell>.pad{padding-right:34px}
+.pad .kr{display:flex;align-items:center;gap:5px;align-self:flex-start;min-width:0;max-width:100%}
+.pad .kr .cd{position:static!important;margin-left:3px;height:28px}
+.pad .fo{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);cursor:pointer;border-radius:0;touch-action:manipulation}
+.pad .fo svg{width:15px;height:15px;display:block;fill:currentColor;pointer-events:none}
+.pad .fo:hover{background:rgba(255,255,255,.22);color:#fff}
+.pad.on .fo{color:#fff;background:rgba(255,255,255,.2)}
+.pad.on .fo:hover{background:rgba(255,255,255,.38)}
+.pad.fading .fo{background:#fff;color:#111;animation:fopulse .6s ease-in-out infinite alternate}
+@keyframes fopulse{to{opacity:.55}}
+.cell>.gear{width:22px;height:22px;font-size:15px;line-height:22px;top:8px;right:8px}
+.cell>.mv{width:22px;height:22px;right:8px;bottom:8px}
+.cell>.mv svg{width:14px;height:14px}
+.pad.on .nwt{display:none!important}
+.pad .nwt{right:36px!important}
+.lvs{position:absolute;top:36px;bottom:36px;right:8px;width:22px;z-index:3;display:flex;gap:3px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:0;background:rgba(0,0,0,.28)}
+.lvs:hover,.lvs.dr{background:rgba(0,0,0,.45)}
+.lvs .lvm{position:relative;flex:none;width:9px;margin:2px 0 2px 2px;display:flex;gap:1px}
+.lvs .lvm i{position:relative;flex:1;background:rgba(255,255,255,.1);overflow:hidden}
+.lvs .lvm i::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2fdc6e 0 75%,#f5c242 75% 94%,#ff3b3b 94%);clip-path:inset(calc((1 - var(--h,0))*100%) 0 0 0)}
+.lvs .lvf{position:relative;flex:1;margin:2px 2px 2px 0}
+.lvs .lvf::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.22)}
+.lvs .lvf b{position:absolute;left:-1px;right:-1px;height:6px;margin-top:-3px;top:calc((1 - var(--lv,1))*100%);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.lvs.off .lvf b{background:#e8232a}
+.lvs .lvt{display:none;position:absolute;right:26px;top:50%;transform:translateY(-50%);background:#000;color:#fff;font:700 .7rem "Space Mono",monospace;padding:3px 6px;white-space:nowrap;pointer-events:none}
+.lvs.dr .lvt{display:block}
+.mob .lvs{width:26px}
+.mob .cell>.pad{padding-right:38px}
+.mob .cell>.gear,.mob .cell>.mv{width:26px;height:26px;right:8px}
+.mob .cell>.gear{line-height:26px}
+.mob .lvs{top:40px;bottom:40px}
 </style>
 </head>
 <body class="booting">
@@ -1690,7 +1723,7 @@ body.rszing.rsz-row *{cursor:row-resize!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.75 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.75</span></footer>
+<footer id="sig" title="Versión 2.76 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.76</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -2186,6 +2219,58 @@ async function add(name,blob,key,base){
   blob=d.blob;if(base)PROT.add(blob);
   items.push(bufProp({name,blob,buffer:d.buffer,peaks:peaks(d.buffer,48),key:key===undefined?freeKey():key,base:!!base,playing:new Set(),hid:STASH.has(name)}));
 }
+
+/* ---------- v2.76 · nivel propio de cada botón + fade out (solo botonera) ----------
+   Cada botón suena a través de su propio volumen (it → GainNode) antes de ir a los efectos. El nivel se guarda por nombre
+   (localStorage «botonera_lvl», va también en la sesión). Fader: 0 dB arriba, −48 dB abajo, mínimo = silencio. */
+const LVK="botonera_lvl";let LVL={};try{LVL=JSON.parse(localStorage.getItem(LVK)||"{}")||{}}catch(e){LVL={}}
+const lvlSave=()=>{try{localStorage.setItem(LVK,JSON.stringify(LVL))}catch(e){}};
+const lvlPos=n=>{const v=LVL[n];return typeof v==="number"?Math.max(0,Math.min(1,v)):1};
+const lvlGain=p=>p<=.02?0:Math.pow(10,(p-1)*2.4);
+const lvlDb=p=>p<=.02?"−∞ dB":((p-1)*48).toFixed(1).replace(/\.0$/,"").replace("-","−")+" dB";
+const GN=new WeakMap();
+function itGn(it){let g=GN.get(it);if(!g){g=ctx.createGain();g.gain.value=lvlGain(lvlPos(it.name));g.connect(dry);g.connect(dlyIn);g.connect(revSend);GN.set(it,g)}return g}
+function lvlSet(it,p,keep){p=Math.max(0,Math.min(1,p));if(p>=.995)p=1;if(p===1)delete LVL[it.name];else LVL[it.name]=Math.round(p*1000)/1000;
+  try{const g=itGn(it),t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(lvlGain(p),t,.015)}catch(e){}
+  if(!keep)lvlSave();return p}
+function lvlRen(o,n){if(LVL[o]!=null){LVL[n]=LVL[o];delete LVL[o];lvlSave()}}
+function lvlDel(n){if(LVL[n]!=null){delete LVL[n];lvlSave()}}
+const FO_SEC=2.5; // s: duración del fade out de un botón
+function fadeOut(idx){const it=items[idx];if(!it||!it.playing.size)return;const t=ctx.currentTime;
+  const all=[...it.playing];
+  if(all.every(s=>s._fo)){all.forEach(s=>{try{s._g.gain.cancelScheduledValues(t);s._g.gain.setValueAtTime(0,t);s.stop(t+.02)}catch(e){}});return} // segundo toque en pleno fade: corta ya
+  all.forEach(s=>{if(s._fo)return;if(!s._g){try{s.stop()}catch(e){}return}
+    try{const g=s._g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+FO_SEC);s.stop(t+FO_SEC+.03);s._fo=1}catch(e){}});
+  const el=$("p"+idx);if(el)el.classList.add("fading")}
+function lvsMake(it,cell){
+  const d=document.createElement("div");d.className="lvs";d.setAttribute("role","slider");d.setAttribute("aria-label","Nivel de "+nice(it.name));d.setAttribute("aria-valuemin","0");d.setAttribute("aria-valuemax","100");d.tabIndex=-1;
+  d.innerHTML='<span class="lvm"><i></i><i></i></span><span class="lvf"><b></b></span><span class="lvt"></span>';
+  const paint=()=>{const p=lvlPos(it.name);d.style.setProperty("--lv",p);d.classList.toggle("off",p<=.02);d.setAttribute("aria-valuenow",Math.round(p*100));
+    d.title="Nivel de este botón: "+lvlDb(p)+" · arrastrá arriba/abajo · doble clic: 0 dB";d.querySelector(".lvt").textContent=lvlDb(p)};
+  const fromY=ev=>{const r=d.querySelector(".lvf").getBoundingClientRect();return 1-(ev.clientY-r.top)/Math.max(1,r.height)};
+  d.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;ev.preventDefault();ev.stopPropagation();hideCm();try{d.setPointerCapture(ev.pointerId)}catch(e){}
+    d.classList.add("dr");lvlSet(it,fromY(ev),true);paint()});
+  d.addEventListener("pointermove",ev=>{if(!d.classList.contains("dr"))return;lvlSet(it,fromY(ev),true);paint()});
+  const end=()=>{if(!d.classList.contains("dr"))return;d.classList.remove("dr");lvlSave();paint()};
+  d.addEventListener("pointerup",end);d.addEventListener("pointercancel",end);
+  d.addEventListener("dblclick",ev=>{ev.preventDefault();ev.stopPropagation();lvlSet(it,1);paint()});
+  d.addEventListener("click",ev=>ev.stopPropagation());
+  d.addEventListener("wheel",ev=>{ev.preventDefault();lvlSet(it,lvlPos(it.name)+(ev.deltaY<0?.04:-.04));paint()},{passive:false});
+  paint();return d}
+const FOSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14h16z"/></svg>';
+const VUH=v=>v>1e-4?Math.max(0,Math.min(1,(20*Math.log10(v)+48)/48)):0;
+/* mini vúmetro de cada botón: lo llama vuTick cada 50 ms (solo los que suenan, más la caída al terminar) */
+const itK=it=>{let gs=0;it.playing.forEach(s=>{const v=s._g?s._g.gain.value:1;if(v>gs)gs=v});return gs*lvlGain(lvlPos(it.name))};
+function padVuTick(){
+  items.forEach((it,i)=>{
+    const on=it.playing.size>0;if(!on&&!it._vh)return;
+    let h0=0,h1=0;
+    if(on&&it._lv){const k=itK(it);h0=VUH(it._lv[0]*k);h1=VUH(it._lv[1]*k)}
+    const pv=it._vh||[0,0];const n0=Math.max(h0,pv[0]-.1),n1=Math.max(h1,pv[1]-.1);
+    it._vh=(n0>.005||n1>.005)?[n0,n1]:null;
+    const c=document.querySelector('.cell[data-idx="'+i+'"] .lvm');if(!c)return;
+    const b=c.children;b[0].style.setProperty("--h",it._vh?it._vh[0].toFixed(3):0);b[1].style.setProperty("--h",it._vh?it._vh[1].toFixed(3):0)});
+}
 let padRaf=0;
 let padLast=0;
 function padTick(){const _n=performance.now();if(_n-padLast<45){padRaf=requestAnimationFrame(padTick);return}padLast=_n;let any=false;
@@ -2199,8 +2284,7 @@ function play(idx,off,vol){
   const it=items[idx];if(!it)return;off=off||0;lastPlay=it;backNote(it.blob);
   if(ctx.state!=="running")ctx.resume();
   const s=ctx.createBufferSource();s.buffer=rb(it.buffer);
-  if(vol==null){s.connect(dry);s.connect(dlyIn);s.connect(revSend)}
-  else{const g=ctx.createGain();g.gain.value=vol;s.connect(g);g.connect(dry);g.connect(dlyIn);g.connect(revSend);s._g=g} // v2.65 · modo instrumento: nivel propio de cada golpe
+  {const g=ctx.createGain();g.gain.value=vol==null?1:vol;s.connect(g);g.connect(itGn(it));s._g=g} // v2.65 · nivel propio de cada golpe (modo instrumento) · v2.76: todo pasa por el volumen del botón
   if(!it.playing.size)it.ts=performance.now();it.playing.add(s);it.t0=ctx.currentTime-off;mark(idx);{const el=$("p"+idx);if(el){el.style.setProperty("--p",0);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit")}}if(!padRaf)padTick();
   s.onended=()=>{it.playing.delete(s);mark(items.indexOf(it))};
   s.start(0,off);
@@ -2316,7 +2400,8 @@ function render(){
     const cell=document.createElement("div");cell.className="cell";cell.dataset.idx=idx;
     const b=document.createElement("button");
     b.className="pad";b.id="p"+idx;b.title=nice(it.name);
-    b.innerHTML='<span class="pf"></span><span class="k"></span>'+waveSVG(it.peaks)+'<span class="n"></span><span class="cd"></span><span class="so"></span>';
+    b.innerHTML='<span class="pf"></span><span class="kr"><span class="k"></span><span class="fo" role="button" aria-label="Fade out de '+nice(it.name).replace(/[<>&"]/g,"")+'" title="Fade out: baja el volumen de este botón hasta apagarlo ('+String(FO_SEC).replace(".",",")+' s). Segundo toque: corta ya">'+FOSVG+'</span><span class="cd"></span></span>'+waveSVG(it.peaks)+'<span class="n"></span><span class="so"></span>';
+    {const fo=b.querySelector(".fo");fo.addEventListener("pointerdown",e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();hideCm();fadeOut(items.indexOf(it))});fo.addEventListener("click",e=>e.stopPropagation());fo.addEventListener("contextmenu",e=>e.stopPropagation())}
     const g=document.createElement("button");
     g.className="gear";g.textContent="\u2699\uFE0E";g.title="Cambiar color";g.setAttribute("aria-label","Cambiar color de "+nice(it.name));
     g.addEventListener("click",e=>{e.stopPropagation();if(cm.style.display==="block"&&cmIdx===idx){hideCm();return}const r=g.getBoundingClientRect();openCm(r.left,r.bottom+4,idx)});
@@ -2342,7 +2427,7 @@ function render(){
       const nm=it.name;moveItem(idx,t,t>idx);
       const ni=items.findIndex(x=>x.name===nm);const nb=grid.querySelector('.cell[data-idx="'+ni+'"] .mv');if(nb)nb.focus();
     });
-    cell.appendChild(b);cell.appendChild(g);cell.appendChild(m);grid.appendChild(cell);mark(idx);
+    cell.appendChild(b);cell.appendChild(lvsMake(it,cell));cell.appendChild(g);cell.appendChild(m);grid.appendChild(cell);mark(idx);
     }catch(err){console.error("Botón con error",it&&it.name,err)}
   });
   closeNormal();
@@ -2366,10 +2451,10 @@ function renderMenu(){
   if(hidden.size){const b=document.createElement("button");b.className="restore";b.innerHTML=ICRS+"Restaurar ocultos ("+hidden.size+")";
     b.addEventListener("click",()=>{hidden.clear();try{localStorage.removeItem(HK)}catch(e){}location.reload()});list.appendChild(b)}
 }
-function mark(idx){const el=$("p"+idx);if(el&&items[idx])el.classList.toggle("on",items[idx].playing.size>0);document.body.classList.toggle("air",items.some(i=>i.playing.size>0));try{smcMark(idx)}catch(e){}}
+function mark(idx){const el=$("p"+idx);if(el&&items[idx]){el.classList.toggle("on",items[idx].playing.size>0);if(!items[idx].playing.size)el.classList.remove("fading")}document.body.classList.toggle("air",items.some(i=>i.playing.size>0));try{smcMark(idx)}catch(e){}}
 function remove(idx){const it=items[idx];it.playing.forEach(s=>{try{s.stop()}catch(e){}});
   if(it.base){hidden.add(it.name);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}}
-  delete colors[it.name];items.splice(idx,1);waiting=null;SEL.clear();BLINK.clear();render();save()}
+  delete colors[it.name];lvlDel(it.name);items.splice(idx,1);waiting=null;SEL.clear();BLINK.clear();render();save()}
 async function askRemove(idx,only){const it=items[idx];if(!it)return;
   const many=!only&&SEL.has(it)&&selList().length>1;
   if(many)return askRemoveMany(selList());
@@ -2379,7 +2464,7 @@ async function askRemoveMany(list){
   const base=list.filter(i=>i.base).length;
   const ok=await askDlg("Eliminar botones","¿Seguro que querés eliminar los "+list.length+" botones seleccionados?"+(base?" De ellos, "+base+(base===1?" es un archivo":" son archivos")+" de GitHub: solo se ocultan en este navegador.":""),"Eliminar ("+list.length+")",list.map(i=>({t:nice(i.name),g:i.key?"tecla "+i.key:"sin tecla"})));
   if(!ok)return;
-  list.forEach(it=>{it.playing.forEach(x=>{try{x.stop()}catch(e){}});if(it.base){hidden.add(it.name);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}}delete colors[it.name];SEL.delete(it)});
+  list.forEach(it=>{it.playing.forEach(x=>{try{x.stop()}catch(e){}});if(it.base){hidden.add(it.name);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}}delete colors[it.name];lvlDel(it.name);SEL.delete(it)});
   items=items.filter(i=>!list.includes(i));waiting=null;SEL.clear();BLINK.clear();render();save();note(list.length+" botones eliminados.","info","",3500)}
 function assign(idx,k){
   const o=items.findIndex((i,n)=>n!==idx&&i.key===k);
@@ -2453,7 +2538,7 @@ async function renameItem(idx){const it=items[idx];if(!it)return;const old=it.na
   if(nn===old)return;
   if(it.base){hidden.add(old);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}it.base=false}
   if(colors[old]){colors[nn]=colors[old];delete colors[old]}
-  midiRen(old,nn);newRen(old,nn);it.name=nn;
+  lvlRen(old,nn);midiRen(old,nn);newRen(old,nn);it.name=nn;
   if(ed.it===it){const e=$("edn");if(e)e.textContent=nice(nn)}
   render();save();note("Nombre cambiado a «"+nice(nn)+"».","info","ren",3500)}
 $("cren").addEventListener("click",()=>{const i=cmIdx;hideCm();renameItem(i)});
@@ -2904,7 +2989,7 @@ function edSave(asNew){const it=ed.it;if(!it)return;edStop();const n=edN();if(!n
     if(colors[old])colors[nm]=colors[old];items.splice(items.indexOf(it)+1,0,n2);markNew(nm);const sec=(n/ed.sr).toFixed(2);edClose(true);render();save();note("Botón nuevo creado: «"+nice(nm)+"» ("+sec+" s). El botón original no se modificó.","info","",8000);return}
   if(it.base){hidden.add(old);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}it.base=false}
   if(colors[old]){colors[nn]=colors[old];delete colors[old]}
-  it.marks=ed.marks.length?ed.marks.map(m=>({t:m.p/ed.sr,k:m.k})):undefined;midiRen(it.name,nn);newRen(it.name,nn);it.name=nn;it.blob=wavP(ed.ch,ed.sr,it.blob);it.buffer=buf;it.peaks=peaks(buf,48);const sec2=(n/ed.sr).toFixed(2),sr2=ed.sr;edClose(true);render();save();note("Guardado en «"+nice(nn)+"» ("+sec2+" s, WAV 16-bit, "+sr2+" Hz). Se reemplazó el audio anterior de este botón.","info","",8000)}
+  lvlRen(old,nn);it.marks=ed.marks.length?ed.marks.map(m=>({t:m.p/ed.sr,k:m.k})):undefined;midiRen(it.name,nn);newRen(it.name,nn);it.name=nn;it.blob=wavP(ed.ch,ed.sr,it.blob);it.buffer=buf;it.peaks=peaks(buf,48);const sec2=(n/ed.sr).toFixed(2),sr2=ed.sr;edClose(true);render();save();note("Guardado en «"+nice(nn)+"» ("+sec2+" s, WAV 16-bit, "+sr2+" Hz). Se reemplazó el audio anterior de este botón.","info","",8000)}
 function edClose(force){if(!force&&ed.dirty&&!confirm("¿Cerrar sin guardar los cambios?"))return;edStop();ed.it=null;ed.ch=null;ed.dirty=false;ed.hist=[];ed.redo=[];$("ed").classList.remove("open")}
 const HAND=new Path2D("M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15");
 let mkDrag=null;
@@ -3493,7 +3578,7 @@ $("sesclr").addEventListener("click",async()=>{
   const ok2=await askDlg("¿Seguro? No se puede deshacer","Última advertencia: la botonera y las listas quedan en cero. Si querés conservarlas, cancelá y usá «Guardar sesión» primero.","Sí, limpiar todo");
   if(!ok2)return;
   try{stopAll()}catch(e){}
-  gone.forEach(it=>{it.playing.forEach(x=>{try{x.stop()}catch(e){}});if(it.base)hidden.add(it.name);delete colors[it.name]});
+  gone.forEach(it=>{it.playing.forEach(x=>{try{x.stop()}catch(e){}});if(it.base)hidden.add(it.name);delete colors[it.name];lvlDel(it.name)});
   try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}
   items=items.filter(keep);STASH.clear();items.forEach(it=>{if(it.hid&&isRecOrig(it)){STASH.add(it.name)}else it.hid=false});stashSave();
   PLISTS.forEach(L=>{try{plAct(L);PL.rows=[];plRender();plSave()}catch(e){}});
@@ -4185,6 +4270,10 @@ const I18_GL=[["Principal del sistema","System main"],["Latencia de salida estim
  ["Voz IA","AI voice"],["Video","Video"],["Mezcla aplicada","Mix applied"],["voz","voice"],["música","music"],["Sin título","Untitled"],["Selección","Selection"],["Grabación","Recording"]]
  .sort((a,b)=>b[0].length-a[0].length);
 const I18_RULES=[
+ [/^Nivel de este botón: (.+) · arrastrá arriba\/abajo · doble clic: 0 dB$/,m=>"Level of this button: "+m[1]+" · drag up/down · double-click: 0 dB"],
+ [/^Nivel de (.+)$/,m=>"Level of "+m[1]],
+ [/^Fade out de (.+)$/,m=>"Fade out of "+m[1]],
+ [/^Fade out: baja el volumen de este botón hasta apagarlo \((.+) s\)\. Segundo toque: corta ya$/,m=>"Fade out: lowers this button's volume until it is off ("+m[1].replace(",",".")+" s). Second tap: cuts right away"],
  [/^Listo( · helper sin conexión)?$/,m=>"Ready"+(m[1]?" · helper offline":"")],
  [/^Listas en vivo · (\d+)\/(\d+)$/,m=>"Live lists · "+m[1]+"/"+m[2]],
  [/^Botones ocultos \((\d+)\)$/,m=>"Hidden buttons ("+m[1]+")"],
@@ -4685,7 +4774,7 @@ function vuTick(){
     {const V=$("vum-live");if(V&&V.offsetParent){if(!V._v)V._v=vuMake(V,true);vuUpdate(V._v,RLN?RLN.meter.read():null,now)}}
     {const V=$("vum-back");if(V&&V.offsetParent){if(!V._v)V._v=vuMake(V,true);vuUpdate(V._v,BACK.meter?BACK.meter.read():null,now)}}
     {const G=$("gvu");if(G){if(!G._v)G._v=vuMake(G,true);let a=0,b=0,any=false;
-      items.forEach(it=>{if(!it.playing.size||!it.buffer)return;any=true;const l=lvBuf(it.buffer,(ctx.currentTime-it.t0)*it.buffer.sampleRate);if(l[0]>a)a=l[0];if(l[1]>b)b=l[1]});
+      items.forEach(it=>{if(!it.playing.size||!it.buffer){it._lv=null;return}any=true;const l=lvBuf(it.buffer,(ctx.currentTime-it.t0)*it.buffer.sampleRate);it._lv=l;const k=itK(it);if(l[0]*k>a)a=l[0]*k;if(l[1]*k>b)b=l[1]*k});padVuTick();
       vuUpdate(G._v,any?[a,b]:null,now)}}
     const E=$("edvu");if(E){if(!E._v)E._v=vuMake(E,true);let lv=null;
       if(ed.it&&ed.src&&ed.ch&&ed.ch[0]){const a=ed.ch[0];lv=lvAt(a,ed.ch[1]||a,ed.sr,ed.from+(ctx.currentTime-ed.t0)*ed.sr)}
