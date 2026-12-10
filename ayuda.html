@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.73 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.74 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -86,7 +86,7 @@ details div{padding:0 14px 12px}
   <li>Elegí tu carpeta <b>Media</b> (menú Media de la barra de arriba) para que los audios y la botonera queden guardados en tu computadora.</li>
   <li>Elegí la placa de sonido en <b>Salida</b>: la botonera, la lista y el editor pueden salir por placas distintas.</li>
 </ol>
-<div class="tip">Los audios se decodifican en memoria. En el pie de la página se ve cuánta RAM ocupan; con 8 GB de RAM la zona sana llega a unos 1500 MB.</div>
+<div class="tip">Los audios se guardan en memoria en <b>16 bits</b> (el estándar de radio, 44,1 kHz estéreo), lo que ocupa la mitad que antes: unos 11 MB por minuto de audio estéreo. En el pie de la página se ve cuánta RAM ocupan; con 8 GB de RAM la zona sana llega a unos 1500 MB. Al tocar, mostrar o editar un audio se arma un momento en 32 bits y se suelta solo cuando no se usa (el tema que sigue en la lista se deja armado de antemano para que el cambio no tenga demora).</div>
 
 <h2 id="m-botonera">2. La botonera</h2>
 <h3>Cargar y disparar</h3>
@@ -353,7 +353,8 @@ details div{padding:0 14px 12px}
 <details><summary>¿Cómo cambio el tamaño de las cajas (Live FX, helper, listas, monitor, editor)?</summary><div>Pasá el mouse por el borde de la caja: aparece una manija. Arrastrala para agrandar o achicar. Doble clic en la manija vuelve al tamaño automático. El editor siempre queda al pie ocupando todo el ancho; solo cambia su alto.</div></details>
 <details><summary>Cambié tamaños y quedó todo raro, ¿cómo vuelvo atrás?</summary><div>Menú <b>Sesión → Restablecer tamaños de las cajas</b>, o doble clic en cada manija.</div></details>
 
-<details><summary>¿Qué significa el número de MB que aparece abajo?</summary><div>La memoria que ocupan los audios decodificados. En una computadora de 8 GB conviene mantenerse por debajo de unos 1500 MB.</div></details>
+<details><summary>¿Qué significa el número de MB que aparece abajo?</summary><div>La memoria que ocupan los audios en memoria (guardados en 16 bits, más los que se armaron un momento en 32 bits para tocarlos o editarlos). En una computadora de 8 GB conviene mantenerse por debajo de unos 1500 MB. Tocá el número para ver el detalle.</div></details>
+<details><summary>Cargo una lista y sube la RAM. ¿Se puede gastar menos?</summary><div>Desde la versión 2.74 los audios (botones, listas y grabaciones) se guardan en 16 bits, la mitad de memoria que antes. Cada minuto de audio estéreo ocupa unos 11 MB. Para gastar todavía menos: quitá de la botonera las grabaciones largas que ya no uses (una hora estéreo son unos 650 MB) y usá la lista solo con los temas del programa. Un audio que no se toca durante un rato se libera de la memoria de trabajo y vuelve a armarse en una fracción de segundo (unas décimas para un tema largo) cuando se lo usa.</div></details>
 
 <details><summary>¿Cómo cambio el idioma?</summary><div>Botón de idioma en la barra superior: Español / English.</div></details>
 
