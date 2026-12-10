@@ -1483,7 +1483,7 @@ body.rszing.rsz-row *{cursor:row-resize!important}
 @media (hover:none){.rsz{opacity:.4}}
 @media (max-width:900px){.rsz{display:none!important}}
 @media (min-width:901px){
-  body.s-plw #pl,body.s-plw .plp,body.s-plw #stage.mpl .plp,body.s-plw #stage.mpl .plp.empty{width:var(--plw)!important;max-width:none!important}
+  #pl.plw-s,.plp.plw-s,#stage.mpl .plp.plw-s,#stage.mpl .plp.plw-s.empty{width:var(--plw)!important;max-width:none!important}
   body.s-stgh #gcol{box-sizing:border-box;min-height:var(--stgh)}
   body.s-stgh .plp{min-height:calc(var(--stgh) - 26px);max-height:none!important}
   body.s-rcw .vpa.open.h,body.s-rcw .vpa.open.a,body.s-rcw .mon.open{width:var(--rcw)!important}
@@ -1690,7 +1690,7 @@ body.rszing.rsz-row *{cursor:row-resize!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.72 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.72</span></footer>
+<footer id="sig" title="Versión 2.73 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.73</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -3403,40 +3403,45 @@ document.addEventListener("pointerdown",e=>{
    Doble clic en la manija vuelve a lo automático. También funciona con el teclado (flechas, Inicio o Supr para volver a lo automático). Se guarda por navegador. */
 (function(){const SZ=["lkw","plw","rcw"];LAY.stgh=0;let j=null;try{j=JSON.parse(localStorage.getItem(LAYK)||"null")}catch(e){}
   const fresh=j&&+j.rszv>=70; /* v2.70: el ancho del helper guardado por versiones anteriores (otro reparto) se descarta una vez */
-  SZ.forEach(k=>{LAYD[k]=0;LAY[k]=(j&&+j[k]>0&&(fresh||k!=="lkw"))?Math.round(+j[k]):0});LAY.rszv=70;try{if(typeof rszApply==='function')rszApply()}catch(e){}})();
+  SZ.forEach(k=>{LAYD[k]=0;LAY[k]=(j&&+j[k]>0&&(fresh||k!=="lkw"))?Math.round(+j[k]):0});LAY.rszv=70;
+  /* v2.73: cada lista tiene su propio ancho (por id); LAY.plw queda como ancho común de las listas viejas */
+  LAY.plws={};if(j&&j.plws&&typeof j.plws==="object")Object.keys(j.plws).forEach(i=>{const n=Math.round(+j.plws[i]);if(n>=0&&n<=2000)LAY.plws[i]=n});try{if(typeof rszApply==='function')rszApply()}catch(e){}})();
 window.addEventListener('DOMContentLoaded',()=>{try{rszApply()}catch(e){}});
+function plEff(p){const w=LAY.plws||{};return (p.id in w)?(+w[p.id]||0):(+LAY.plw||0)}
 function rszApply(){const h=document.documentElement,b=document.body;
-  [["lkw","--lkw","s-lkw"],["plw","--plw","s-plw"],["stgh","--stgh","s-stgh"],["rcw","--rcw","s-rcw"]].forEach(([k,v,c])=>{const n=Math.round(+LAY[k]||0);if(n>0){h.style.setProperty(v,n+"px");b.classList.add(c)}else{h.style.removeProperty(v);b.classList.remove(c)}})}
+  document.querySelectorAll("#stage .plp").forEach(p=>{const n=Math.round(plEff(p));if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});
+  [["lkw","--lkw","s-lkw"],["stgh","--stgh","s-stgh"],["rcw","--rcw","s-rcw"]].forEach(([k,v,c])=>{const n=Math.round(+LAY[k]||0);if(n>0){h.style.setProperty(v,n+"px");b.classList.add(c)}else{h.style.removeProperty(v);b.classList.remove(c)}})}
 const RSZ_DEF={edh:150};
 const rszBox={ // cada manija: tamaño actual, límites y de qué lado se agranda
   lkw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>document.body.classList.contains("lay-heads")?1:-1,min:340,max:()=>{const hd=document.querySelector("header"),lb=document.querySelector(".lb");return Math.max(400,(hd?hd.clientWidth:1200)-(lb?lb.getBoundingClientRect().width:150)-300-36)}},
-  plw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>h.parentNode.closest("#lstL")?1:-1,min:220,max:()=>Math.max(260,Math.min(720,($("stage").clientWidth||1200)-380))},
+  plw:{dir:"v",cur:h=>h.parentNode.getBoundingClientRect().width,sg:h=>h.parentNode.closest("#lstL")?1:-1,min:220,max:h=>{const me=h&&h.parentNode,o=[...document.querySelectorAll("#stage .plp")].filter(p=>p!==me&&p.getBoundingClientRect().width>0).reduce((a,p)=>a+p.getBoundingClientRect().width+16,0);return Math.max(260,Math.min(720,($("stage").clientWidth||1200)-380-o))}},
   rcw:{dir:"v",cur:h=>{const r=$("rcol").getBoundingClientRect().width;return Math.max(300,r-16)},sg:-1,min:300,max:()=>Math.max(340,Math.min(900,($("stage").clientWidth||1200)-380))},
   stgh:{dir:"h",cur:()=>$("gcol").getBoundingClientRect().height,sg:1,min:240,max:()=>2000},
   edh:{dir:"h",cur:()=>Math.max(80,+LAY.edh||150),sg:1,min:80,max:()=>700}};
-function rszSet(k,v){const b=rszBox[k],lo=b.min,hi=b.max();v=Math.round(v/2)*2;LAY[k]=v<=0?0:Math.max(lo,Math.min(hi,v));if(k==="edh"&&!LAY.edh)LAY.edh=RSZ_DEF.edh;layApply();layPos&&layPos()}
+function rszPut(k,h,v){if(k==="plw"){const p=h.parentNode;if(!LAY.plws)LAY.plws={};LAY.plws[p.id]=v}else LAY[k]=v}
+function rszSet(k,v,h){const b=rszBox[k],lo=b.min,hi=b.max(h);v=Math.round(v/2)*2;v=v<=0?0:Math.max(lo,Math.min(hi,v));rszPut(k,h,v);if(k==="edh"&&!LAY.edh)LAY.edh=RSZ_DEF.edh;layApply();layPos&&layPos()}
 function rszMk(host,k,title){if(!host)return;const old=host.querySelector(":scope>.rsz[data-k='"+k+"']");if(old){if(old._rszOk)return;old.remove()} /* una lista nueva se copia de otra: la manija copiada no trae sus eventos, se rehace */
   const b=rszBox[k],h=document.createElement("div");
   h.className="rsz rsz-"+b.dir;h.dataset.k=k;h.title=title+" · doble clic: tamaño automático";h.tabIndex=0;h.setAttribute("role","separator");h.setAttribute("aria-orientation",b.dir==="v"?"vertical":"horizontal");h.setAttribute("aria-label",title);
   h.addEventListener("pointerdown",e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();try{h.setPointerCapture(e.pointerId)}catch(x){}
     h.classList.add("on");document.body.classList.add("rszing");document.body.classList.toggle("rsz-row",b.dir==="h");
     const x0=e.clientX,y0=e.clientY,sg=typeof b.sg==="function"?b.sg(h):b.sg;let v0=b.cur(h);
-    const mv=ev=>{const d=b.dir==="v"?ev.clientX-x0:ev.clientY-y0;rszSet(k,v0+sg*d);};
+    const mv=ev=>{const d=b.dir==="v"?ev.clientX-x0:ev.clientY-y0;rszSet(k,v0+sg*d,h)};
     const up=()=>{h.classList.remove("on");document.body.classList.remove("rszing","rsz-row");h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);laySave();try{window.dispatchEvent(new Event("resize"))}catch(x){}};
     h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
-  h.addEventListener("dblclick",e=>{e.preventDefault();e.stopPropagation();LAY[k]=k==="edh"?RSZ_DEF.edh:0;layApply();laySave();try{window.dispatchEvent(new Event("resize"))}catch(x){}});
+  h.addEventListener("dblclick",e=>{e.preventDefault();e.stopPropagation();rszPut(k,h,k==="edh"?RSZ_DEF.edh:0);layApply();laySave();try{window.dispatchEvent(new Event("resize"))}catch(x){}});
   h.addEventListener("keydown",e=>{const st=e.shiftKey?60:20,sg=typeof b.sg==="function"?b.sg(h):b.sg;let d=0;
     if(b.dir==="v"){if(e.key==="ArrowLeft")d=-st;else if(e.key==="ArrowRight")d=st}else{if(e.key==="ArrowUp")d=-st;else if(e.key==="ArrowDown")d=st}
-    if(e.key==="Delete"||e.key==="Home"||e.key==="Backspace"){e.preventDefault();LAY[k]=k==="edh"?RSZ_DEF.edh:0;layApply();laySave();return}
-    if(d){e.preventDefault();rszSet(k,b.cur(h)+sg*d);laySave()}});
+    if(e.key==="Delete"||e.key==="Home"||e.key==="Backspace"){e.preventDefault();rszPut(k,h,k==="edh"?RSZ_DEF.edh:0);layApply();laySave();return}
+    if(d){e.preventDefault();rszSet(k,b.cur(h)+sg*d,h);laySave()}});
   h._rszOk=true;host.appendChild(h)}
-function rszInit(){rszMk($("lk"),"lkw","Ancho del helper y la voz IA");
-  document.querySelectorAll("#stage .plp").forEach(p=>rszMk(p,"plw","Ancho de las listas"));
+function rszInit(){try{rszApply()}catch(e){}rszMk($("lk"),"lkw","Ancho del helper y la voz IA");
+  document.querySelectorAll("#stage .plp").forEach(p=>rszMk(p,"plw","Ancho de esta lista"));
   rszMk($("rcol"),"rcw","Ancho del monitor y del video");rszMk($("ed"),"edh","Alto del editor (siempre ocupa todo el ancho)")}
 rszInit();
 {const mo=new MutationObserver(()=>{clearTimeout(rszInit.t);rszInit.t=setTimeout(rszInit,60)});mo.observe($("stage"),{childList:true,subtree:true})}
 // el editor se muestra solo cuando hay un audio abierto: su manija sigue a su caja
-function rszReset(){SZ_ALL.forEach(k=>{LAY[k]=k==="edh"?RSZ_DEF.edh:0});layApply();laySave();try{window.dispatchEvent(new Event("resize"))}catch(x){}}
+function rszReset(){SZ_ALL.forEach(k=>{LAY[k]=k==="edh"?RSZ_DEF.edh:0});LAY.plws={};layApply();laySave();try{window.dispatchEvent(new Event("resize"))}catch(x){}}
 const SZ_ALL=["lkw","plw","stgh","rcw","edh"];
 /* ---------- v2.21 · limpiar la botonera (doble advertencia) ---------- */
 $("sesclr").addEventListener("click",async()=>{
