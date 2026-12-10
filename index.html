@@ -1390,7 +1390,7 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
    El contenido de cada caja se adapta a su ancho (contenedor): letra más chica y, si no hay lugar, solo íconos. */
 @media (min-width:901px){
   header{--lbc:clamp(92px,11vw,200px);--hgap:18px;display:grid!important;flex-wrap:nowrap;
-    grid-template-columns:var(--lbc) minmax(300px,560px) minmax(340px,1fr);column-gap:var(--hgap);row-gap:0;
+    grid-template-columns:var(--lbc) minmax(300px,min(440px,36%)) minmax(340px,1fr);column-gap:var(--hgap);row-gap:0;
     align-items:stretch;justify-content:normal;padding-top:34px}
   body.s-lkw header{grid-template-columns:var(--lbc) minmax(300px,1fr) minmax(340px,min(var(--lkw),calc(100% - var(--lbc) - 300px - 2*var(--hgap))))}
   .brand{display:contents}
@@ -1412,7 +1412,7 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
   .lk #lkurl{min-width:0}
   .lk .lktts #ttxt,.lk #ttxt{min-height:80px;height:100%}
   .lk .lktts>.lkr:first-child{flex:1 1 auto;min-height:0}
-  body.lay-heads header{flex-direction:initial;grid-template-columns:minmax(340px,1fr) var(--lbc) minmax(300px,560px)}
+  body.lay-heads header{flex-direction:initial;grid-template-columns:minmax(340px,1fr) var(--lbc) minmax(300px,min(440px,36%))}
   body.lay-heads.s-lkw header{grid-template-columns:minmax(340px,min(var(--lkw),calc(100% - var(--lbc) - 300px - 2*var(--hgap)))) var(--lbc) minmax(300px,1fr)}
   body.lay-heads .lk{grid-column:1}
   body.lay-heads .lb{grid-column:2}
@@ -1420,6 +1420,9 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
   body.lay-heads .lk>.rsz-v{left:auto;right:-15px}
 }
 /* Live FX según su propio ancho */
+@media (min-width:901px){
+  .fx,.fx .ins{grid-template-columns:minmax(0,152px) minmax(0,1fr) minmax(64px,96px)}
+}
 @container fxc (max-width:520px){
   .fx{grid-template-columns:minmax(0,128px) minmax(0,1fr) minmax(58px,84px)!important;gap:8px 8px}
   .fx button,.fx .lbl{min-width:0!important;padding-left:8px;padding-right:8px}
@@ -1687,7 +1690,7 @@ body.rszing.rsz-row *{cursor:row-resize!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.67 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.67</span></footer>
+<footer id="sig" title="Versión 2.68 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.68</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
