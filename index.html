@@ -1586,7 +1586,7 @@ html:not(.mob) #mphone.show{display:block;position:fixed;right:10px;bottom:calc(
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.64 · 2 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.64</span></footer>
+<footer id="sig" title="Versión 2.65 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.65</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -2007,7 +2007,7 @@ $("gmov").addEventListener("click",movilDlg);
 function db(){return new Promise((ok,no)=>{try{const r=indexedDB.open("botonera",1);
   r.onupgradeneeded=()=>r.result.createObjectStore("s");
   r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
-async function save(){if(window.__sesLock)return;try{const d=await db();const keys={};items.forEach(i=>keys[i.name]=i.key);
+async function save(){if(window.__sesLock)return;try{smcRefresh()}catch(e){}try{const d=await db();const keys={};items.forEach(i=>keys[i.name]=i.key);
   d.transaction("s","readwrite").objectStore("s").put({own:items.filter(i=>!i.base).map(i=>({name:i.name,blob:i.blob,key:i.key,marks:i.marks,prot:isProt(i.blob)})).concat((window.__lostOwn||[]).filter(l=>!items.some(i=>i.name===l.name))),keys,colors,order:items.map(i=>i.name),bmarks:(()=>{const o={};items.forEach(i=>{if(i.base&&i.marks&&i.marks.length)o[i.name]=i.marks});return o})()},IK)}catch(e){console.warn("No se pudo guardar",e)}}
 async function load(){try{const d=await db();return await new Promise(ok=>{
   const q=d.transaction("s").objectStore("s").get(IK);q.onsuccess=()=>ok(q.result||{});q.onerror=()=>ok({})})}catch(e){return {}}}
@@ -2051,10 +2051,12 @@ function padTick(){const _n=performance.now();if(_n-padLast<45){padRaf=requestAn
   if(typeof ed!=="undefined"&&ed.it&&!ed.src&&!ed.dirty&&(any||ed.padWas)){ed.padWas=any;edBtn();edDraw()}
   padRaf=any?requestAnimationFrame(padTick):0}
 let lastPlay=null;
-function play(idx,off){
+function play(idx,off,vol){
   const it=items[idx];if(!it)return;off=off||0;lastPlay=it;backNote(it.blob);
   if(ctx.state!=="running")ctx.resume();
-  const s=ctx.createBufferSource();s.buffer=it.buffer;s.connect(dry);s.connect(dlyIn);s.connect(revSend);
+  const s=ctx.createBufferSource();s.buffer=it.buffer;
+  if(vol==null){s.connect(dry);s.connect(dlyIn);s.connect(revSend)}
+  else{const g=ctx.createGain();g.gain.value=vol;s.connect(g);g.connect(dry);g.connect(dlyIn);g.connect(revSend);s._g=g} // v2.65 · modo instrumento: nivel propio de cada golpe
   if(!it.playing.size)it.ts=performance.now();it.playing.add(s);it.t0=ctx.currentTime-off;mark(idx);{const el=$("p"+idx);if(el){el.style.setProperty("--p",0);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit")}}if(!padRaf)padTick();
   s.onended=()=>{it.playing.delete(s);mark(items.indexOf(it))};
   s.start(0,off);
@@ -2063,8 +2065,13 @@ function play(idx,off){
 // Primer toque: suena. Segundo toque: se detiene. Los demás botones siguen sonando (multiplay).
 function toggle(idx){const it=items[idx];if(!it)return;
   if(typeof ed!=="undefined"&&ed.src&&ed.it===it)edStop();
+  if(isInst(it)){instPlay(idx,1);return} // v2.65 · modo instrumento: teclado y mouse redisparan a volumen completo
   if(it.playing.size){it.playing.forEach(s=>{try{s.stop()}catch(e){}});return}
   play(idx)}
+/* v2.65 · modo instrumento: cada golpe corta con un fade cortito la voz anterior de ese botón y arranca de nuevo, con el volumen que se pida */
+function instPlay(idx,vol){const it=items[idx];if(!it)return;const t=ctx.currentTime;
+  it.playing.forEach(s=>{if(s._g){try{s._g.gain.cancelScheduledValues(t);s._g.gain.setTargetAtTime(0,t,.004);s.stop(t+.03)}catch(e){}}else{try{s.stop()}catch(e){}}});
+  play(idx,0,Math.max(0,Math.min(1,vol==null?1:vol)))}
 function stopAll(){plEach(plStop);items.forEach(i=>i.playing.forEach(s=>{try{s.stop()}catch(e){}}));if(typeof vpPause==="function")vpPause();if(typeof ed!=="undefined"&&ed.src)edStop()}
 function stopPads(){items.forEach(i=>i.playing.forEach(s=>{try{s.stop()}catch(e){}}));if(typeof ed!=="undefined"&&ed.src)edStop()}
 let lastEsc=0;
@@ -2215,7 +2222,7 @@ function renderMenu(){
   if(hidden.size){const b=document.createElement("button");b.className="restore";b.innerHTML=ICRS+"Restaurar ocultos ("+hidden.size+")";
     b.addEventListener("click",()=>{hidden.clear();try{localStorage.removeItem(HK)}catch(e){}location.reload()});list.appendChild(b)}
 }
-function mark(idx){const el=$("p"+idx);if(el&&items[idx])el.classList.toggle("on",items[idx].playing.size>0);document.body.classList.toggle("air",items.some(i=>i.playing.size>0))}
+function mark(idx){const el=$("p"+idx);if(el&&items[idx])el.classList.toggle("on",items[idx].playing.size>0);document.body.classList.toggle("air",items.some(i=>i.playing.size>0));try{smcMark(idx)}catch(e){}}
 function remove(idx){const it=items[idx];it.playing.forEach(s=>{try{s.stop()}catch(e){}});
   if(it.base){hidden.add(it.name);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}}
   delete colors[it.name];items.splice(idx,1);waiting=null;SEL.clear();BLINK.clear();render();save()}
@@ -5550,14 +5557,15 @@ $("clnv").addEventListener("input",()=>{$("clnvt").textContent=$("clnv").value+"
 ["clnr","clnh","clne","clns"].forEach(i=>$(i).addEventListener("change",()=>{if(cln.buf&&!cln.busy)clnSet("Cambiaste las opciones: apretá «Limpiar» para aplicarlas. Lo que se escucha ahora es el resultado anterior.","")}));
 
 /* ---------- v2.42 · MIDI: disparar los botones con un controlador físico (pads, teclado, botonera MIDI) ---------- */
-const MIDI={ok:!!(navigator.requestMIDIAccess),acc:null,on:false,ins:new Map(),map:{},glob:{},last:"",learn:null,down:new Set(),hitT:0};
+const MIDI={ok:!!(navigator.requestMIDIAccess),acc:null,on:false,ins:new Map(),map:{},glob:{},inst:{},last:"",learn:null,down:new Set(),hitT:0};
 const MK_KEY="botonera_midi"+(PROF.active==="p0"?"":":"+PROF.active),MK_ON="botonera_midi_on";
-try{const o=JSON.parse(localStorage.getItem(MK_KEY)||"{}");MIDI.map=o.map||{};MIDI.glob=o.glob||{}}catch(e){}
-function midiSave(){try{localStorage.setItem(MK_KEY,JSON.stringify({map:MIDI.map,glob:MIDI.glob}))}catch(e){}try{MED.cfgSig="";medSync(false)}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(MK_KEY)||"{}");MIDI.map=o.map||{};MIDI.glob=o.glob||{};MIDI.inst=o.inst||{}}catch(e){}
+function midiSave(){try{localStorage.setItem(MK_KEY,JSON.stringify({map:MIDI.map,glob:MIDI.glob,inst:MIDI.inst}))}catch(e){}try{MED.cfgSig="";medSync(false)}catch(e){}try{smcRefresh()}catch(e){}}
+const isInst=it=>!!(it&&MIDI.inst&&MIDI.inst[it.name]); // v2.65 · botón en modo instrumento
 const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 function sigText(g){return g?(g.t==="n"?"Nota "+g.n+" ("+NN[g.n%12]+(Math.floor(g.n/12)-1)+")":"Control "+g.n)+" · canal "+(g.ch+1):""}
 const sigEq=(a,b)=>!!a&&!!b&&a.t===b.t&&a.ch===b.ch&&a.n===b.n;
-function midiRen(o,n){if(o!==n&&MIDI.map[o]){MIDI.map[n]=MIDI.map[o];delete MIDI.map[o];midiSave()}}
+function midiRen(o,n){if(o===n)return;let ch=false;if(MIDI.map[o]){MIDI.map[n]=MIDI.map[o];delete MIDI.map[o];ch=true}if(MIDI.inst[o]){MIDI.inst[n]=MIDI.inst[o];delete MIDI.inst[o];ch=true}if(ch)midiSave()}
 function midiLearnOff(){MIDI.learn=null;clearTimeout(MIDI.lt)}
 function midiAssign(it,sg){let other=null;
   for(const k of Object.keys(MIDI.map)){if(k!==it.name&&sigEq(MIDI.map[k],sg)){other=k;delete MIDI.map[k]}}
@@ -5566,12 +5574,17 @@ function midiAssign(it,sg){let other=null;
   note("Botón «"+nice(it.name)+"»: "+sigText(sg)+(other?" (se le sacó a «"+nice(other)+"»)":"")+".","info","midi",4500)}
 function midiDlg(it,box,done){
   const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;box.appendChild(e);return e};
-  const draw=()=>{box.textContent="";
+  const draw0=()=>{box.textContent="";
     if(!MIDI.ok){mk("div","kms no","No disponible");mk("div","kmh","Este navegador no permite MIDI (usá Chrome o Edge en la compu).");return}
     if(!MIDI.on){mk("div","kms no","MIDI apagado");const b=mk("button","kq","Activar MIDI");b.type="button";b.onclick=async()=>{await midiEnable();draw()};return}
     const sg=MIDI.map[it.name];mk("div","kms"+(sg?"":" no"),sg?sigText(sg):"Sin pad MIDI");
     mk("div","kmh",MIDI.ins.size?"Tocá un pad o botón del controlador ("+[...MIDI.ins.values()].join(", ")+")":"MIDI activo, pero no hay ningún controlador conectado. Conectalo por USB y aparece solo.");
     if(sg){const q=mk("button","kq","Quitar MIDI");q.type="button";q.onclick=()=>{delete MIDI.map[it.name];midiSave();draw();note("Botón «"+nice(it.name)+"» sin MIDI.","info","midi",3500)}}};
+  const instRow=()=>{const l=mk("label","kinst");l.style.cssText="display:flex!important;align-items:flex-start;justify-content:flex-start!important;gap:8px;margin-top:12px;text-align:left;cursor:pointer;font-size:.78rem;line-height:1.35;text-transform:none;letter-spacing:0";
+    const c=document.createElement("input");c.type="checkbox";c.id="kinst";c.checked=isInst(it);c.style.cssText="width:18px!important;height:18px;flex:none;margin:1px 0 0";
+    const t=document.createElement("span");t.textContent="Modo instrumento: cada golpe vuelve a disparar el sonido y la velocity (la fuerza del golpe) regula el volumen. Con teclado o mouse también redispara, a volumen completo.";
+    l.appendChild(c);l.appendChild(t);c.addEventListener("change",()=>{if(c.checked)MIDI.inst[it.name]=1;else delete MIDI.inst[it.name];midiSave();midiBadges();note("Botón «"+nice(it.name)+"»: modo instrumento "+(c.checked?"activado":"desactivado")+".","info","midi",3500)})};
+  const draw=()=>{draw0();instRow()};
   draw();MIDI.redraw=draw;if(MIDI.ok&&MIDI.on)MIDI.learn=sg=>{midiAssign(it,sg);draw();if(done)done(true)}}
 function midiWire(){if(!MIDI.acc)return;MIDI.ins.clear();if(MIDI.redraw)setTimeout(()=>MIDI.redraw&&MIDI.redraw(),0);
   MIDI.acc.inputs.forEach(inp=>{if(inp.state==="connected"){MIDI.ins.set(inp.id,inp.name||"Controlador");inp.onmidimessage=midiMsg}});midiUI()}
@@ -5594,16 +5607,17 @@ function midiMsg(e){const d=e.data;if(!d||d.length<2||d[0]>=0xF0)return;
   else if(st===0x80){MIDI.down.delete(sigKey({t:"n",ch,n}));return}
   else if(st===0xB0){sg={t:"c",ch,n};if(v>0){if(!MIDI.down.has(sigKey(sg))){MIDI.down.add(sigKey(sg));press=true}}else MIDI.down.delete(sigKey(sg))}
   else return;
-  if(st===0x90&&press){if(MIDI.down.has(sigKey(sg)))return;MIDI.down.add(sigKey(sg))}
+  if(st===0x90&&press){const dup=MIDI.down.has(sigKey(sg));MIDI.down.add(sigKey(sg));if(dup&&!instSig(sg))return} // un golpe repetido sin soltar solo vale en modo instrumento
   if(!press)return;
   MIDI.last=sigText(sg);[$("tbmi"),$("gmidi")].forEach(b=>{if(b)b.classList.add("hit")});clearTimeout(MIDI.hitT);MIDI.hitT=setTimeout(()=>[$("tbmi"),$("gmidi")].forEach(b=>{if(b)b.classList.remove("hit")}),140)
   if(MIDI.learn){const f=MIDI.learn;f(sg);return}
   if(ctx.state!=="running"){try{ctx.resume()}catch(x){}}
   const nm=Object.keys(MIDI.map).find(k=>sigEq(MIDI.map[k],sg));
-  if(nm){const idx=items.findIndex(i=>i.name===nm&&!i.hid);if(idx>=0){toggle(idx);return}}
+  if(nm){const idx=items.findIndex(i=>i.name===nm&&!i.hid);if(idx>=0){if(isInst(items[idx])){instPlay(idx,Math.max(1,Math.min(127,v))/127);return}toggle(idx);return}}
   if(sigEq(MIDI.glob.stop,sg)){stopAll();return}
   if(sigEq(MIDI.glob.old,sg)){stopOldest();return}}
 const sigKey=g=>g.t+g.ch+"."+g.n;
+const instSig=sg=>{const nm=Object.keys(MIDI.map).find(k=>sigEq(MIDI.map[k],sg));return !!nm&&!!MIDI.inst[nm]};
 function midiGlobal(key,label){
   note("Tocá ahora el pad o botón del controlador para «"+label+"». (15 segundos)","info","midi",15000);
   MIDI.learn=sg=>{midiLearnOff();for(const k of Object.keys(MIDI.map))if(sigEq(MIDI.map[k],sg))delete MIDI.map[k];
@@ -5617,14 +5631,120 @@ function midiItems(I){
   I.push({i:"link",t:"Última señal",s:MIDI.last||"ninguna todavía",off:true});
   I.push({sep:1},{i:"list",t:"Asignar a un botón",s:"clic derecho → letra",fn:()=>note("Para asignar: clic derecho en un botón → «Cambiar letra o número» y tocá el pad del controlador.","info","midi",9000)});
   I.push({i:"off",t:"Parar todo",s:MIDI.glob.stop?sigText(MIDI.glob.stop):"asignar",fn:()=>midiGlobal("stop","Parar todo")},{i:"off",t:"Parar el más antiguo",s:MIDI.glob.old?sigText(MIDI.glob.old):"asignar",fn:()=>midiGlobal("old","Parar el más antiguo")});
+  I.push({sep:1},{h:"Colores del pad (SMC-PAD Pocket)"},{i:SMC.want?"off":"plus",t:SMC.want?"Apagar colores del pad":"Activar colores del pad",s:SMC.want?smcStTxt():"pide permiso SysEx",fn:()=>SMC.want?smcStop():smcStart(true)});
+  if(SMC.want)I.push({i:"link",t:SMC.live?"Releer el pad":"Reintentar",s:SMC.live?SMC.info:(SMC.msg||"").slice(0,60),fn:()=>smcStart(true)});
   const n=Object.keys(MIDI.map).length+Object.keys(MIDI.glob).length;
   I.push({sep:1},{i:"trash",t:"Borrar asignaciones",s:n+"",del:1,off:!n,fn:async()=>{if(await askDlg("Borrar asignaciones MIDI","Se quitan las "+n+" asignaciones MIDI de este usuario. Las teclas no se tocan.","Borrar")){MIDI.map={};MIDI.glob={};midiSave();note("Asignaciones MIDI borradas.","info","midi",3500)}}},
     {i:"off",t:"Apagar MIDI",fn:midiOff})}
+/* ---------- v2.65 · colores del pad M-VAVE SMC-PAD Pocket (SysEx NO oficial: protocolo de DiscoFloor, firmware v4) ----------
+   Cada pad toma el color de su botón y titila mientras suena. Solo se escriben colores en la memoria viva del pad:
+   NUNCA se manda el comando Save, así que al apagar (o reiniciar el pad) vuelven los colores originales.
+   Si el pad no responde o es otro modelo, la botonera sigue andando igual, sin colores. */
+const SMC={want:false,live:false,st:"off",msg:"",acc:null,inp:null,out:null,pr:0,bk:0,sigs:[],orig:[],shown:[],tgt:[],ph:0,fail:0,pp:null,chain:Promise.resolve(),wait:null,rx:null,ms:2000,info:"",tm:0,rt:0,busy:false,frozen:false,any:false};
+const SMC_ON="botonera_smc_on",SMC_DIRTY="botonera_smc_dirty",SMC_PORT="smc-pad pocket-private",SMC_REC=26,SMC_SLOT=2931,SMC_DEF=[110,110,110];
+/* ---- empaquetado: bytes -> flujo de bits LSB primero -> grupos de 7 bits (se completa con ceros) ---- */
+function smcPack(raw){const o=[];let a=0,n=0;for(const b of raw){a|=b<<n;n+=8;while(n>=7){o.push(a&127);a>>=7;n-=7}}if(n>0)o.push(a&127);return o}
+function smcUnpack(p){const o=[];let a=0,n=0;for(const v of p){if(v>127)return null;a|=v<<n;n+=7;while(n>=8){o.push(a&255);a>>=8;n-=8}}return o}
+const smcLE=(v,n)=>{const o=[];for(let i=0;i<n;i++)o.push(v>>>(8*i)&255);return o};
+function smcPkt(op,body){const raw=[0,0x59,op,body.length&255,body.length>>8&255,0].concat(body);let s=0;for(const b of body)s+=b;raw.push((255-s)&255);return[0xF0].concat(smcPack(raw),[0xF7])}
+function smcWr(off,data,reg){reg=reg||5;if(!data.length||data.length>1024)throw new Error("escritura inválida (el comando Save no se usa nunca)");return smcPkt(0x22,[reg].concat(smcLE(off,4),smcLE(data.length,3),data))}
+const smcRd=(reg,off,cnt)=>smcPkt(0x23,[reg].concat(smcLE(off,4),smcLE(cnt,3)));
+function smcDec(m){if(!m||m[0]!==0xF0||m[m.length-1]!==0xF7)return null;const raw=smcUnpack(Array.prototype.slice.call(m,1,-1));
+  if(!raw||raw.length<7||raw[0]!==0||raw[1]!==0x59)return null;const len=raw[3]|raw[4]<<8;if(raw.length!==len+7||raw[5]!==0)return null;
+  let s=0;for(let i=6;i<raw.length;i++)s+=raw[i];if((s&255)!==255)return null;
+  const r={op:raw[2],raw};if(r.op===0)r.ack=raw.length===8&&raw[3]===1&&raw[4]===0&&raw[6]===0&&raw[7]===255;
+  if(r.op===0x11){let t="";for(let i=6;i<raw.length-1&&raw[i];i++)t+=String.fromCharCode(raw[i]);r.id=t}
+  if((r.op===0x22||r.op===0x23)&&raw.length>=15){r.reg=raw[6];r.off=(raw[7]|raw[8]<<8|raw[9]<<16|raw[10]<<24)>>>0;r.cnt=raw[11]|raw[12]<<8|raw[13]<<16;r.data=raw.slice(14,-1)}
+  return r}
+/* ---- transporte: una solicitud por vez; cada escritura espera su ACK (con tiempo máximo) ---- */
+function smcTx(msg,ok,ms){return new Promise((res,rej)=>{const w={ok,res,rej};w.t=setTimeout(()=>{if(SMC.wait===w){SMC.wait=null;rej(new Error("sin respuesta"))}},ms||SMC.ms);SMC.wait=w;
+  try{SMC.out.send(msg)}catch(e){clearTimeout(w.t);SMC.wait=null;rej(e)}})}
+function smcSend(msg,ok,ms){const p=SMC.chain.then(()=>smcTx(msg,ok,ms));SMC.chain=p.catch(()=>{});return p}
+function smcRx(d){if(!d||!d.length)return;if(d[0]===0xF0)SMC.rx=[];else if(!SMC.rx)return;for(const b of d){if(b<0xF8)SMC.rx.push(b)}
+  if(SMC.rx[SMC.rx.length-1]===0xF7){const m=SMC.rx;SMC.rx=null;const r=smcDec(m),w=SMC.wait;if(r&&w&&w.ok(r)){clearTimeout(w.t);SMC.wait=null;w.res(r)}}}
+const smcWrite=async(off,data)=>{const r=await smcSend(smcWr(off,data),x=>x.op===0);if(!r.ack)throw new Error("ACK inesperado");return r};
+const smcRead=async(reg,off,cnt)=>{const r=await smcSend(smcRd(reg,off,cnt),x=>x.op===0x23&&x.reg===reg&&x.off===off&&x.data&&x.data.length>0);if(r.data.length!==cnt)throw new Error("lectura incompleta");return r.data};
+const smcOff=(pr,bk,p)=>pr*SMC_SLOT+(bk*16+p)*SMC_REC; // todo con base cero; el color está 5 bytes adentro del registro del pad
+const smcEq=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+const smcErr=m=>{const e=new Error(m);e.m=m;return e};
+const smcSleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---- colores deseados ---- */
+const smcHex=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const smcCol=it=>{const h=colors[it.name];return/^#[0-9a-f]{6}$/i.test(h||"")?smcHex(h):SMC_DEF.slice()};
+function smcApply(){if(!SMC.live||SMC.frozen)return;let any=false;
+  for(let p=0;p<16;p++){const sg=SMC.sigs[p];let c=null;
+    if(sg){const nm=Object.keys(MIDI.map).find(k=>sigEq(MIDI.map[k],sg)),it=nm&&items.find(i=>i.name===nm&&!i.hid);
+      if(it){c=smcCol(it);if(it.playing.size){any=true;if(SMC.ph)c=c.map(v=>Math.round(v*.12))}}} // titila: color pleno / casi apagado
+    SMC.tgt[p]=c||SMC.orig[p].slice()} // pad sin botón asignado: no se toca
+  SMC.any=any;smcPump()}
+const smcDirty=()=>{for(let i=0;i<16;i++)if(SMC.tgt[i]&&SMC.shown[i]&&!smcEq(SMC.tgt[i],SMC.shown[i]))return true;return false};
+function smcPump(){if(SMC.pp)return SMC.pp;
+  const pr=(async()=>{await 0;
+    while(SMC.live&&smcDirty()){let p=-1;for(let i=0;i<16;i++)if(SMC.tgt[i]&&SMC.shown[i]&&!smcEq(SMC.tgt[i],SMC.shown[i])){p=i;break}
+      const c=SMC.tgt[p].slice();
+      try{await smcWrite(smcOff(SMC.pr,SMC.bk,p)+5,c);SMC.shown[p]=c;SMC.fail=0}
+      catch(e){if(++SMC.fail>=3){smcDown("El pad dejó de responder: los colores se apagaron. La botonera sigue funcionando normal.");break}}}})();
+  SMC.pp=pr;pr.finally(()=>{if(SMC.pp===pr)SMC.pp=null;if(SMC.live&&smcDirty())smcPump()});return pr}
+function smcMark(idx){if(!SMC.live)return;const it=items[idx];if(it&&it.playing.size)SMC.ph=1;smcApply()}
+function smcRefresh(){if(!SMC.live)return;clearTimeout(SMC.rt);SMC.rt=setTimeout(smcApply,250)}
+/* ---- estado ---- */
+function smcSt(st,msg){SMC.st=st;SMC.msg=msg||"";try{if($("gmidi"))midiUI()}catch(e){}}
+const smcStTxt=()=>SMC.st==="ok"?"activos":SMC.st==="busy"?"conectando…":SMC.st==="err"?"sin conexión":"apagado";
+function smcClose(){clearInterval(SMC.tm);SMC.tm=0;SMC.live=false;SMC.frozen=false;
+  try{if(SMC.inp){SMC.inp.onmidimessage=null;SMC.inp.close()}}catch(e){}try{if(SMC.out)SMC.out.close()}catch(e){}SMC.inp=SMC.out=null;SMC.wait=null;SMC.rx=null}
+function smcDown(msg){smcClose();smcSt("err",msg);note(msg,"warn","midi",9000)}
+/* vuelve a los colores originales; si no hay problema borra la marca de «sucio» */
+async function smcRestore(){if(!SMC.live)return true;SMC.frozen=true;SMC.tgt=SMC.orig.map(c=>c.slice());try{await smcPump()}catch(e){}
+  const ok=SMC.live&&SMC.orig.every((c,i)=>smcEq(c,SMC.shown[i]));if(ok){try{localStorage.removeItem(SMC_DIRTY)}catch(e){}}return ok}
+async function smcStop(){SMC.want=false;try{localStorage.setItem(SMC_ON,"0")}catch(e){}
+  const was=SMC.live,ok=await smcRestore();smcClose();smcSt("off","");
+  note(was?(ok?"Colores del pad apagados: el pad volvió a sus colores originales.":"Colores del pad apagados, pero no pude confirmar que el pad volviera a sus colores. Apagalo y prendelo y quedan los guardados."):"Colores del pad apagados.","info","midi",5000)}
+async function smcStart(user){
+  if(!MIDI.ok){if(user)note("Este navegador no permite MIDI (usá Chrome o Edge en la compu).","warn","midi",6000);return}
+  if(SMC.busy)return;SMC.busy=true;SMC.want=true;try{localStorage.setItem(SMC_ON,"1")}catch(e){}
+  try{
+    if(SMC.live){await smcRestore();smcClose()}
+    smcSt("busy","Buscando el pad…");
+    if(!SMC.acc){ // el permiso SysEx se pide recién ahora, solo para los colores
+      try{SMC.acc=await navigator.requestMIDIAccess({sysex:true})}catch(e){throw smcErr("El navegador no dio el permiso de SysEx ("+((e&&e.message)||e)+"). Habilitalo desde el candado de la barra de direcciones y probá de nuevo.")}
+      SMC.acc.onstatechange=smcState}
+    const has=p=>p.state!=="disconnected"&&String(p.name||"").toLowerCase().includes(SMC_PORT);
+    const ins=[...SMC.acc.inputs.values()],outs=[...SMC.acc.outputs.values()],inp=ins.find(has),out=outs.find(has);
+    if(!inp||!out)throw smcErr("No encuentro el puerto «SMC-PAD Pocket-Private». Revisá que el pad esté por USB y que Midi Suite esté cerrado. Puertos que veo: "+(ins.map(x=>x.name).join(", ")||"ninguno")+".");
+    try{await inp.open();await out.open()}catch(e){throw smcErr("No pude abrir el puerto del pad ("+((e&&e.message)||e)+"). Cerrá Midi Suite u otra app que lo use y probá de nuevo.")}
+    SMC.inp=inp;SMC.out=out;SMC.rx=null;SMC.wait=null;SMC.chain=Promise.resolve();SMC.fail=0;inp.onmidimessage=ev=>smcRx(ev.data);
+    await smcSleep(400); // al abrir el USB la primera lectura a veces se pierde
+    let id=null;for(let k=0;k<2&&id===null;k++){try{const r=await smcSend(smcPkt(0x11,[]),x=>x.op===0x11);id=r.id||""}catch(e){}}
+    if(id===null)throw smcErr("El pad no contestó. Probá desenchufarlo y enchufarlo, y cerrá Midi Suite.");
+    if(!/SMC[- ]?PAD/i.test(id)){SMC.want=false;try{localStorage.setItem(SMC_ON,"0")}catch(e){}throw smcErr("El aparato se identificó como «"+id+"», que no parece un SMC-PAD Pocket. Los colores quedan apagados.")}
+    const pr=(await smcRead(4,7,1))[0];if(pr>3)throw smcErr("El pad informó un preset inválido ("+pr+"); no toco los colores.");
+    const bk=(await smcRead(5,pr*SMC_SLOT+2928,1))[0];if(bk>6)throw smcErr("El pad informó un banco inválido ("+bk+"); no toco los colores.");
+    const sigs=[],read=[];
+    for(let p=0;p<16;p++){const d=await smcRead(5,smcOff(pr,bk,p),8); // tipo, canal, nota, v1, v2, R, G, B
+      read.push([d[5],d[6],d[7]]);sigs.push(d[0]===0?{t:"n",ch:d[1]&15,n:d[2]}:(d[0]===1||d[0]===2)?{t:"c",ch:d[1]&15,n:d[2]}:null)}
+    let orig=read.map(c=>c.slice());
+    try{const dz=JSON.parse(localStorage.getItem(SMC_DIRTY)||"null"); // si la pestaña se cerró sin restaurar, los «originales» son los de antes
+      if(dz&&dz.pr===pr&&dz.bk===bk&&Array.isArray(dz.orig)&&dz.orig.length===16)orig=dz.orig.map(c=>c.slice())}catch(e){}
+    SMC.pr=pr;SMC.bk=bk;SMC.sigs=sigs;SMC.orig=orig;SMC.shown=read;SMC.tgt=read.map(c=>c.slice());SMC.frozen=false;SMC.ph=0;
+    try{localStorage.setItem(SMC_DIRTY,JSON.stringify({pr,bk,orig}))}catch(e){}
+    SMC.info="preset "+(pr+1)+" · banco "+(bk+1)+" · "+(id||"SMC-PAD Pocket");SMC.live=true;smcSt("ok",SMC.info);
+    clearInterval(SMC.tm);SMC.tm=setInterval(()=>{if(SMC.live&&SMC.any){SMC.ph^=1;smcApply()}},300);
+    smcApply();
+    const n=sigs.filter(sg=>sg&&Object.keys(MIDI.map).some(k=>sigEq(MIDI.map[k],sg))).length;
+    note("Colores del pad activados ("+SMC.info+"). "+(n?n+" pad"+(n>1?"s":"")+" con botón asignado.":"Todavía no hay botones asignados a los pads de este banco: asignalos con clic derecho → «Cambiar letra o número».")+(MIDI.on?"":" Activá también MIDI para poder tocarlos."),"info","midi",8000)
+  }catch(e){const m=e&&e.m?e.m:"No pude activar los colores del pad ("+((e&&e.message)||e)+"). La botonera sigue funcionando normal.";
+    smcClose();smcSt("err",m);if(user)note(m,"warn","midi",12000)}
+  finally{SMC.busy=false}}
+function smcState(ev){const p=ev&&ev.port;if(!p||!String(p.name||"").toLowerCase().includes(SMC_PORT))return;
+  if(p.state==="disconnected"&&SMC.live){smcDown("El pad se desconectó: los colores se apagaron. Al enchufarlo de nuevo se reactivan solos.")}
+  else if(p.state==="connected"&&SMC.want&&!SMC.live&&!SMC.busy)setTimeout(()=>{if(SMC.want&&!SMC.live&&!SMC.busy)smcStart(false)},900)}
+/* al cerrar la pestaña se intenta dejar el pad como estaba (si no alcanza, queda anotado y se corrige al volver a activar; reiniciar el pad también lo arregla) */
+addEventListener("pagehide",()=>{if(!SMC.live)return;try{for(let p=0;p<16;p++)if(!smcEq(SMC.shown[p],SMC.orig[p]))SMC.out.send(smcWr(smcOff(SMC.pr,SMC.bk,p)+5,SMC.orig[p]))}catch(e){}});
 /* ---------- v2.46 · insignias MIDI en los botones + modo «asignar» desde la botonera ---------- */
 const sigShort=g=>g?(g.t==="n"?"♪":"CC")+g.n:"";
-function midiBadges(){try{grid.querySelectorAll(".pad").forEach(b=>{const idx=+b.id.slice(1),it=items[idx],sg=it&&MIDI.map[it.name];let e=b.querySelector(".mb");
-    if(!sg){if(e)e.remove();return}
-    if(!e){e=document.createElement("span");e.className="mb";b.appendChild(e)}e.textContent=sigShort(sg);e.title="MIDI: "+sigText(sg)})}catch(e){}
+function midiBadges(){try{grid.querySelectorAll(".pad").forEach(b=>{const idx=+b.id.slice(1),it=items[idx],sg=it&&MIDI.map[it.name],ins=isInst(it);let e=b.querySelector(".mb");
+    if(!sg&&!ins){if(e)e.remove();return}
+    if(!e){e=document.createElement("span");e.className="mb";b.appendChild(e)}e.textContent=(sg?sigShort(sg):"")+(ins?"↻":"");e.title=(sg?"MIDI: "+sigText(sg):"")+(ins?(sg?" · ":"")+"Modo instrumento":"")})}catch(e){}
   const st=$("stop");if(st){let e=st.querySelector(".mb");const sg=MIDI.glob.stop;if(!sg){if(e)e.remove()}else{if(!e){e=document.createElement("span");e.className="mb";e.style.cssText="position:static;margin-left:4px;pointer-events:none";st.appendChild(e)}e.textContent=sigShort(sg)}}}
 new MutationObserver(()=>{clearTimeout(midiBadges.t);midiBadges.t=setTimeout(midiBadges,60)}).observe(grid,{childList:true});
 function mlClear(){grid.querySelectorAll(".mlsel").forEach(e=>e.classList.remove("mlsel"));$("stop").classList.remove("mlsel")}
@@ -5649,6 +5769,7 @@ $("gmidi").addEventListener("click",async()=>{
   if(!MIDI.on&&!(await midiEnable()))return;
   mlStart()});
 midiUI();
+if(MIDI.ok){try{if(localStorage.getItem(SMC_ON)==="1"){SMC.want=true;if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"midi",sysex:true}).then(p=>{if(p.state==="granted")smcStart(false);else smcSt("err","Falta el permiso de SysEx: tocá «Reintentar» en el menú MIDI.")}).catch(()=>{})}}catch(e){}}
 if(MIDI.ok){let on="0";try{on=localStorage.getItem(MK_ON)||"0"}catch(e){}
   if(on==="1"){const go=()=>midiEnable(true);
     if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"midi"}).then(p=>{if(p.state==="granted")go()}).catch(()=>{});else go()}}
@@ -5657,6 +5778,8 @@ if(MIDI.ok){let on="0";try{on=localStorage.getItem(MK_ON)||"0"}catch(e){}
 /* v2.64 · ayuda (manual + F.A.Q.): F1 la abre */
 document.addEventListener("keydown",e=>{if(e.key==="F1"&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.open("ayuda.html","_blank","noopener")}});
 (function(){const D={"? Ayuda":"? Help","Ayuda: manual de usuario y preguntas frecuentes (F1)":"Help: user manual and FAQ (F1)"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
+/* v2.65 · modo instrumento y colores del pad */
+(function(){const D={"Colores del pad (SMC-PAD Pocket)": "Pad colors (SMC-PAD Pocket)", "Activar colores del pad": "Turn on pad colors", "Apagar colores del pad": "Turn off pad colors", "Releer el pad": "Re-read the pad", "Reintentar": "Retry", "pide permiso SysEx": "asks for SysEx permission", "activos": "on", "conectando…": "connecting…", "sin conexión": "not connected", "apagado": "off", "Modo instrumento": "Instrument mode"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.64 · ajustes FX */
 (function(){const D={"Ajustes FX · delay y reverb": "FX settings · delay & reverb", "Mezcla": "Mix", "Feedback": "Feedback", "Tono": "Tone", "Estéreo": "Stereo", "TAP tempo": "TAP tempo", "Pre-delay": "Pre-delay", "Decay": "Decay", "Tamaño": "Size", "Damping": "Damping", "Entrada en vivo": "Live input", "Directo": "Direct", "Restablecer": "Reset", "Ajustes finos del delay y la reverb: feedback, mezcla, tono, pre-delay, decay, tamaño y damping": "Fine delay and reverb settings: feedback, mix, tone, pre-delay, decay, size and damping", "Mezcla (wet) del delay: cuánto se escuchan los ecos frente a la señal directa. Doble clic: valor de fábrica.": "Delay mix (wet): how loud the echoes are against the direct signal. Double-click: factory value.", "Repeticiones: 0 = un solo eco, alto = muchos rebotes. Doble clic: valor de fábrica.": "Repeats: 0 = a single echo, high = many bounces. Double-click: factory value.", "Tono de los ecos: a la izquierda oscuros (como cinta), a la derecha brillantes. Doble clic: valor de fábrica.": "Echo tone: left = dark (tape-like), right = bright. Double-click: factory value.", "Ping-pong: 0 = los ecos suenan al centro, 100 = rebotan de izquierda a derecha. Doble clic: valor de fábrica.": "Ping-pong: 0 = echoes in the center, 100 = bounce left to right. Double-click: factory value.", "TAP: tocá al ritmo que querés y el delay toma ese tiempo (entre 20 y 800 ms) y se enciende": "TAP: tap the rhythm you want and the delay takes that time (20 to 800 ms) and turns on", "Pre-delay: milisegundos antes de que arranque la reverb. Sirve para que la voz quede clara y para compensar la latencia. Doble clic: valor de fábrica.": "Pre-delay: milliseconds before the reverb starts. Keeps the voice clear and helps with latency. Double-click: factory value.", "Decay: cuánto dura la cola de la reverb (de 0,3 a 8 s). Doble clic: valor de fábrica.": "Decay: how long the reverb tail lasts (0.3 to 8 s). Double-click: factory value.", "Tamaño de la sala: a más tamaño la reverb entra más lenta y suave. Doble clic: valor de fábrica.": "Room size: the bigger, the slower and softer the reverb builds. Double-click: factory value.", "Damping: apaga los agudos de la cola (sala con cortinas). Doble clic: valor de fábrica.": "Damping: darkens the tail's highs (curtained room). Double-click: factory value.", "Directo (dry): nivel de la voz sin efecto en Live audio FX. Bajalo si la latencia hace que te escuches doble; la mezcla de delay y reverb no cambia. No afecta a la botonera ni a las listas. Doble clic: valor de fábrica.": "Direct (dry): level of the unprocessed voice in Live audio FX. Lower it if latency makes you hear yourself twice; delay and reverb mix stay the same. Does not affect the soundboard or lists. Double-click: factory value.", "Vuelve todos los ajustes de delay, reverb y directo a los valores de fábrica": "Resets all delay, reverb and direct settings to factory values"};
   if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();

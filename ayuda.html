@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.64 · 2 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.65 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -65,7 +65,7 @@ details div{padding:0 14px 12px}
   <a href="#m-rec">6. Grabar: REC LIVE y REC BACK</a>
   <a href="#m-helper">7. Helper, links y monitor</a>
   <a href="#m-voz">8. Voz IA</a>
-  <a href="#m-midi">9. MIDI</a>
+  <a href="#m-midi">9. MIDI, modo instrumento y colores del pad</a>
   <a href="#m-movil">10. Móvil en vivo</a>
   <a href="#m-sesion">11. Usuarios, sesiones y Media</a>
   <a href="#m-cel">12. Versión celular</a>
@@ -209,8 +209,31 @@ details div{padding:0 14px 12px}
 <h2 id="m-voz">8. Voz IA</h2>
 <p>Escribí un texto corto en español o inglés (hasta 400 caracteres), elegí idioma y voz (femenina o masculina) y apretá <b>Escuchar</b> (<kbd>Enter</kbd> también). <b>Crear botón</b> guarda esa voz como un botón nuevo.</p>
 
-<h2 id="m-midi">9. MIDI</h2>
-<p>Permite disparar la botonera con un controlador de pads. Botón <b>MIDI</b> de la barra superior (solo Chrome o Edge en la compu; Safari y iPhone no lo soportan). Tocá el botón de aprendizaje, luego un botón de la botonera y por último el pad. Seguí con el siguiente. Para salir, tocá MIDI otra vez o <kbd>Esc</kbd>.</p>
+<h2 id="m-midi">9. MIDI, modo instrumento y colores del pad</h2>
+<p>Permite disparar la botonera con un controlador de pads. Botón <b>MIDI</b> de la barra superior (solo Chrome o Edge en la compu; Safari y iPhone no lo soportan). Tocá el botón de aprendizaje, luego un botón de la botonera y por último el pad. Seguí con el siguiente. Para salir, tocá MIDI otra vez o <kbd>Esc</kbd>. También se puede asignar desde el clic derecho del botón → <i>Cambiar letra o número</i>.</p>
+<h3>Modo instrumento (opcional, por botón)</h3>
+<p>Normalmente un botón <b>suena con el primer toque y se corta con el segundo</b>. En <b>modo instrumento</b> cada golpe <b>vuelve a disparar</b> el sonido desde el principio (la voz anterior de ese botón se corta con un fade muy corto) y la <b>velocity</b> (la fuerza del golpe en el pad) regula el volumen: golpe suave = bajo, golpe fuerte = volumen completo. Es ideal para bombo, redoblante, efectos cortos y percusión.</p>
+<ul>
+  <li>Se activa en el clic derecho del botón → <i>Cambiar letra o número</i> → casilla <b>Modo instrumento</b>. Los botones en este modo muestran una marca <b>↻</b> junto a su nota MIDI.</li>
+  <li>Con <b>teclado o mouse</b> también redispara, siempre a volumen completo.</li>
+  <li>Los demás botones siguen funcionando como siempre. <i>Stop</i> y <i>Parar todo</i> cortan igual.</li>
+  <li>Se guarda por usuario en el navegador y <b>se conserva al cambiar el nombre</b> del botón (igual que el pad asignado).</li>
+</ul>
+<h3>Colores sincronizados del pad (M-VAVE SMC-PAD Pocket)</h3>
+<p>Si usás un <b>M-VAVE SMC-PAD Pocket</b> por USB, cada pad puede <b>tomar el color de su botón</b> y <b>titilar mientras suena</b> (alterna entre su color y casi apagado); al terminar vuelve a su color.</p>
+<ol>
+  <li>Conectá el pad por USB y <b>cerrá Midi Suite</b> (si está abierto, ocupa el puerto).</li>
+  <li>Activá MIDI y asigná los pads a los botones.</li>
+  <li>Menú <b>MIDI</b> → <b>Activar colores del pad</b>. El navegador pide un permiso extra (<b>SysEx</b>): aceptalo. Ese permiso se pide solo en este paso.</li>
+  <li>Para apagarlo: <b>Apagar colores del pad</b>. El pad vuelve a sus colores originales. <b>Releer el pad</b> vuelve a leer el preset, el banco y las notas (usalo si cambiás de banco en el pad).</li>
+</ol>
+<ul>
+  <li>Solo se colorean los pads cuya nota esté asignada a un botón. Los demás <b>no se tocan</b>. Un botón sin color propio se ve en gris.</li>
+  <li>Se colorea el <b>banco y preset que están activos</b> en el pad en ese momento.</li>
+  <li>Los colores son <b>temporales</b>: la botonera nunca guarda nada en la memoria del pad. Si algo sale mal, apagar y prender el pad deja los colores guardados.</li>
+  <li>Si el pad no responde, se desconecta o es otro modelo, la botonera avisa y <b>sigue funcionando normal, sin colores</b>.</li>
+  <li>Es un protocolo no oficial, probado por la comunidad con el firmware v4 del SMC-PAD Pocket.</li>
+</ul>
 
 <h2 id="m-movil">10. Móvil en vivo</h2>
 <p>Permite usar un celular como móvil de exterior: video y audio en los dos sentidos mediante VDO.Ninja. Se abre desde el botón <b>Móvil en vivo</b>; se genera un link para el celular. El panel del móvil se ve chico junto al helper y al monitor y puede abrirse en una ventana emergente (pop-up) para enviarlo a otra pantalla. Como fuente de audio se puede elegir el micrófono o el sonido interno de la computadora.</p>
@@ -287,6 +310,19 @@ details div{padding:0 14px 12px}
 <details><summary>¿Cómo dejo la base para cantar encima?</summary><div>En Separar pistas, bajá la voz al mínimo y dejá la música al 100 %. Luego creá un botón o descargá la mezcla.</div></details>
 
 <details><summary>La voz suena metálica o «bajo el agua» al limpiar audio</summary><div>Bajaste demasiado el ruido: reducí la cantidad. Subila de a poco hasta que moleste el ruido y no se note el efecto en la voz.</div></details>
+
+
+<details><summary>¿Qué es el «modo instrumento» de un botón?</summary><div>Hace que cada golpe vuelva a disparar el sonido (en vez de que el segundo toque lo corte) y que la velocity del pad regule el volumen. Se activa en clic derecho → <i>Cambiar letra o número</i> → <b>Modo instrumento</b>. Con teclado o mouse también redispara, a volumen completo.</div></details>
+
+<details><summary>Cambié el nombre de un botón en modo instrumento, ¿lo pierde?</summary><div>No: el modo instrumento y el pad asignado se conservan al cambiar el nombre.</div></details>
+
+<details><summary>¿Cómo hago que los pads del SMC-PAD Pocket tomen el color de mis botones?</summary><div>Conectalo por USB, cerrá Midi Suite, activá MIDI y en el menú <b>MIDI</b> elegí <b>Activar colores del pad</b>. Aceptá el permiso de SysEx. Los pads asignados toman el color de su botón y titilan mientras suena.</div></details>
+
+<details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto.</div></details>
+
+<details><summary>¿Los colores quedan guardados en el pad?</summary><div>No. Son temporales: la botonera nunca usa el comando de guardado. Al apagar la función el pad vuelve a sus colores originales, y si algo falla alcanza con apagar y prender el pad.</div></details>
+
+<details><summary>¿Qué pasa si desenchufo el pad o no responde?</summary><div>La botonera avisa y sigue funcionando normal, sin colores. Si lo enchufás de nuevo, los colores se reactivan solos.</div></details>
 
 <details><summary>¿Cómo uso un controlador MIDI?</summary><div>Botón <b>MIDI</b>, tocá un botón de la botonera y después el pad. Requiere Chrome o Edge.</div></details>
 
