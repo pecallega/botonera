@@ -1536,6 +1536,14 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 #tbar .tbb{border-radius:var(--r-md)!important}
 /* v2.83 · botones tranquilos (sin ningún indicador visual: el reposo no se nota) */
 #cm .mi.chk.on::after{content:"✓";margin-left:auto;padding-left:10px;color:#3dff7a;font-weight:800}
+/* v2.86 · paleta compacta: 12 por fila, entra completa en pantalla (se abre hacia arriba, pegada al ítem «Color») */
+#cm .sub{top:auto!important;bottom:-6px;width:248px;max-height:calc(100vh - 16px)}
+#cm .sw{grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:8px}
+#cm .sw button{border-radius:3px!important;border:1px solid rgba(255,255,255,.28);aspect-ratio:1;min-width:0;transition:transform .08s}
+#cm .sw button:hover,#cm .sw button:focus-visible{transform:scale(1.35);position:relative;z-index:2;border-color:#fff;outline:none}
+#plsws{grid-template-columns:repeat(12,1fr);gap:3px}
+#plsws button{border-radius:3px!important;border:1px solid rgba(255,255,255,.28);min-width:0;font-size:.6rem}
+#plsws button:hover{transform:scale(1.3);position:relative;z-index:2;border-color:#fff}
 </style>
 </head>
 <body class="booting">
@@ -1737,7 +1745,7 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.85 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.85</span></footer>
+<footer id="sig" title="Versión 2.86 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.86</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1810,11 +1818,13 @@ const IK=PROF.active==="p0"?"items":"items:"+PROF.active,HK="botonera_hidden"+(P
 function profSave(){try{localStorage.setItem("botonera_users",JSON.stringify(PROF.list));localStorage.setItem("botonera_user",PROF.active)}catch(e){}}
 
 const KEYS="1234567890QWERTYUPASDFGHJKLZXVBN".split(""); // C, M, I, O reservadas para marcas
-const PALETTE=["#e8232a","#a3141a","#ff5a36","#ff8a1f","#f2c230","#d4e04a",
-  "#8be04a","#3dd16a","#1fa855","#17a89a","#22c7d6","#6ec8ff",
-  "#4a90f2","#2f5fd0","#1c3a8a","#7a5af2","#a050e0","#c13fd0",
-  "#ff4fa0","#e0457b","#b0305a","#9a5b2f","#6b4226","#c9a27a",
-  "#3a3a3a","#6b6b6b","#9a9a9a","#c4c4c4","#ffffff","#0f766e"];
+const PALETTE=[ // 5 filas × 12: blancos y grises · vivos · pasteles · profundos · oscuros y neones
+  "#ffffff","#f7f7f5","#fff8e7","#fdf0c8","#fffff0","#eef6ff","#e4e4e4","#c4c4c4","#9a9a9a","#6b6b6b","#3a3a3a","#111111",
+  "#e8232a","#ff5a36","#ff8a1f","#f2c230","#d4e04a","#8be04a","#3dd16a","#17a89a","#22c7d6","#4a90f2","#7a5af2","#ff4fa0",
+  "#ffb3b3","#ffd0a8","#ffe9a0","#f0f5a0","#c8f5a0","#a8f0c0","#a0f0e8","#a8d8ff","#b8c4ff","#d8b8ff","#ffb8e8","#ffc8d8",
+  "#a3141a","#9a5b2f","#6b4226","#c9a27a","#1fa855","#0f766e","#2f5fd0","#1c3a8a","#a050e0","#c13fd0","#e0457b","#b0305a",
+  "#5c0f14","#7a3b0c","#6e5a00","#2c5a14","#0e4a3a","#0e3a5a","#1a1f5a","#3a1a5a","#5a1a4a","#00e5ff","#39ff14","#ffea00"];
+const PNAME={"#ffffff":"Blanco","#f7f7f5":"Blanco humo","#fff8e7":"Blanco cálido","#fdf0c8":"Crema","#fffff0":"Marfil","#eef6ff":"Blanco frío","#e4e4e4":"Gris muy claro","#c4c4c4":"Gris claro","#9a9a9a":"Gris","#6b6b6b":"Gris oscuro","#3a3a3a":"Grafito","#111111":"Negro"};
 const AC=window.AudioContext||window.webkitAudioContext;
 const ctx=new AC({latencyHint:"interactive"});
 /* ---------- v2.21 · celular: desbloqueo de audio (el navegador móvil arranca el audio suspendido y, en iPhone, el botón de silencio lo calla) ---------- */
@@ -2553,13 +2563,13 @@ function assign(idx,k){
 }
 
 /* ---------- menú de color (clic derecho) ---------- */
-PALETTE.forEach(c=>{const b=document.createElement("button");b.style.background=c;b.title=c;b.setAttribute("aria-label","Color "+c);
+PALETTE.forEach(c=>{const b=document.createElement("button");b.style.background=c;b.title=PNAME[c]||c;b.setAttribute("aria-label","Color "+(PNAME[c]||c));
   b.addEventListener("click",()=>setColor(c));$("sw").appendChild(b)});
 function openCm(x,y,idx){cmIdx=idx;cm.style.display="block";cmHidList();{const pr=isProt(items[idx]&&items[idx].blob),d=$("cdl");d.disabled=pr;d.title=pr?"Audio protegido: no se puede descargar":""}
   {const it=items[idx];$("cfx").classList.toggle("on",KEEP.has(it.name));$("cfx").setAttribute("aria-checked",KEEP.has(it.name));const mo=MONO.has(it.name);$("cmo").classList.toggle("on",mo);$("cmo").setAttribute("aria-checked",mo);const pk=it.buffer&&it.buffer.__pk;$("cmo").style.display=pk&&pk.n<2&&!mo?"none":""}
   const w=cm.offsetWidth,h=cm.offsetHeight,L=Math.max(4,Math.min(x,innerWidth-w-8));
   cm.style.left=L+"px";cm.style.top=Math.max(4,Math.min(y,innerHeight-h-8))+"px";
-  cm.classList.toggle("flip",L+w+244>innerWidth);$("mw").classList.remove("open");
+  cm.classList.toggle("flip",L+w+270>innerWidth);$("mw").classList.remove("open");
   $("cpick").value=colors[items[idx].name]||"#2f80ed";
   {const n=SEL.has(items[idx])?selList().length:0;$("cdelt").textContent=n>1?"Eliminar botones ("+n+")":"Eliminar botón";$("chdt").textContent=n>1?"Ocultar botones ("+n+")":"Ocultar botón"}}
 /* ocultar botones: quedan guardados (con su audio) y se ven siempre en el menú del botón; se pueden devolver o eliminar desde ahí */
@@ -5312,7 +5322,7 @@ function edToList(next){const it=ed.it;if(!it)return;const n=edN();if(!n){note("
   qAdd((it.name||"audio"),wavP(ed.ch,ed.sr,it.blob),buf,next)} // hereda la protección: solo play out
 $("ednext").addEventListener("click",()=>edToList(true));$("edend").addEventListener("click",()=>edToList(false));
   const plm=$("plm"),hideP=()=>{plm.style.display="none";const L0=PLUSER;L0.menuId=null;const LL=document.getElementById("pll"+L0.sfx);if(LL)LL.querySelectorAll(".mins").forEach(x=>x.classList.remove("mins","minsb"))};
-  PALETTE.forEach(c=>{const b=document.createElement("button");b.style.background=c;b.title=c;b.addEventListener("click",()=>{plAct(plUser());const r=plRow(PL.menuId);if(r)r.color=c;hideP();plRender();plSave()});$("plsws").appendChild(b)});
+  PALETTE.forEach(c=>{const b=document.createElement("button");b.style.background=c;b.title=PNAME[c]||c;b.addEventListener("click",()=>{plAct(plUser());const r=plRow(PL.menuId);if(r)r.color=c;hideP();plRender();plSave()});$("plsws").appendChild(b)});
   {const b=document.createElement("button");b.textContent="×";b.title="Sin color";b.addEventListener("click",()=>{plAct(plUser());const r=plRow(PL.menuId);if(r)r.color=null;hideP();plRender();plSave()});$("plsws").appendChild(b)}
   $("plcol").addEventListener("click",()=>{const o=$("plsw").style.display!=="block";$("plsw").style.display=o?"block":"none";$("plcol").setAttribute("aria-expanded",o)});
   plm.querySelectorAll(".mi[data-a]").forEach(b=>b.addEventListener("click",()=>{
