@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.87 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.88 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -125,6 +125,11 @@ details div{padding:0 14px 12px}
   <li><b>Mantener siempre listo</b> (clic derecho sobre el botón): ese botón nunca se duerme.</li>
   <li><b>Guardar en mono</b> (clic derecho): el audio de ese botón se guarda en mono en memoria, la mitad de RAM. Sirve para voces; en música estéreo se pierde el ancho. Además, la botonera detecta sola las voces «casi mono» (los dos canales casi iguales) y las guarda en un canal sin que se note.</li>
   <li>El tiempo se cambia desde el menú <b>Sesión → Botones tranquilos</b> (apagado / 10 / 20 / 30 segundos).</li>
+</ul>
+
+<h3>Audios editados</h3>
+<ul>
+  <li>Todo botón (o tema de lista) cuyo audio pasó por el editor muestra un cartelito rojo <b>EDIT</b> en el borde de arriba. Al editar y guardar, el botón conserva su color, su nivel y su letra.</li>
 </ul>
 
 <h3>Selección, orden y marcas</h3>
@@ -388,6 +393,7 @@ details div{padding:0 14px 12px}
 <details><summary>¿Por qué la rueda del mouse no movía la lista cuando estaba entre dos listas?</summary><div>Era un error corregido en la versión 2.85: la rueda solo funcionaba sobre las filas. Ahora mueve las filas de la lista en cualquier parte de ella (cabecera, bordes, pie y manija) y también en el hueco entre dos o tres listas: se mueve la lista más cercana. Cuando esa lista llega al principio o al final, la rueda sigue con la página.</div></details>
 <details><summary>¿Por qué el cuadro del helper (link y Voz IA) ya no se estira cuando abro los ajustes de FX o los niveles de REC?</summary><div>Desde la versión 2.87 el helper crece como máximo 1/5 sobre su altura normal; lo que sobra queda libre debajo. Antes se estiraba hasta igualar la columna de FX abierta y quedaba desproporcionado.</div></details>
 <details><summary>En una pantalla angosta no veía los botones Ayuda o MIDI de la barra de arriba</summary><div>Corregido en la 2.87: entre 901 y 1279 px de ancho la barra superior se achica sola para que entren todos los botones.</div></details>
+<details><summary>Edité un botón y perdió el color. ¿Y cómo sé cuáles están editados?</summary><div>Era un error corregido en la versión 2.88: al guardar una edición con el mismo nombre se borraba el color (y el nivel del fader). Ahora se conservan. Además, todo botón o tema de lista con audio editado muestra un cartelito rojo chiquito <b>EDIT</b> arriba. El cartelito se guarda con la sesión y con las listas; los botones de GitHub que editás pasan a ser tuyos y también lo muestran.</div></details>
 <details><summary>¿Qué son los «botones tranquilos»? ¿Se nota o demora al tocar?</summary><div>Desde la versión 2.83, cuando la botonera pasa 30 segundos sin actividad, los botones con audios largos sueltan RAM. No hay ningún aviso en pantalla y no demoran: cada botón dormido mantiene listos sus primeros segundos, así que suena al instante, y apenas movés el mouse, tocás una tecla o un pad MIDI, todos se despiertan solos. El tiempo se cambia en Sesión → Botones tranquilos, y podés dejar botones «siempre listos» con el clic derecho.</div></details>
 <details><summary>¿Cómo hago que un botón no se duerma nunca?</summary><div>Clic derecho sobre el botón → <b>Mantener siempre listo</b> (queda con tilde). Para volver al comportamiento normal, repetí el clic derecho.</div></details>
 <details><summary>¿Para qué sirve «Guardar en mono»?</summary><div>Para ahorrar RAM: un audio mono en memoria ocupa la mitad que uno estéreo. Conviene en voces, locuciones y cortinas habladas. En música estéreo conviene dejarlo apagado. Se activa con clic derecho → Guardar en mono; el archivo original no se modifica y podés volver a estéreo cuando quieras.</div></details>
