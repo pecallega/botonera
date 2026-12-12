@@ -1546,6 +1546,9 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 #plsws button:hover{transform:scale(1.3);position:relative;z-index:2;border-color:#fff}
 /* v2.87 · el helper (link + Voz IA) no se estira con las cajas de FX abiertas: como mucho crece 1/5 sobre su altura normal; el resto queda libre debajo */
 @media (min-width:901px){header .lk{max-height:var(--lkmax,408px)}}
+/* v2.87 · barra superior: en pantallas de 901 a 1279 px se achica para que entren todos los botones (Ayuda y MIDI quedaban cortados) */
+@media (min-width:901px) and (max-width:1279px){#tbar{--k:1.12}#tbar.mini{--k:.82}}
+@media (min-width:901px) and (max-width:1099px){#tbar{--k:.92}#tbar.mini{--k:.8}}
 </style>
 </head>
 <body class="booting">
@@ -4901,7 +4904,7 @@ function vuTick(){
     {const V=$("vum-live");if(V&&V.offsetParent){if(!V._v)V._v=vuMake(V,true);vuUpdate(V._v,RLN?RLN.meter.read():null,now)}}
     {const V=$("vum-back");if(V&&V.offsetParent){if(!V._v)V._v=vuMake(V,true);vuUpdate(V._v,BACK.meter?BACK.meter.read():null,now)}}
     {const G=$("gvu");if(G){if(!G._v)G._v=vuMake(G,true);let a=0,b=0,any=false;
-      items.forEach(it=>{if(!it.playing.size||!it.buffer){it._lv=null;return}any=true;const l=lvBuf(it.buffer,(ctx.currentTime-it.t0)*it.buffer.sampleRate);it._lv=l;const k=itK(it);if(l[0]*k>a)a=l[0]*k;if(l[1]*k>b)b=l[1]*k});padVuTick();
+      items.forEach(it=>{if(!it.playing.size||!it.buffer||itCold(it)){it._lv=null;return}any=true;const l=lvBuf(it.buffer,(ctx.currentTime-it.t0)*it.buffer.sampleRate);it._lv=l;const k=itK(it);if(l[0]*k>a)a=l[0]*k;if(l[1]*k>b)b=l[1]*k});padVuTick();
       vuUpdate(G._v,any?[a,b]:null,now)}}
     const E=$("edvu");if(E){if(!E._v)E._v=vuMake(E,true);let lv=null;
       if(ed.it&&ed.src&&ed.ch&&ed.ch[0]){const a=ed.ch[0];lv=lvAt(a,ed.ch[1]||a,ed.sr,ed.from+(ctx.currentTime-ed.t0)*ed.sr)}
