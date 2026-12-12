@@ -1737,7 +1737,7 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.84 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.84</span></footer>
+<footer id="sig" title="Versión 2.85 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.85</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -2326,6 +2326,19 @@ function wakeAll(first){const now=performance.now();LASTACT=now;items.forEach(i=
 let ACTW=0;
 function actTick(e){const n=performance.now();if(n-ACTW<1000)return;ACTW=n;let first=null;try{const t=e&&e.target&&e.target.closest&&e.target.closest(".pad");if(t&&/^p\d+$/.test(t.id))first=items[+t.id.slice(1)]}catch(x){}wakeAll(first)}
 ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(ev=>document.addEventListener(ev,actTick,{passive:true,capture:true}));
+/* v2.85 · la rueda del mouse funciona en TODA la lista (cabecera, bordes, pie) y en el hueco entre listas: mueve las filas de la lista más cercana (antes solo andaba sobre las filas) */
+const plRowsOf=pl=>pl&&pl.querySelector('[id^="pll"]:not([id^="plload"])');
+document.addEventListener("wheel",e=>{
+  if(e.defaultPrevented||e.ctrlKey||!e.deltaY)return;const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('[id^="pll"]:not([id^="plload"])'))return; // sobre las filas: ya anda solo
+  let host=t.closest(".plp");
+  if(!host){const st=t.closest("#stage,#lstL,#lstR");if(!st||t.closest("input,select,textarea,button,.pad,.cell"))return;
+    let best=1e9;document.querySelectorAll("#stage .plp,#lstL .plp,#lstR .plp").forEach(pl=>{const r=pl.getBoundingClientRect();if(r.width<=0||e.clientY<r.top||e.clientY>r.bottom)return;
+      const d=e.clientX<r.left?r.left-e.clientX:e.clientX>r.right?e.clientX-r.right:0;if(d<best&&d<=40){best=d;host=pl}})}
+  const rows=plRowsOf(host);if(!rows||rows.scrollHeight<=rows.clientHeight+1)return;
+  const k=e.deltaMode===1?16:e.deltaMode===2?rows.clientHeight:1,dy=e.deltaY*k,top=rows.scrollTop,max=rows.scrollHeight-rows.clientHeight;
+  if((dy<0&&top<=0)||(dy>0&&top>=max-1))return; // la lista llegó al tope: deja que siga la página
+  rows.scrollTop=top+dy;e.preventDefault()},{passive:false});
 window.addEventListener("focus",()=>wakeAll());document.addEventListener("visibilitychange",()=>{if(!document.hidden)wakeAll()});
 function itMonoSet(it,on){const pk=it.buffer&&it.buffer.__pk;if(!pk)return;if(on){MONO.add(it.name);pk.fm=true;if(pk.ch)pkMono(pk)}else{MONO.delete(it.name);pk.fm=false;if(pk.n>1&&it.blob){pk.blob=it.blob;pk.ch=null;pk.ab=null;pk.cold=true;pkHydrate(pk)}}lsPut(MNK,MONO)}
 let padRaf=0;

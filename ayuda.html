@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.84 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.85 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -141,6 +141,7 @@ details div{padding:0 14px 12px}
 <ul>
   <li><b>Agregar audios</b>: botón de la lista, arrastrando archivos o botones, o desde el menú del botón.</li>
   <li><b>Controles</b> (en este orden, desde 2.80): anterior / play / pausa / stop / siguiente, retroceder o adelantar 1 y 5 segundos. «Anterior» y «Siguiente» funcionan mientras suena y pasan con un fade corto. Con el tema detenido, cada toque en Stop borra su cue más antiguo.</li>
+  <li><b>Rueda del mouse</b> (desde 2.85): mueve los temas de la lista en cualquier parte de ella y también en el hueco entre listas (se mueve la más cercana).</li>
   <li><b>Play actual</b> (<kbd>Ctrl</kbd>+<kbd>A</kbd>): lleva la lista hasta el tema que suena o el elegido.</li>
   <li><b>Un solo archivo por vez</b>: al terminar el tema no suena el siguiente; queda listo.</li>
   <li><b>Guardar / abrir</b>: guarda la lista en el navegador, reemplaza la actual por una guardada, la borra, o la baja/abre como archivo <code>.botolista</code> (incluye los audios).</li>
@@ -384,6 +385,7 @@ details div{padding:0 14px 12px}
 
 <details><summary>¿Dónde encuentro esta ayuda?</summary><div>En el botón <b>Ayuda</b> de la barra de arriba (el último, a la derecha de MIDI; en pantallas angostas queda solo el ícono «?»), en «? Ayuda» del pie de página, o con la tecla <kbd>F1</kbd>. Se abre en otra pestaña.</div></details>
 
+<details><summary>¿Por qué la rueda del mouse no movía la lista cuando estaba entre dos listas?</summary><div>Era un error corregido en la versión 2.85: la rueda solo funcionaba sobre las filas. Ahora mueve las filas de la lista en cualquier parte de ella (cabecera, bordes, pie y manija) y también en el hueco entre dos o tres listas: se mueve la lista más cercana. Cuando esa lista llega al principio o al final, la rueda sigue con la página.</div></details>
 <details><summary>¿Qué son los «botones tranquilos»? ¿Se nota o demora al tocar?</summary><div>Desde la versión 2.83, cuando la botonera pasa 30 segundos sin actividad, los botones con audios largos sueltan RAM. No hay ningún aviso en pantalla y no demoran: cada botón dormido mantiene listos sus primeros segundos, así que suena al instante, y apenas movés el mouse, tocás una tecla o un pad MIDI, todos se despiertan solos. El tiempo se cambia en Sesión → Botones tranquilos, y podés dejar botones «siempre listos» con el clic derecho.</div></details>
 <details><summary>¿Cómo hago que un botón no se duerma nunca?</summary><div>Clic derecho sobre el botón → <b>Mantener siempre listo</b> (queda con tilde). Para volver al comportamiento normal, repetí el clic derecho.</div></details>
 <details><summary>¿Para qué sirve «Guardar en mono»?</summary><div>Para ahorrar RAM: un audio mono en memoria ocupa la mitad que uno estéreo. Conviene en voces, locuciones y cortinas habladas. En música estéreo conviene dejarlo apagado. Se activa con clic derecho → Guardar en mono; el archivo original no se modifica y podés volver a estéreo cuando quieras.</div></details>
