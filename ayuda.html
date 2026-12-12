@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.88 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.89 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -192,7 +192,7 @@ details div{padding:0 14px 12px}
 <tr><td>Deslizador / campo en <b>%</b></td><td>Mezcla de la reverb (cuánto se escucha).</td></tr>
 </table>
 <h3>Ajustes FX · delay y reverb (panel plegable)</h3>
-<p>Apretá la barra <b>Ajustes FX · delay y reverb</b> para desplegarlo. Se recuerda abierto o cerrado. Doble clic en cualquier deslizador lo vuelve a su valor de fábrica.</p>
+<p>Apretá la barra <b>Ajustes FX · delay y reverb</b> para desplegarlo: desde la 2.89 el panel <b>flota sobre la botonera</b> (no la empuja) y se cierra con un clic afuera. Siempre arranca cerrado. Doble clic en cualquier deslizador lo vuelve a su valor de fábrica.</p>
 <table>
 <tr><th>Grupo</th><th>Control</th><th>Rango</th><th>Para qué sirve</th></tr>
 <tr><td rowspan="5">Delay</td><td>Mezcla</td><td>0–100 %</td><td>Volumen de los ecos frente a la señal directa (wet).</td></tr>
@@ -220,7 +220,7 @@ details div{padding:0 14px 12px}
 <ul>
   <li><b>REC LIVE</b>: graba solo lo que entra por la <i>entrada de línea</i> elegida (nunca el micrófono de la compu). No incluye botonera, lista, editor ni YouTube: es la «cinta testigo».</li>
   <li><b>REC BACK</b>: graba la entrada más todo lo que suene en botonera, lista y editor, <b>sin delay ni reverb</b>. Si suena material protegido (audios, cortinas o mensajes), la grabación queda protegida y no se puede descargar.</li>
-  <li><b>Niveles y grabaciones REC</b> (plegable): entrada de REC LIVE, vúmetros, nivel de cada grabación (doble clic = 0 dB), <i>Probar nivel</i> (enciende la entrada solo para ver el vúmetro, sin grabar) y las últimas grabaciones.</li>
+  <li><b>Niveles y grabaciones REC</b> (flotante, se cierra con un clic afuera): entrada de REC LIVE, vúmetros, nivel de cada grabación (doble clic = 0 dB), <i>Probar nivel</i> (enciende la entrada solo para ver el vúmetro, sin grabar) y las últimas grabaciones.</li>
 </ul>
 
 <h2 id="m-helper">7. Helper, links y monitor</h2>
@@ -394,6 +394,8 @@ details div{padding:0 14px 12px}
 <details><summary>¿Por qué el cuadro del helper (link y Voz IA) ya no se estira cuando abro los ajustes de FX o los niveles de REC?</summary><div>Desde la versión 2.87 el helper crece como máximo 1/5 sobre su altura normal; lo que sobra queda libre debajo. Antes se estiraba hasta igualar la columna de FX abierta y quedaba desproporcionado.</div></details>
 <details><summary>En una pantalla angosta no veía los botones Ayuda o MIDI de la barra de arriba</summary><div>Corregido en la 2.87: entre 901 y 1279 px de ancho la barra superior se achica sola para que entren todos los botones.</div></details>
 <details><summary>Edité un botón y perdió el color. ¿Y cómo sé cuáles están editados?</summary><div>Era un error corregido en la versión 2.88: al guardar una edición con el mismo nombre se borraba el color (y el nivel del fader). Ahora se conservan. Además, todo botón o tema de lista con audio editado muestra un cartelito rojo chiquito <b>EDIT</b> arriba. El cartelito se guarda con la sesión y con las listas; los botones de GitHub que editás pasan a ser tuyos y también lo muestran.</div></details>
+<details><summary>Los ajustes de FX y los niveles de REC se abren sobre la botonera. ¿Cómo los cierro?</summary><div>Desde la versión 2.89, «Ajustes FX · Delay y Reverb» y «Niveles y grabaciones REC» <b>flotan</b> sobre la botonera en vez de empujarla hacia abajo. Se cierran con un clic en cualquier lugar de afuera del panel (o volviendo a tocar su título), y la botonera queda visible otra vez. Se abre uno a la vez y siempre arrancan cerrados al entrar. Mientras uno está abierto tapa los botones que quedan debajo de él (por ejemplo REC LIVE), así que cerralo antes de usarlos.</div></details>
+<details><summary>¿Se puede ver la versión más grande?</summary><div>Sí: desde la 2.89 el número de versión del pie de página se ve más grande, en blanco y negrita, para leerlo de un vistazo.</div></details>
 <details><summary>¿Qué son los «botones tranquilos»? ¿Se nota o demora al tocar?</summary><div>Desde la versión 2.83, cuando la botonera pasa 30 segundos sin actividad, los botones con audios largos sueltan RAM. No hay ningún aviso en pantalla y no demoran: cada botón dormido mantiene listos sus primeros segundos, así que suena al instante, y apenas movés el mouse, tocás una tecla o un pad MIDI, todos se despiertan solos. El tiempo se cambia en Sesión → Botones tranquilos, y podés dejar botones «siempre listos» con el clic derecho.</div></details>
 <details><summary>¿Cómo hago que un botón no se duerma nunca?</summary><div>Clic derecho sobre el botón → <b>Mantener siempre listo</b> (queda con tilde). Para volver al comportamiento normal, repetí el clic derecho.</div></details>
 <details><summary>¿Para qué sirve «Guardar en mono»?</summary><div>Para ahorrar RAM: un audio mono en memoria ocupa la mitad que uno estéreo. Conviene en voces, locuciones y cortinas habladas. En música estéreo conviene dejarlo apagado. Se activa con clic derecho → Guardar en mono; el archivo original no se modifica y podés volver a estéreo cuando quieras.</div></details>

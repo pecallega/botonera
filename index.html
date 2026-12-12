@@ -1553,6 +1553,16 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 .pad .edt{position:absolute!important;top:13px;right:36px;left:auto;bottom:auto;width:max-content;height:auto;line-height:1.5;display:block;z-index:3;padding:0 4px;background:#e8232a;color:#fff;font:700 .44rem "JetBrains Mono",monospace;letter-spacing:.12em;pointer-events:none;border-radius:3px}
 .pad.nw .edt{right:88px}
 .redt{font-style:normal;flex:none;align-self:flex-start;margin-top:2px;font:700 .42rem "JetBrains Mono",monospace;letter-spacing:.12em;padding:0 4px;line-height:1.5;background:#e8232a;color:#fff;border-radius:3px}
+/* v2.89 · paneles de FX flotantes */
+.fx .fxx,.recx{position:relative}
+.fx .fxx:not(.open)>.fxpop,.recx:not(.open)>.fxpop{display:none!important}
+.fx .fxx.open>.fxpop,.recx.open>.fxpop{display:flex!important;flex-direction:column;gap:6px;position:absolute;top:calc(100% + 4px);left:-4px;right:-4px;z-index:80;padding:8px;background:#141418!important;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-lg);box-shadow:0 18px 50px rgba(0,0,0,.75);max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
+.recx.open>.fxpop{gap:4px}
+body.fxpopon header{z-index:60}
+body.fxpopon .fx{overflow:visible}
+/* v2.89 · versión del pie más grande y clara (lectura rápida) */
+#sig .ver{font-size:1.2rem!important;font-weight:800!important;color:#fff!important;letter-spacing:.03em}
+#sig{padding:7px 16px}
 </style>
 </head>
 <body class="booting">
@@ -1754,7 +1764,7 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.88 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.88</span></footer>
+<footer id="sig" title="Versión 2.89 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.89</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1944,9 +1954,15 @@ $("fxrst")&&$("fxrst").addEventListener("click",()=>{const keep={on:fx.on,revOn:
 {let taps=[];$("fxtap")&&$("fxtap").addEventListener("click",()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>5)taps.shift();
   if(taps.length>1){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);fx.ms=Math.round(Math.min(800,Math.max(20,d)));fx.on=true;applyFx()}})}
 // plegable
-{const x=$("fxx"),b=$("fxtog");if(x&&b){let o=false;try{o=localStorage.getItem("botonera_fxopen")==="1"}catch(e){}
-  const ap=()=>{x.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
-  b.addEventListener("click",()=>{o=!o;try{localStorage.setItem("botonera_fxopen",o?"1":"0")}catch(e){}ap()});ap()}}
+/* v2.89 · «Ajustes FX» y «Niveles y grabaciones» ahora FLOTAN sobre la botonera (no la empujan hacia abajo). Un clic afuera los cierra. Se abre uno a la vez y siempre arrancan cerrados. */
+{const P={fx:{x:$("fxx"),b:$("fxtog"),keep:".fxt"},rec:{x:$("recx"),b:$("rtog"),keep:".rtog,.recstat"}};
+  Object.values(P).forEach(o=>{if(!o.x||!o.b)return;const w=document.createElement("div");w.className="fxpop";[...o.x.children].forEach(c=>{if(!c.matches(o.keep))w.appendChild(c)});o.x.appendChild(w)});
+  const ap=(k,v)=>{const o=P[k];if(!o||!o.x)return;o.on=v;o.x.classList.toggle("open",v);o.b.setAttribute("aria-expanded",v);
+    if(k==="rec"){const v1=$("vum-live"),v2=$("vum-back");if(v1)v1._v=null;if(v2)v2._v=null}
+    document.body.classList.toggle("fxpopon",!!(P.fx.on||P.rec.on))};
+  window.fxPopSet=(k,v)=>{if(v)Object.keys(P).forEach(j=>{if(j!==k&&P[j].on)ap(j,false)});ap(k,v)};
+  Object.keys(P).forEach(k=>{const o=P[k];if(o.b)o.b.addEventListener("click",()=>fxPopSet(k,!o.on))});
+  document.addEventListener("pointerdown",e=>{const t=e.target;if(!t||!t.closest)return;Object.keys(P).forEach(k=>{const o=P[k];if(o.on&&!t.closest("#"+o.x.id))ap(k,false)})},true)}
 $("dly").addEventListener("click",()=>{fx.on=!fx.on;applyFx()});
 $("rvb").addEventListener("click",()=>{fx.revOn=!fx.revOn;applyFx()});
 $("dms").addEventListener("input",e=>{fx.ms=+e.target.value;applyFx()});
@@ -3800,10 +3816,7 @@ function setGain(k,d){RLG[k]=d;const v=dbv(d);if(k==="live"&&RLN)RLN.g.gain.setT
     inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();fin(true)}else if(e.key==="Escape"){e.preventDefault();fin(false)}});
     inp.addEventListener("blur",()=>fin(true));lab.replaceWith(inp);inp.focus();inp.select()})});
 backInit();
-/* plegable: por defecto cerrado para no romper el diseño */
-{const x=$("recx"),b=$("rtog");let o=false;try{o=localStorage.getItem("botonera_recopen")==="1"}catch(e){}
- const ap=()=>{x.classList.toggle("open",o);b.setAttribute("aria-expanded",o);const v1=$("vum-live"),v2=$("vum-back");if(v1)v1._v=null;if(v2)v2._v=null};
- b.addEventListener("click",()=>{o=!o;try{localStorage.setItem("botonera_recopen",o?"1":"0")}catch(e){}ap()});ap();window.recxSet=v=>{if(o===v)return;o=v;try{localStorage.setItem("botonera_recopen",o?"1":"0")}catch(e){}ap()}}
+window.recxSet=v=>fxPopSet("rec",v);
 const RECCOL={live:"#1fb35a",back:"#e0a21a"};
 const recFmt=ms=>{const s=Math.floor(ms/1000);return s<60?s+" s":Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function recName(kind){const d=new Date(),z=n=>String(n).padStart(2,"0");return "REC "+(kind==="live"?"LIVE":"BACK")+" "+z(d.getDate())+"-"+z(d.getMonth()+1)+" "+z(d.getHours())+"."+z(d.getMinutes())+"."+z(d.getSeconds())+".webm"}
