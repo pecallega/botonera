@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.83 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.84 · 10 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -118,12 +118,13 @@ details div{padding:0 14px 12px}
 </table>
 <h3>Botones tranquilos (ahorrar RAM sin perder velocidad)</h3>
 <ul>
-  <li>Un botón que lleva un rato sin usarse (por defecto <b>10 minutos</b> sin actividad en la página) pasa a <b>reposo</b>: suelta el audio descomprimido y guarda solo el archivo, que ocupa hasta 10 veces menos. Se nota porque su ícono queda apagado y el nombre muestra «· zz».</li>
-  <li>Se <b>despiertan solos</b> apenas movés el mouse, tocás una tecla, golpeás un pad MIDI o volvés a la pestaña. Se cargan todos en segundo plano, de a uno, empezando por el que tenés debajo del mouse, así que cuando llega el momento de usarlos ya están listos.</li>
-  <li>Si tocás un botón dormido (por ejemplo la primera tecla después de horas), se despierta en una fracción de segundo y suena enseguida (el botón parpadea mientras prepara). Si lo tocás de nuevo en ese instante, cancelás.</li>
-  <li><b>Mantener siempre listo</b> (clic derecho sobre el botón): ese botón nunca se duerme. Ideal para cortinas, separadores o lo que necesites con cero demora.</li>
-  <li><b>Guardar en mono</b> (clic derecho): el audio de ese botón se guarda en mono en memoria, la mitad de RAM. Sirve para voces; en música estéreo se pierde el ancho. Además, la botonera detecta sola las voces «casi mono» (los dos canales casi iguales) y las guarda en un canal sin que se note nada.</li>
-  <li>El tiempo de reposo se cambia desde el menú <b>Sesión → Botones tranquilos</b> (apagado / 5 / 10 / 20 / 30 min). Los botones que están sonando, abiertos en el editor o por tocarse en una lista nunca se duermen.</li>
+  <li>Si pasan <b>30 segundos</b> sin actividad en la página (nada de mouse, teclado ni MIDI), los botones con audios largos (8 segundos o más) sueltan el audio descomprimido y se quedan con el archivo comprimido: hasta 10 veces menos RAM. <b>No se nota nada en pantalla</b>: ni íconos apagados ni avisos.</li>
+  <li>Cada botón dormido conserva listos sus <b>primeros segundos</b>. Por eso, al apretarlo (tecla, mouse o pad MIDI) <b>suena al instante</b> y, en una fracción de segundo, se empalma sin cortes con el audio completo.</li>
+  <li>Apenas movés el mouse, tocás una tecla, golpeás un pad MIDI o volvés a la pestaña, todos se despiertan solos en segundo plano, empezando por el que tenés debajo del mouse.</li>
+  <li>Los audios cortos (menos de 8 segundos) nunca se duermen: casi no pesan. Tampoco se duermen los que están sonando, abiertos en el editor o por tocarse en una lista.</li>
+  <li><b>Mantener siempre listo</b> (clic derecho sobre el botón): ese botón nunca se duerme.</li>
+  <li><b>Guardar en mono</b> (clic derecho): el audio de ese botón se guarda en mono en memoria, la mitad de RAM. Sirve para voces; en música estéreo se pierde el ancho. Además, la botonera detecta sola las voces «casi mono» (los dos canales casi iguales) y las guarda en un canal sin que se note.</li>
+  <li>El tiempo se cambia desde el menú <b>Sesión → Botones tranquilos</b> (apagado / 10 / 20 / 30 segundos).</li>
 </ul>
 
 <h3>Selección, orden y marcas</h3>
@@ -383,7 +384,7 @@ details div{padding:0 14px 12px}
 
 <details><summary>¿Dónde encuentro esta ayuda?</summary><div>En el botón <b>Ayuda</b> de la barra de arriba (el último, a la derecha de MIDI; en pantallas angostas queda solo el ícono «?»), en «? Ayuda» del pie de página, o con la tecla <kbd>F1</kbd>. Se abre en otra pestaña.</div></details>
 
-<details><summary>¿Qué son los «botones tranquilos» y por qué un botón dice «zz»?</summary><div>Desde la versión 2.83, los botones que pasan un rato sin usarse (10 minutos por defecto) quedan en reposo para ahorrar RAM: solo guardan el archivo comprimido. Cuando movés el mouse, tocás una tecla o un pad MIDI, todos se despiertan solos en segundo plano. Si apretás uno justo cuando está dormido, tarda una fracción de segundo en sonar. El tiempo se cambia en Sesión → Botones tranquilos, y podés dejar botones «siempre listos» con el clic derecho.</div></details>
+<details><summary>¿Qué son los «botones tranquilos»? ¿Se nota o demora al tocar?</summary><div>Desde la versión 2.83, cuando la botonera pasa 30 segundos sin actividad, los botones con audios largos sueltan RAM. No hay ningún aviso en pantalla y no demoran: cada botón dormido mantiene listos sus primeros segundos, así que suena al instante, y apenas movés el mouse, tocás una tecla o un pad MIDI, todos se despiertan solos. El tiempo se cambia en Sesión → Botones tranquilos, y podés dejar botones «siempre listos» con el clic derecho.</div></details>
 <details><summary>¿Cómo hago que un botón no se duerma nunca?</summary><div>Clic derecho sobre el botón → <b>Mantener siempre listo</b> (queda con tilde). Para volver al comportamiento normal, repetí el clic derecho.</div></details>
 <details><summary>¿Para qué sirve «Guardar en mono»?</summary><div>Para ahorrar RAM: un audio mono en memoria ocupa la mitad que uno estéreo. Conviene en voces, locuciones y cortinas habladas. En música estéreo conviene dejarlo apagado. Se activa con clic derecho → Guardar en mono; el archivo original no se modifica y podés volver a estéreo cuando quieras.</div></details>
 <details><summary>¿Por qué ahora las esquinas se ven redondeadas?</summary><div>Desde la versión 2.82 todas las cajas, botones, menús y ventanitas tienen una leve curvatura en las esquinas, en lugar del ángulo recto. Es solo estético: no cambia ninguna función ni el tamaño de nada. Los vúmetros y los controles deslizantes siguen rectos a propósito.</div></details>
