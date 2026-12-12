@@ -1534,6 +1534,12 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 .so,#plsws button,#tbmenu .dot{border-radius:50%!important}
 #tbar{border-radius:0!important}
 #tbar .tbb{border-radius:var(--r-md)!important}
+/* v2.83 · botones tranquilos */
+.pad.zz>svg{opacity:.38;transition:opacity .25s}
+.pad.zz .n::after{content:" · zz";opacity:.55;font-size:.7em}
+.pad.waking{animation:wkpulse .5s ease-in-out infinite alternate}
+@keyframes wkpulse{to{opacity:.6}}
+#cm .mi.chk.on::after{content:"✓";margin-left:auto;padding-left:10px;color:#3dff7a;font-weight:800}
 </style>
 </head>
 <body class="booting">
@@ -1735,7 +1741,7 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.82 · 10 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.82</span></footer>
+<footer id="sig" title="Versión 2.83 · 12 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="ver">v2.83</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1778,6 +1784,8 @@ button,label.btn,select,input:not([type=range]):not([type=color]):not([type=chec
   <button class="mi" id="ckey" role="menuitem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Cambiar letra o número</button>
   <button class="mi" id="cnx" role="menuitem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h6"/><path d="m16 8 5 4-5 4z" fill="currentColor"/><path d="M21 7v10"/></svg>Agregar como próximo tema</button>
   <button class="mi" id="cpl" role="menuitem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8"/><path d="m18 14 4 3-4 3z" fill="currentColor"/></svg>Agregar al final de la lista</button>
+  <button class="mi chk" id="cfx" role="menuitemcheckbox" aria-checked="false" title="Este botón nunca pasa a reposo: siempre listo para tocar al instante, aunque pase mucho tiempo sin uso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Mantener siempre listo</button>
+  <button class="mi chk" id="cmo" role="menuitemcheckbox" aria-checked="false" title="Guarda este audio en mono en memoria: la mitad de RAM. Ideal para voces; en música estéreo se pierde el ancho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Guardar en mono (ahorra RAM)</button>
   <button class="mi" id="chd" role="menuitem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg><span id="chdt">Ocultar botón</span></button>
   <button class="mi del" id="cdel" role="menuitem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12"/><path d="M9 7V4h6v3"/></svg><span id="cdelt">Eliminar botón</span></button>
   <div class="msep"></div>
@@ -2169,8 +2177,11 @@ async function load(){try{const d=await db();return await new Promise(ok=>{
 const PKM=new WeakMap(),PKC=new Set(),PKX={ttl:90000,budget:192*1048576};
 function pkPack(ab){const n=ab.numberOfChannels,len=ab.length,ch=[];
   for(let c=0;c<n;c++){const sd=ab.getChannelData(c),q=new Int16Array(len);for(let i=0;i<len;i++){const v=sd[i];q[i]=v>=1?32767:v<=-1?-32767:v>=0?(v*32767+.5)|0:(v*32767-.5)|0}ch.push(q)}
-  if(n===2){const a=ch[0],b=ch[1];let same=true;for(let i=0;i<len;i++)if(a[i]!==b[i]){same=false;break}if(same)ch.length=1} // estéreo con los dos canales idénticos: se guarda uno solo
+  if(n===2){const a=ch[0],b=ch[1];let same=true;for(let i=0;i<len;i++)if(a[i]!==b[i]){same=false;break}if(same)ch.length=1 // estéreo con los dos canales idénticos: se guarda uno solo
+    else{let es=0,em=0;for(let i=0;i<len;i++){const d=a[i]-b[i],m=(a[i]+b[i])*.5;es+=d*d;em+=m*m}
+      if(em>0&&es/em<3e-4){const m=new Int16Array(len);for(let i=0;i<len;i++)m[i]=(a[i]+b[i])>>1;ch.length=0;ch.push(m)}}} // v2.83 · «casi mono» (voces: la diferencia entre canales está 35 dB o más por debajo): también un solo canal
   return ch}
+function pkMono(pk){const c=pk.ch;if(!c||c.length<2)return;const a=c[0],b=c[1],m=new Int16Array(a.length);for(let i=0;i<m.length;i++)m[i]=(a[i]+b[i])>>1;pk.ch=[m];pk.ab=null;PKC.delete(pk)}
 function pkMake(ab){const hit=PKM.get(ab);if(hit)return hit;
   const pk={ch:pkPack(ab),n:ab.numberOfChannels,len:ab.length,sr:ab.sampleRate,dur:ab.length/ab.sampleRate,ab:ab,t:performance.now(),px:null,cold:false,blob:null,hy:null};
   pk.px=pkProxy(pk);PKM.set(ab,pk);PKC.add(pk);return pk}
@@ -2198,7 +2209,7 @@ function pkCool(){try{let tot=pkPackBytes();if(tot<=PKX.pack)return;
   cand.sort((a,b)=>a.p.t-b.p.t);
   for(const c of cand){if(tot<=PKX.pack*.8)break;tot-=c.p.len*c.p.ch.length*2;c.p.blob=c.r.blob;c.p.ch=null;c.p.ab=null;c.p.cold=true;PKC.delete(c.p)}}catch(e){}}
 function pkHydrate(pk){if(!pk.cold)return Promise.resolve(true);if(pk.hy)return pk.hy;
-  pk.hy=(async()=>{try{const ab=await decode(await pk.blob.arrayBuffer());pk.ch=pkPack(ab);pk.len=ab.length;pk.sr=ab.sampleRate;pk.dur=ab.length/ab.sampleRate;pk.ab=ab;PKM.set(ab,pk);PKC.add(pk);pk.t=performance.now();pk.cold=false;return true}catch(e){return false}finally{pk.hy=null}})();return pk.hy}
+  pk.hy=(async()=>{try{const ab=await decode(await pk.blob.arrayBuffer());pk.ch=pkPack(ab);pk.len=ab.length;pk.sr=ab.sampleRate;pk.dur=ab.length/ab.sampleRate;pk.ab=ab;PKM.set(ab,pk);PKC.add(pk);pk.t=performance.now();pk.cold=false;if(pk.fm)pkMono(pk);return true}catch(e){return false}finally{pk.hy=null}})();return pk.hy}
 setInterval(()=>{pkTrim();pkCool()},8000);
 function bufProp(o){let v=o.buffer,pk=v?(v.__pk||pkMake(v)):null;
   Object.defineProperty(o,"buffer",{configurable:true,enumerable:false,get(){return pk?pk.px:v},set(x){if(!x){pk=null;v=x}else pk=x.__pk||pkMake(x)}});return o}
@@ -2230,6 +2241,7 @@ async function add(name,blob,key,base){
   if(d.conv){name=d.name;let c=2;const b0=name.replace(/\.[a-z0-9]+$/i,""),e0=name.slice(b0.length);while(items.some(i=>i.name===name))name=b0+" ("+(c++)+")"+e0}
   blob=d.blob;if(base)PROT.add(blob);
   items.push(bufProp({name,blob,buffer:d.buffer,peaks:peaks(d.buffer,48),key:key===undefined?freeKey():key,base:!!base,playing:new Set(),hid:STASH.has(name)}));
+  {const _i=items[items.length-1],_p=_i.buffer&&_i.buffer.__pk;if(_p&&MONO.has(name)){_p.fm=true;pkMono(_p)}}
 }
 
 /* ---------- v2.76 · nivel propio de cada botón + fade out (solo botonera) ----------
@@ -2245,8 +2257,8 @@ function itGn(it){let g=GN.get(it);if(!g){g=ctx.createGain();g.gain.value=lvlGai
 function lvlSet(it,p,keep){p=Math.max(0,Math.min(1,p));if(p>=.995)p=1;if(p===1)delete LVL[it.name];else LVL[it.name]=Math.round(p*1000)/1000;
   try{const g=itGn(it),t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(lvlGain(p),t,.015)}catch(e){}
   if(!keep)lvlSave();return p}
-function lvlRen(o,n){if(LVL[o]!=null){LVL[n]=LVL[o];delete LVL[o];lvlSave()}}
-function lvlDel(n){if(LVL[n]!=null){delete LVL[n];lvlSave()}}
+function lvlRen(o,n){if(LVL[o]!=null){LVL[n]=LVL[o];delete LVL[o];lvlSave()}try{kmRen(o,n)}catch(e){}}
+function lvlDel(n){if(LVL[n]!=null){delete LVL[n];lvlSave()}try{kmDel(n)}catch(e){}}
 const FO_SEC=2.5; // s: duración del fade out de un botón
 function fadeOut(idx){const it=items[idx];if(!it||!it.playing.size)return;const t=ctx.currentTime;
   const all=[...it.playing];
@@ -2283,6 +2295,40 @@ function padVuTick(){
     const c=document.querySelector('.cell[data-idx="'+i+'"] .lvm');if(!c)return;
     const b=c.children;b[0].style.setProperty("--h",it._vh?it._vh[0].toFixed(3):0);b[1].style.setProperty("--h",it._vh?it._vh[1].toFixed(3):0)});
 }
+
+/* ---------- v2.83 · botones tranquilos ----------
+   Un botón que lleva un rato sin usarse (por defecto 10 min sin actividad en la página) suelta su audio decodificado y queda con el archivo comprimido
+   (hasta 10 veces menos RAM). Apenas hay actividad (mouse, teclado, pad MIDI, volver a la pestaña) se despiertan todos en segundo plano, de a uno,
+   y el botón que se toca o se señala pasa primero. Los marcados «Mantener siempre listo» nunca se duermen. */
+const SLK="botonera_sleep",KPK="botonera_keep",MNK="botonera_mono";
+let SLP=10;try{const v=localStorage.getItem(SLK);if(v!==null&&v!==""&&!isNaN(+v))SLP=Math.max(0,+v)}catch(e){}
+const lsSet=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||"[]"))}catch(e){return new Set()}},lsPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify([...v]))}catch(e){}};
+const KEEP=lsSet(KPK),MONO=lsSet(MNK);
+function kmRen(o,n){[[KEEP,KPK],[MONO,MNK]].forEach(([S,K])=>{if(S.has(o)){S.delete(o);S.add(n);lsPut(K,S)}})}
+function kmDel(n){[[KEEP,KPK],[MONO,MNK]].forEach(([S,K])=>{if(S.delete(n))lsPut(K,S)})}
+const hotP=b=>{const pk=b&&b.__pk;return pk&&pk.cold?pkHydrate(pk):Promise.resolve(true)};
+const itCold=it=>{const p=it&&it.buffer&&it.buffer.__pk;return !!(p&&p.cold)};
+function slpCycle(){const o=[0,5,10,20,30],i=o.indexOf(SLP);SLP=o[(i+1)%o.length];try{localStorage.setItem(SLK,String(SLP))}catch(e){}
+  note(SLP?"Botones tranquilos: los que pasan "+SLP+" min sin actividad quedan en reposo (ahorran RAM) y se despiertan solos con el mouse, el teclado o un pad MIDI.":"Botones tranquilos apagados: todos los botones quedan siempre listos.","info","slp",6500);if(!SLP)wakeAll()}
+function itSleepPass(){if(!SLP)return;const now=performance.now(),lim=SLP*60000,prot=new Set();
+  PLISTS.forEach(L=>{[L.curId,L.nxtId].forEach(id=>{const r=id!=null&&L.rows.find(x=>x.id===id),p=r&&r.buffer&&r.buffer.__pk;if(p)prot.add(p)});const ci=L.rows.findIndex(x=>x.id===L.curId);if(ci>=0)for(let k=ci+1;k<=ci+2&&k<L.rows.length;k++){const p=L.rows[k].buffer&&L.rows[k].buffer.__pk;if(p)prot.add(p)}});
+  items.forEach((it,i)=>{const pk=it.buffer&&it.buffer.__pk;if(!pk||!pk.ch||pk.cold||pk.hy||!it.blob)return;
+    if(KEEP.has(it.name)||it.playing.size||(typeof ed!=="undefined"&&ed.it===it)||prot.has(pk)||now-(it._act||0)<lim)return;
+    pk.blob=it.blob;pk.ch=null;pk.ab=null;pk.cold=true;PKC.delete(pk);mark(i)})}
+setInterval(()=>{try{itSleepPass()}catch(e){}},10000);
+let WQ=[],WRUN=false;
+function wakeAll(first){const now=performance.now();items.forEach(i=>{i._act=now});
+  const cold=items.filter(itCold);if(!cold.length)return;
+  cold.forEach(i=>{if(!WQ.includes(i))WQ.push(i)});if(first&&WQ.includes(first)){WQ=WQ.filter(x=>x!==first);WQ.unshift(first)}
+  if(WRUN)return;WRUN=true;
+  (async()=>{try{while(WQ.length){const it=WQ.shift();if(items.indexOf(it)<0)continue;const pk=it.buffer&&it.buffer.__pk;
+    if(pk&&pk.cold){await pkHydrate(pk);if(!it.playing.size&&pk.ab&&!(typeof ed!=="undefined"&&ed.it===it)){pk.ab=null;PKC.delete(pk)} // queda solo en 16 bits: el de 32 se arma al tocar
+      mark(items.indexOf(it));await new Promise(r=>setTimeout(r,45))}}}finally{WRUN=false}})()}
+let ACTW=0;
+function actTick(e){const n=performance.now();if(n-ACTW<1000)return;ACTW=n;let first=null;try{const t=e&&e.target&&e.target.closest&&e.target.closest(".pad");if(t&&/^p\d+$/.test(t.id))first=items[+t.id.slice(1)]}catch(x){}wakeAll(first)}
+["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(ev=>document.addEventListener(ev,actTick,{passive:true,capture:true}));
+window.addEventListener("focus",()=>wakeAll());document.addEventListener("visibilitychange",()=>{if(!document.hidden)wakeAll()});
+function itMonoSet(it,on){const pk=it.buffer&&it.buffer.__pk;if(!pk)return;if(on){MONO.add(it.name);pk.fm=true;if(pk.ch)pkMono(pk)}else{MONO.delete(it.name);pk.fm=false;if(pk.n>1&&it.blob){pk.blob=it.blob;pk.ch=null;pk.ab=null;pk.cold=true;pkHydrate(pk)}}lsPut(MNK,MONO)}
 let padRaf=0;
 let padLast=0;
 function padTick(){const _n=performance.now();if(_n-padLast<45){padRaf=requestAnimationFrame(padTick);return}padLast=_n;let any=false;
@@ -2293,7 +2339,11 @@ function padTick(){const _n=performance.now();if(_n-padLast<45){padRaf=requestAn
   padRaf=any?requestAnimationFrame(padTick):0}
 let lastPlay=null;
 function play(idx,off,vol){
-  const it=items[idx];if(!it)return;off=off||0;lastPlay=it;backNote(it.blob);
+  const it=items[idx];if(!it)return;off=off||0;
+  if(itCold(it)){ // botón en reposo: se despierta (de ~0,3 s a 1 s según el largo) y recién ahí suena; el último pedido gana
+    const pk=it.buffer.__pk,tok=(it._wk=(it._wk||0)+1),el0=$("p"+idx);if(el0)el0.classList.add("waking");wakeAll(it);
+    pkHydrate(pk).then(ok=>{const k=items.indexOf(it);const el=$("p"+k);if(el)el.classList.remove("waking");if(it._wk===tok&&ok!==false&&k>=0)play(k,off,vol)});return}
+  it._act=performance.now();lastPlay=it;backNote(it.blob);
   if(ctx.state!=="running")ctx.resume();
   const s=ctx.createBufferSource();s.buffer=rb(it.buffer);
   {const g=ctx.createGain();g.gain.value=vol==null?1:vol;s.connect(g);g.connect(itGn(it));s._g=g} // v2.65 · nivel propio de cada golpe (modo instrumento) · v2.76: todo pasa por el volumen del botón
@@ -2305,6 +2355,7 @@ function play(idx,off,vol){
 // Primer toque: suena. Segundo toque: se detiene. Los demás botones siguen sonando (multiplay).
 function toggle(idx){const it=items[idx];if(!it)return;
   if(typeof ed!=="undefined"&&ed.src&&ed.it===it)edStop();
+  if(it._wk&&itCold(it)){it._wk++;const el=$("p"+idx);if(el)el.classList.remove("waking");return} // pidió tocar un botón en reposo y vuelve a tocarlo: cancela
   if(isInst(it)){instPlay(idx,1);return} // v2.65 · modo instrumento: teclado y mouse redisparan a volumen completo
   if(it.playing.size){it.playing.forEach(s=>{try{s.stop()}catch(e){}});return}
   play(idx)}
@@ -2463,7 +2514,7 @@ function renderMenu(){
   if(hidden.size){const b=document.createElement("button");b.className="restore";b.innerHTML=ICRS+"Restaurar ocultos ("+hidden.size+")";
     b.addEventListener("click",()=>{hidden.clear();try{localStorage.removeItem(HK)}catch(e){}location.reload()});list.appendChild(b)}
 }
-function mark(idx){const el=$("p"+idx);if(el&&items[idx]){el.classList.toggle("on",items[idx].playing.size>0);if(!items[idx].playing.size)el.classList.remove("fading")}document.body.classList.toggle("air",items.some(i=>i.playing.size>0));try{smcMark(idx)}catch(e){}}
+function mark(idx){const el=$("p"+idx);if(el&&items[idx]){el.classList.toggle("zz",itCold(items[idx]));el.classList.toggle("on",items[idx].playing.size>0);if(!items[idx].playing.size)el.classList.remove("fading")}document.body.classList.toggle("air",items.some(i=>i.playing.size>0));try{smcMark(idx)}catch(e){}}
 function remove(idx){const it=items[idx];it.playing.forEach(s=>{try{s.stop()}catch(e){}});
   if(it.base){hidden.add(it.name);try{localStorage.setItem(HK,JSON.stringify([...hidden]))}catch(e){}}
   delete colors[it.name];lvlDel(it.name);items.splice(idx,1);waiting=null;SEL.clear();BLINK.clear();render();save()}
@@ -2488,6 +2539,7 @@ function assign(idx,k){
 PALETTE.forEach(c=>{const b=document.createElement("button");b.style.background=c;b.title=c;b.setAttribute("aria-label","Color "+c);
   b.addEventListener("click",()=>setColor(c));$("sw").appendChild(b)});
 function openCm(x,y,idx){cmIdx=idx;cm.style.display="block";cmHidList();{const pr=isProt(items[idx]&&items[idx].blob),d=$("cdl");d.disabled=pr;d.title=pr?"Audio protegido: no se puede descargar":""}
+  {const it=items[idx];$("cfx").classList.toggle("on",KEEP.has(it.name));$("cfx").setAttribute("aria-checked",KEEP.has(it.name));const mo=MONO.has(it.name);$("cmo").classList.toggle("on",mo);$("cmo").setAttribute("aria-checked",mo);const pk=it.buffer&&it.buffer.__pk;$("cmo").style.display=pk&&pk.n<2&&!mo?"none":""}
   const w=cm.offsetWidth,h=cm.offsetHeight,L=Math.max(4,Math.min(x,innerWidth-w-8));
   cm.style.left=L+"px";cm.style.top=Math.max(4,Math.min(y,innerHeight-h-8))+"px";
   cm.classList.toggle("flip",L+w+244>innerWidth);$("mw").classList.remove("open");
@@ -2516,7 +2568,7 @@ $("cpick").addEventListener("change",e=>setColor(e.target.value));
 $("creset").addEventListener("click",()=>setColor(null));
 $("mcol").addEventListener("click",()=>$("mw").classList.toggle("open"));
 $("cdl").addEventListener("click",()=>{const it=items[cmIdx];hideCm();if(!it)return;if(isProt(it.blob)){protNote();return}
-  exportDlg({name:nice(it.name),ch:bufChans(it.buffer),sr:it.buffer.sampleRate,blob:it.blob,orig:true,origName:it.name})});
+  hotP(it.buffer).then(()=>exportDlg({name:nice(it.name),ch:bufChans(it.buffer),sr:it.buffer.sampleRate,blob:it.blob,orig:true,origName:it.name}))});
 $("cedit").addEventListener("click",()=>{const i=cmIdx;hideCm();edOpen(i)});
 /* cambiar la letra o número del botón sin pasar por el engranaje: se apreta la tecla nueva (si otro botón la tiene, se intercambian) */
 function askKey(idx){const it=items[idx];if(!it)return;
@@ -2678,7 +2730,7 @@ function edHold(){const r=[];if(ed.dirty)r.push("tiene cambios sin guardar");if(
 function edFollow(it){if(typeof MOB!=="undefined"&&MOB)return;if(ed.it===it)return;if(ed.it){const h=edHold();if(h.length){note("El editor sigue con «"+nice(ed.it.name)+"»: "+h.join(" y ")+". Guardalo, aplicalo o descartalo para que el editor siga a la botonera. La botonera funciona normal.","info","edlock",4500);return}}const i=items.indexOf(it);if(i>=0)edOpen(i,true)}
 const ed={hist:[],redo:[],clip:null,it:null,ch:null,sr:44100,sel:null,cur:0,src:null,t0:0,from:0,raf:0},edc=$("edc"),g2=edc.getContext("2d");
 const edN=()=>ed.ch[0].length;
-function edOpen(idx,quiet){const it=items[idx];if(!it)return;if(ed.it&&ed.dirty&&!confirm("¿Descartar los cambios del editor actual?"))return;if(ed.it&&ed.it!==it&&(kar.busy||stm.busy||cln.busy)&&!confirm("Hay un proceso de IA en curso en el editor. ¿Cancelarlo y abrir otro audio?"))return;
+function edOpen(idx,quiet){const it=items[idx];if(!it)return;if(itCold(it)){it._act=performance.now();hotP(it.buffer).then(()=>edOpen(idx,quiet));return}if(ed.it&&ed.dirty&&!confirm("¿Descartar los cambios del editor actual?"))return;if(ed.it&&ed.it!==it&&(kar.busy||stm.busy||cln.busy)&&!confirm("Hay un proceso de IA en curso en el editor. ¿Cancelarlo y abrir otro audio?"))return;
   edStop();const wasK=(typeof stm!=="undefined"&&stm.on)?"stm":(typeof kar!=="undefined"&&kar.on)?"kar":"",sameB=ed.it&&ed.it.buffer===it.buffer&&!ed.dirty;if(typeof kar!=="undefined"&&kar.on)karaOff(true);if(typeof stm!=="undefined"&&stm.on)stmOff(true);if(typeof cln!=="undefined"&&cln.on)clnOff(true);ed.it=it;ed.sr=it.buffer.sampleRate;ed.ch=[];for(let c=0;c<it.buffer.numberOfChannels;c++)ed.ch.push(new Float32Array(it.buffer.getChannelData(c)));
   ed.marks=normMarks(it.marks).map(m=>({p:Math.round(m.t*ed.sr),k:m.k}));ed.sel=null;ed.cur=0;ed.dirty=false;ed.hist=[];ed.redo=[];ed.v0=0;ed.v1=edN();{const pr=isProt(it.blob),b=$("eddl");b.disabled=pr;if(pr){b.dataset.t=b.title;b.title="Audio protegido: no se puede descargar"}else if(b.dataset.t!==undefined)b.title=b.dataset.t}$("ed").classList.add("open");$("edn").textContent=nice(it.name);$("edname").value="";edInfo();edDraw();
   {const e=BC.get(it.buffer);if(e){if(e.fast)kar.cache.set(ed.ch,e.fast);if(e.ia)kar.cacheIA.set(ed.ch,e.ia);if(e.stm)stm.cache.set(ed.ch,e.stm);kar.last=e.last||kar.last}
@@ -3750,7 +3802,7 @@ function recRowEl(it,drag){const kind=/^REC LIVE/.test(it.name)?"live":"back",pr
   pp.addEventListener("click",()=>{const k=items.indexOf(it);if(k<0)return;if(it.playing.size)it.playing.forEach(s=>{try{s.stop()}catch(e){}});else play(k)});
   const ed=document.createElement("button");ed.type="button";ed.className="re";ed.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4"/></svg><span>Editar</span>';ed.title="Abrir en el editor de audio";ed.setAttribute("aria-label","Editar");ed.addEventListener("click",()=>{const k=items.indexOf(it);if(k>=0)edOpen(k)});
   const dl=document.createElement("button");dl.type="button";dl.innerHTML=IC_DL;dl.disabled=pr;dl.title=pr?"Contiene audio de las carpetas protegidas: no se puede descargar":"Descargar esta grabación";dl.setAttribute("aria-label","Descargar");
-  dl.addEventListener("click",()=>{if(isProt(it.blob)){protNote();return}exportDlg({name:nice(it.name),ch:bufChans(it.buffer),sr:it.buffer.sampleRate,blob:it.blob,orig:true,origName:it.name})});
+  dl.addEventListener("click",()=>{if(isProt(it.blob)){protNote();return}hotP(it.buffer).then(()=>exportDlg({name:nice(it.name),ch:bufChans(it.buffer),sr:it.buffer.sampleRate,blob:it.blob,orig:true,origName:it.name}))});
   const de=document.createElement("button");de.type="button";de.className="rx";de.innerHTML=IC_DEL;de.title="Eliminar esta grabación";de.setAttribute("aria-label","Eliminar grabación");
   de.addEventListener("click",()=>{const k=items.indexOf(it);if(k>=0)askRemove(k,true)});
   if(drag){r.draggable=true;r.classList.add("dg");r.title="Arrastrá a la botonera o a una lista";
@@ -4255,7 +4307,7 @@ function tbItems(k){
     else{if(!ok)I.push({i:"link",t:"Reconectar",fn:medReconnect});
       else I.push({i:"copy",t:"Copiar lo que falta",s:nf+" audios",fn:()=>medSync(true)},{i:"restore",t:"Restaurar desde la carpeta",fn:medRestore});
       I.push({sep:1},{i:"folder",t:"Elegir otra carpeta",fn:medConnect},{i:"off",t:"Desconectar",del:1,fn:medDisconnect})}}
-  else if(k==="s"){I.push({i:"save",t:"Guardar sesión",s:"archivo",fn:()=>$("sesave").click()},{i:"folder",t:"Abrir sesión",s:"archivo",fn:()=>$("sesopen").click()},{sep:1},{i:"link",t:"Restablecer tamaños de las cajas",s:"ancho y alto automáticos",fn:()=>{rszReset();note("Tamaños de las cajas restablecidos.","info","rsz",3500)}},{i:"trash",t:"Limpiar botonera",del:1,fn:()=>$("sesclr").click()})}
+  else if(k==="s"){I.push({i:"save",t:"Guardar sesión",s:"archivo",fn:()=>$("sesave").click()},{i:"folder",t:"Abrir sesión",s:"archivo",fn:()=>$("sesopen").click()},{sep:1},{i:"restore",t:"Botones tranquilos",s:SLP?SLP+" min":"apagado",fn:slpCycle},{i:"link",t:"Restablecer tamaños de las cajas",s:"ancho y alto automáticos",fn:()=>{rszReset();note("Tamaños de las cajas restablecidos.","info","rsz",3500)}},{i:"trash",t:"Limpiar botonera",del:1,fn:()=>$("sesclr").click()})}
   else if(k==="l"){const vis=PLISTS.filter(L=>!L.closed);I.push({h:"Listas en vivo · "+vis.length+"/"+PLMAX});
     I.push({i:"plus",t:"Nueva lista",off:vis.length>=PLMAX&&!PLISTS[0].closed,fn:plNewClick});
     if(vis.length>1||(vis.length===1&&PLISTS.length>1))I.push({sep:1});
@@ -4790,12 +4842,12 @@ function memHealth(){const mb=window.__audioMB||0,ld=memLoad(),mon=MONS.some(m=>
   if(lv>0&&pl)tip.push("Cerrá el reproductor de video si ya no lo necesitás.");
   const state=lv===0?"Todo en orden: no hace falta cortar nada.":lv===1?"Va bien, pero ya conviene no sumar más cosas.":"Está justo: conviene cortar algo.";
   return{lv,mb,ld,heap,mon,pl,tip,state,short:"Audios en memoria: "+mb+" MB (sano hasta ~1500). Carga de la página: "+ld+" %. "+state+" Tocá para ver el detalle."}}
-function memBreak(){const seen=new Set();let bt=0,rc=0,ls=0,cold=0;const big=[],sz=p=>p.len*(p.ch?p.ch.length:0)*2;
-  items.forEach(i=>{const p=i.buffer&&i.buffer.__pk;if(!p||seen.has(p))return;seen.add(p);const b=sz(p);if(isRecOrig(i))rc+=b;else bt+=b;big.push([i.name,b])});
+function memBreak(){const seen=new Set();let bt=0,rc=0,ls=0,cold=0,zz=0;const big=[],sz=p=>p.len*(p.ch?p.ch.length:0)*2;
+  items.forEach(i=>{const p=i.buffer&&i.buffer.__pk;if(!p||seen.has(p))return;seen.add(p);if(p.cold){zz++;return}const b=sz(p);if(isRecOrig(i))rc+=b;else bt+=b;big.push([i.name,b])});
   PLISTS.forEach(L=>L.rows.forEach(r=>{if(r.t!=="f")return;const p=r.buffer&&r.buffer.__pk;if(!p)return;if(p.cold){cold++;return}if(seen.has(p))return;seen.add(p);ls+=sz(p);big.push([r.name,sz(p)])}));
-  big.sort((a,b)=>b[1]-a[1]);return{bt,rc,ls,cold,top:big.slice(0,5)}}
+  big.sort((a,b)=>b[1]-a[1]);return{bt,rc,ls,cold,zz,top:big.slice(0,5)}}
 function memReport(){const g=memHealth();const rows=["Audios en memoria: "+g.mb+" MB de ~1500 MB sanos (en 16 bits: "+(window.__audioPackMB||0)+" MB; armados en 32 bits para tocar o editar: "+(window.__audioCacheMB||0)+" MB, se sueltan solos)."];if(g.heap)rows.push("Memoria de la página (JS): "+g.heap+" MB.");
-  {const B=memBreak(),mb=x=>Math.round(x/1048576);rows.push("Dónde está: botones "+mb(B.bt)+" MB · grabaciones "+mb(B.rc)+" MB · temas sueltos de listas "+mb(B.ls)+" MB"+(B.cold?" · "+B.cold+" temas de lista en modo ahorro (se preparan al tocarlos)":"")+".");
+  {const B=memBreak(),mb=x=>Math.round(x/1048576);rows.push("Dónde está: botones "+mb(B.bt)+" MB · grabaciones "+mb(B.rc)+" MB · temas sueltos de listas "+mb(B.ls)+" MB"+(B.cold?" · "+B.cold+" temas de lista en modo ahorro (se preparan al tocarlos)":"")+(B.zz?" · "+B.zz+" botones en reposo (se despiertan solos con el mouse, el teclado o MIDI)":"")+".");
     if(B.top.length)rows.push("Los más pesados: "+B.top.map(x=>nice(x[0])+" ("+mb(x[1])+" MB)").join(", ")+".")}
   rows.push("Fluidez: la página estuvo ocupada "+g.ld+" % de los últimos 10 s.");rows.push(g.state);g.tip.forEach(t=>rows.push("• "+t));
   rows.push("Ojo: lo que gastan los videos de YouTube/Kick (reproductor y monitor) corre aparte y este indicador no lo puede medir; si se corta, probá quitarlos.");
@@ -5115,7 +5167,7 @@ function gridLand(ins){
 function gridMark(t){document.querySelectorAll(".cell.dins-b,.cell.dins-a").forEach(c=>c.classList.remove("dins-b","dins-a"));if(t&&t.cell)t.cell.classList.add(t.before?"dins-b":"dins-a")}
 async function plToButton(row,at,quiet){
   if(!row||row.t!=="f")return null;
-  const ex=plSameItem(row);let name=row.name,src=ex||row;
+  const ex=plSameItem(row);let name=row.name,src=ex||row;await hotP(src.buffer);
   if(ex){let k=1,n=nice(ex.name)+" (copia)";while(items.some(i=>i.name===n+".wav"||i.name===n))n=nice(ex.name)+" (copia "+(++k)+")";name=n+(/\.[^.]+$/.test(ex.name)?ex.name.match(/\.[^.]+$/)[0]:".wav")}
   const ob=src.buffer,buf=ctx.createBuffer(ob.numberOfChannels,ob.length,ob.sampleRate);for(let c=0;c<ob.numberOfChannels;c++)buf.copyToChannel(ob.getChannelData(c),c);
   const it=bufProp({name,blob:src.blob,buffer:buf,peaks:peaks(buf,48),key:freeKey(),base:false,playing:new Set(),marks:ex&&ex.marks?ex.marks.map(m=>Object.assign({},m)):undefined});
@@ -5221,6 +5273,8 @@ $p("plsolo").addEventListener("click",()=>{PL.solo=!PL.solo;plSt();plSave()});
 $p("plfile").addEventListener("change",async e=>{const f=Array.from(e.target.files);e.target.value="";await plAddFiles(f)});
   $p("plnew").addEventListener("click",()=>plNewClick());$p("plrm").addEventListener("click",()=>plRemove(PL))});
 setInterval(()=>plEach(()=>{if(PL.state==="play")plSt()}),200);
+$("cfx").addEventListener("click",()=>{const it=items[cmIdx];hideCm();if(!it)return;if(KEEP.has(it.name)){KEEP.delete(it.name);note("«"+nice(it.name)+"» vuelve a dormirse cuando no se usa.","info","keep",3500)}else{KEEP.add(it.name);wakeAll(it);note("«"+nice(it.name)+"» queda siempre listo: no pasa a reposo.","info","keep",3500)}lsPut(KPK,KEEP);mark(items.indexOf(it))});
+$("cmo").addEventListener("click",()=>{const it=items[cmIdx];hideCm();if(!it)return;const on=!MONO.has(it.name);itMonoSet(it,on);note(on?"«"+nice(it.name)+"» se guarda en mono en memoria (mitad de RAM).":"«"+nice(it.name)+"» vuelve a estéreo.","info","mono",4000)});
 $("cpl").addEventListener("click",()=>{const it=items[cmIdx];hideCm();if(!it)return;plAct(plUser());PL.rows.push(plMk(it.name,it.blob,it.buffer));plRender();plSave();note("Agregado a la lista: «"+nice(it.name)+"».","info","pl",3000)});
 
 /* ---- v1.79: cola de reproducción · próximo tema / al final de la lista en vivo ---- */
