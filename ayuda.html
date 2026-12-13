@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.95 · 13 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.96 · 13 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -179,7 +179,7 @@ details div{padding:0 14px 12px}
   <li>Mientras hay cambios sin guardar o un proceso en curso, el editor <b>mantiene su archivo</b> y la botonera sigue funcionando en paralelo. Hasta que guardes o descartes, el editor no cambia de audio.</li>
 </ul>
 <h3>Separar pistas</h3>
-<p>Separa voz y música (o hasta 6 instrumentos) para subir o bajar cada pista con faders. Hay modo rápido (en el navegador) y modo con IA (<b>Demucs</b>, requiere el helper): tarda más pero separa mucho mejor y es lo único que sirve con audios mono. Con 4 pistas: voz, batería, bajo y resto; con 6 además guitarra y piano. Podés usar <b>M</b> (mute) y <b>S</b> (solo), y después:</p>
+<p>Separa voz y música (o hasta 6 instrumentos) para subir o bajar cada pista con faders. Hay modo rápido (en el navegador) y modo con IA (<b>Demucs</b>, requiere el helper): tarda más pero separa mucho mejor y es lo único que sirve con audios mono. Por defecto separa en <b>4 pistas</b> (desde la 2.96): <b>voz, batería, bajo y melodía y sintes</b> (pianos, guitarras, vientos, cuerdas y sintetizadores juntos: la IA no los distingue entre sí). Si querés más detalle, elegí <b>6 pistas (+ guitarra y piano)</b> en la lista desplegable que está al lado del botón: separa además la guitarra y el piano y deja los sintes, cuerdas y vientos en <b>Sintes y otros</b> (la guitarra anda bien, el piano regular). Podés usar <b>M</b> (mute) y <b>S</b> (solo), y después:</p>
 <ul>
   <li>crear <b>un botón</b> con la mezcla, o <b>un botón por pista</b> que esté sonando,</li>
   <li><b>descargar</b> la mezcla (WAV o MP3),</li>
@@ -364,7 +364,8 @@ details div{padding:0 14px 12px}
 
 <details><summary>Los controles del editor están en gris</summary><div>Hay un proceso de IA corriendo (por ejemplo, separar pistas o limpiar audio). Se ve el porcentaje y el tiempo restante; al terminar vuelven a color.</div></details>
 
-<details><summary>¿Cómo separo la voz de la música?</summary><div>En el editor, <b>Separar pistas</b>. El modo rápido anda en el navegador; el modo IA (Demucs) necesita el helper, tarda más y separa mucho mejor. Después usá los faders o creá botones.</div></details>
+<details><summary>¿Cuánto tarda en separar pistas con IA? ¿Se puede acelerar?</summary><div>Depende de la computadora: en una de 4 núcleos (por ejemplo Ryzen 3 3200G) un tema de 4 minutos tarda unos 5 o 6 minutos, o sea alrededor de 1,4 veces la duración del tema. En una PC con placa de video NVIDIA tarda de 5 a 10 veces menos. Con 4 o con 6 pistas tarda parecido. Desde el helper 2.4 la consola (<code>ver-helper-en-vivo.bat</code>) anota al terminar cuánto llevó cada etapa (convertir, cargar la IA, separar, guardar) y cuántas veces la duración del tema. Si vas a separar antes del programa y querés dedicar la PC, creá junto al helper un archivo <code>karaoke.txt</code> con la línea <code>prioridad=normal</code> (o <code>alta</code>); por defecto el helper trabaja con prioridad baja para no cortar el audio en vivo. También se puede poner <code>hilos=4</code> y <code>solapamiento=0.1</code> (modelo en <code>karaoke-ejemplo.txt</code>). No hace falta reiniciar el helper.</div></details>
+<details><summary>¿Cómo separo la voz de la música?</summary><div>En el editor, <b>Separar pistas</b> (por defecto 4 pistas: voz, batería, bajo y melodía/sintes; la lista desplegable ofrece 6 pistas con guitarra y piano aparte). El modo rápido anda en el navegador; el modo IA (Demucs) necesita el helper, tarda más y separa mucho mejor. Después usá los faders o creá botones.</div></details>
 
 <details><summary>¿Cómo dejo la base para cantar encima?</summary><div>En Separar pistas, bajá la voz al mínimo y dejá la música al 100 %. Luego creá un botón o descargá la mezcla.</div></details>
 
