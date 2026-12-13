@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.94 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.95 · 12 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -275,7 +275,7 @@ details div{padding:0 14px 12px}
 </ul>
 
 <h2 id="m-tam">12. Tamaño de las cajas y resolución</h2>
-<p>La app se acomoda sola al ancho de la pantalla. Desde 900 px de ancho, <b>el logo, el Live FX y el helper quedan siempre en una sola fila y con el mismo alto</b> (por ejemplo en una pantalla de 1366×768 al 100 % de zoom, sin necesidad de bajar el zoom del navegador). Todo es «líquido»: cuando una caja se achica, lo que tiene adentro se adapta solo (letras más chicas y, si ya no hay lugar, botones solo con ícono; el nombre aparece al pasar el mouse). El logo también crece o se achica manteniendo su proporción. Por defecto el helper es más ancho que el Live FX; si querés otro reparto, arrastrá la manija que está entre los dos. El contenido del Live FX siempre ocupa todo el ancho de su caja, sin huecos.</p>
+<p>La app se acomoda sola al ancho de la pantalla. Desde 900 px de ancho, <b>el logo, el Live FX y el helper quedan siempre en una sola fila y con el mismo alto</b> (por ejemplo en una pantalla de 1366×768 al 100 % de zoom, sin necesidad de bajar el zoom del navegador). Todo es «líquido»: cuando una caja se achica, lo que tiene adentro se adapta solo (menos espacio entre letras y, si ya no hay lugar, botones solo con ícono; el nombre aparece al pasar el mouse). Desde la versión 2.95 <b>ningún texto baja de 14 px</b>, ni siquiera en la barra de arriba cuando se achica al bajar por la página. El logo también crece o se achica manteniendo su proporción. Por defecto el helper es más ancho que el Live FX; si querés otro reparto, arrastrá la manija que está entre los dos. El contenido del Live FX siempre ocupa todo el ancho de su caja, sin huecos.</p>
 <p>Además podés <b>cambiar el tamaño de cada caja</b> arrastrando el borde que las separa.</p>
 <table>
 <tr><th>Caja</th><th>Dónde está la manija</th><th>Qué cambia</th></tr>
@@ -289,6 +289,7 @@ details div{padding:0 14px 12px}
   <li><b>Doble clic</b> en la manija vuelve esa caja a su tamaño automático. También con el teclado: enfocá la manija con <kbd>Tab</kbd>, usá las <kbd>flechas</kbd> (<kbd>Shift</kbd> = pasos más grandes) y <kbd>Supr</kbd> o <kbd>Inicio</kbd> para volver a lo automático.</li>
   <li>Menú <b>Sesión → Restablecer tamaños de las cajas</b> deja todo automático de una vez.</li>
   <li><b>Varias listas</b> (reforzado en 2.79): las listas quedan siempre en la misma fila, una al lado de la otra, también con el monitor de video abierto. El ancho de la fila se reparte entre la botonera, las listas y el monitor: la manija de una lista se detiene sola cuando ya no queda lugar; si el monitor ocupa mucho, las listas más anchas ceden primero (hasta 220 px) y después la botonera puede achicarse hasta unos 380 px. Al cerrar el monitor o agrandar la ventana vuelven a los anchos que habías elegido. Solo si ni así entran (por ejemplo 3 listas con el monitor abierto en una pantalla de 1366 px) pasan a otra fila.</li>
+  <li><b>Letra más grande (2.95)</b>: todos los rótulos, botones, chips de salida, indicadores USR/MED/HLP/AUD y el pie tienen como mínimo 14 px. El texto de estado de la barra de arriba («Tocá un botón…», «Listo · helper…») tiene ahora más del doble de lugar. Los controles de play, stop y los faders no cambiaron de lugar.</li>
   <li>Los tamaños se guardan en este navegador y se mantienen al recargar. En pantallas de menos de 900 px las manijas no se muestran.</li>
 </ul>
 <div class="tip">Si necesitás más lugar para la botonera, ensanchá o achicá las listas y el monitor arrastrando sus bordes; la botonera usa el espacio que queda. No hace falta bajar el zoom del navegador.</div>
@@ -322,6 +323,8 @@ details div{padding:0 14px 12px}
 <details><summary>¿Se pierden mis botones si cierro el navegador?</summary><div>La botonera se guarda en el navegador y, si elegiste una carpeta <b>Media</b>, también en tu computadora. Además podés bajar una <b>sesión</b> desde el menú Sesión como respaldo.</div></details>
 
 <details><summary>¿Dónde se guardan mis audios?</summary><div>En el navegador (IndexedDB) y, si la elegiste, en la carpeta Media. Las sesiones guardadas no incluyen audios: se vuelven a tomar de esa carpeta. Las listas guardadas como <code>.botolista</code> sí los incluyen.</div></details>
+
+<details><summary>Las letras se ven más grandes que antes, ¿cambió algo más?</summary><div>No. En la versión 2.95 se agrandaron solo los textos que eran muy chicos (ahora ningún texto baja de 14 px) y se ajustaron espacios para que todo siga entrando sin barra de desplazamiento horizontal, también en 1366×768 y en el celular. Los botones hacen lo mismo de siempre y play, stop y los faders siguen en su lugar. La etiqueta <b>NUEVO</b> de un botón recién cargado ahora va sobre el borde de arriba del botón, para no tapar nada.</div></details>
 
 <details><summary>¿Necesito el helper?</summary><div>No para tocar botones, listas, editor, efectos ni grabar. Sí para bajar audio/video de links y para las funciones de IA (Separar pistas con Demucs, aislar voz).</div></details>
 
