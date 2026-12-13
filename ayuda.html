@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.98 · 13 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.99 · 13 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -80,7 +80,7 @@ details div{padding:0 14px 12px}
 <h2 id="m-inicio">1. Primeros pasos</h2>
 <p><b>Botonera al aire</b> es una botonera de sonidos para radio y streaming que funciona en el navegador (se recomienda <b>Chrome</b> o Edge en la computadora). Tiene botonera, listas de reproducción, editor de audio, efectos en vivo (delay y reverb), grabación y un <i>helper</i> opcional que baja audios y videos de links y hace las funciones de inteligencia artificial.</p>
 <ol>
-  <li>Entrá a <a href="https://pecallega.github.io/botonera/">pecallega.github.io/botonera</a>.</li>
+  <li>Entrá a <a href="https://pecallega.github.io/botonera/">pecallega.github.io/botonera</a>. Mientras arranca se ve la <b>pantalla de carga</b> (desde 2.99): el logo, una barra de progreso segmentada en cian, cuántos audios lleva cargados a la izquierda y el porcentaje a la derecha. Al llegar al 100 % la botonera aparece enseguida.</li>
   <li>Apretá <b>Cargar audios</b> (o arrastrá archivos MP3, WAV, OGG, M4A o FLAC a cualquier parte de la página). Se crea un botón por cada archivo.</li>
   <li>Tocá un botón o apretá su letra/número para que suene. <b>Stop</b> corta todo.</li>
   <li>Elegí tu carpeta <b>Media</b> (menú Media de la barra de arriba) para que los audios y la botonera queden guardados en tu computadora.</li>
@@ -159,6 +159,8 @@ details div{padding:0 14px 12px}
   <li><b>Rueda del mouse</b> (desde 2.85): mueve los temas de la lista en cualquier parte de ella y también en el hueco entre listas (se mueve la más cercana).</li>
   <li><b>Play actual</b> (<kbd>Ctrl</kbd>+<kbd>A</kbd>): lleva la lista hasta el tema que suena o el elegido.</li>
   <li><b>Siempre a la vista</b> (desde 2.97): en la computadora cada lista acompaña el scroll y queda pegada debajo de la barra de arriba, sin que se tape su nombre. La lista entra siempre entera en la pantalla: si tiene muchos temas, se desplazan adentro (rueda del mouse o barrita) y los controles quedan fijos. Al crear una lista nueva con <b>+</b>, la página la trae a la vista.</li>
+  <li><b>Nunca una debajo de la otra</b> (desde 2.99): con hasta 3 listas, todas quedan en la misma fila, al lado de la botonera, también con un monitor de video abierto. Si falta lugar, primero se angostan las listas (hasta 190 px) y la botonera (hasta 320 px); después el monitor se angosta solo (sin cambiar el ancho que le hayas dado); y si ni así entra, el monitor pasa a su propia fila, debajo. Cuando una lista queda angosta, los botones <b>Listas</b>, <b>Vaciar</b> y <b>Agregar</b> muestran el ícono arriba del texto.</li>
+  <li><b>Bordes alineados</b> (desde 2.99): sin monitores abiertos, la última lista llega exactamente al mismo borde derecho que el helper y el editor.</li>
   <li><b>Menú Listas</b> (guardar, cargar, borrar, descargar o abrir archivo): desde 2.97 se abre <b>flotando</b> sobre la lista, sin empujar los temas. Se cierra con <kbd>Esc</kbd>, con un clic afuera o tocando de nuevo <b>Listas</b>, y se cierra solo al cargar o abrir una lista para que la veas enseguida.</li>
   <li><b>Temas nuevos</b> (desde 2.97): los últimos temas que entraron a una lista titilan en blanco con el cartel <b>NUEVO</b>, así sabés dónde cayeron. La marca queda hasta que agregás los próximos.</li>
   <li><b>Un solo archivo por vez</b>: al terminar el tema no suena el siguiente; queda listo.</li>
@@ -239,7 +241,7 @@ details div{padding:0 14px 12px}
 <h2 id="m-helper">7. Helper, links y monitor</h2>
 <p>El <b>helper</b> es un programa pequeño que corre en tu PC (<code>botonera-helper.py</code>). Habilita descargar audio y video de links y las funciones de IA (Demucs, aislar voz). El estado se ve en la barra de arriba («HLP»). Sin helper, el resto de la botonera funciona igual.</p>
 <ul>
-  <li><b>Buscador de links</b>: pegá un link (YouTube, Instagram abierto, etc.) o buscá. Podés pedir <i>solo la imagen (sin sonido)</i> o <i>imagen y sonido</i>. Los videos de más de 4 horas se rechazan.</li>
+  <li><b>Buscador de links</b>: pegá un link (YouTube, Instagram abierto, etc.) o buscá. Podés pedir <i>solo la imagen (sin sonido)</i> o <i>imagen y sonido</i>. Los videos de más de 4 horas se rechazan. Desde 2.99 los <b>resultados</b> se muestran dentro del panel con su propia barrita para desplazarse: no se enciman con la Voz IA ni agrandan el panel. Mientras hay resultados, la Voz IA queda compacta (solo la caja de texto); al tocarla vuelven a aparecer idioma, voz, Escuchar y Crear botón.</li>
   <li><b>Buscar en Spotify</b> (desde la versión 2.92, opcional): a la izquierda del buscador hay dos botones con el logo de cada fuente, <b>YouTube</b> y <b>Spotify</b> (desde la versión 2.93): elegí uno y lo que escribas se busca ahí; la elección queda guardada. Si Spotify aparece apagado, al pasar el mouse o tocarlo dice qué falta (helper conectado, helper nuevo o el archivo <code>spotify.txt</code>). También podés escribir <code>sp: charly garcia</code> y apretar Enter desde cualquiera de los dos, y con YouTube elegido aparece al final de las sugerencias una fila con la etiqueta <b>Spotify</b>. El helper busca (título, artista, álbum, duración y carátula) y muestra hasta 10 resultados por vez, con «Buscar más» hasta 40. Al elegir uno se abre en el monitor con el <b>reproductor oficial de Spotify</b>, igual que un link pegado de YouTube o SoundCloud. Con tu sesión de Spotify Premium abierta en ese navegador suena completo y sin anuncios; sin sesión suena solo un fragmento. Spotify <b>no se descarga ni se pasa a los botones</b> (esas opciones aparecen apagadas) y no pasa por el audio de la botonera: el volumen se maneja en su propio reproductor. Hace falta crear una vez una app gratis en <i>developer.spotify.com</i> (nivel «Personal») y copiar su Client ID y Client secret en el archivo <code>spotify.txt</code> junto al helper (modelo: <code>spotify-ejemplo.txt</code>). Las claves quedan solo en la PC del helper.</li>
   <li><b>Monitor en vivo</b>: un canal siempre en mute para ver el aire o la competencia.</li>
   <li><b>Pantalla de salida</b>: se elige la pantalla (física o virtual, para OBS / vMix) y la salida de audio del video; <b>Enviar</b> manda el video del reproductor a esa salida.</li>
@@ -345,6 +347,12 @@ details div{padding:0 14px 12px}
 <details><summary>Al bajar por la página se tapaba el nombre de la lista</summary><div>Desde la versión 2.97 la lista queda pegada debajo de la barra de arriba y nunca es más alta que la pantalla: el nombre y los controles quedan siempre a la vista y los temas se desplazan adentro.</div></details>
 
 <details><summary>El menú «Listas» me desarmaba la lista</summary><div>Desde la versión 2.97 se abre flotando sobre la lista y no empuja los temas. Cerralo con <kbd>Esc</kbd>, con un clic afuera o tocando otra vez <b>Listas</b>; al cargar una lista se cierra solo.</div></details>
+
+<details><summary>Abrí una lista nueva (o un monitor) y una lista quedó debajo de otra</summary><div>Desde la versión 2.99 eso no pasa: las listas siempre quedan en la misma fila. Si no hay lugar, se angostan listas y botonera, después el monitor, y como último recurso el monitor baja a su propia fila (nunca las listas).</div></details>
+
+<details><summary>Los resultados del buscador se encimaban con la Voz IA</summary><div>Desde la versión 2.99 los resultados ocupan solo el espacio libre del panel y se desplazan adentro. La Voz IA queda compacta mientras hay resultados; tocá su caja de texto para ver todas sus opciones.</div></details>
+
+<details><summary>¿Qué muestra la pantalla de carga?</summary><div>Desde la versión 2.99, una barra de progreso segmentada con el porcentaje y cuántos audios lleva cargados (por ejemplo «Cargando audios… 7/12»). Ya no tiene el brillo diagonal ni el desenfoque: cuando termina, la botonera aparece enseguida.</div></details>
 
 <details><summary>¿Necesito el helper?</summary><div>No para tocar botones, listas, editor, efectos ni grabar. Sí para bajar audio/video de links y para las funciones de IA (Separar pistas con Demucs, aislar voz).</div></details>
 

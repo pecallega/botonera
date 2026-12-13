@@ -1656,6 +1656,56 @@ html body .plr .plnwt{flex:none;margin-left:6px;padding:0 5px;background:#fff;co
 #ed .stre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;width:100%;margin:2px 0 4px}
 #ed .stre .stsep{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
 #ed .stre #kapn{font-size:.82rem;padding:6px 8px;max-width:100%;min-width:0;flex:0 1 auto}
+
+/* ---------- v2.99 · Pantalla de carga con estética de progreso (sin brillo diagonal, sin desenfoques, salida rápida) ---------- */
+html body #splash{background:radial-gradient(700px 420px at 50% 42%,rgba(0,229,255,.10),transparent 70%),linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px) 0 0/100% 32px,#06080d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:22px;transition:opacity .35s ease!important}
+html body #splash::after{content:none!important;animation:none!important}
+html body #splash .spin{display:none!important}
+html body #splash .lg{width:min(46vw,240px);animation:spin-in .45s cubic-bezier(.2,.8,.2,1) both!important;filter:drop-shadow(0 0 18px rgba(0,229,255,.22))}
+@keyframes spin-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html body #splash .pbar{position:relative;width:min(72vw,380px);height:12px;padding:3px;box-sizing:content-box;border:1px solid rgba(0,229,255,.35);border-radius:4px;background:#03050a;box-shadow:0 0 18px rgba(0,229,255,.12),inset 0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+html body #splash .pbar::before{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(90deg,rgba(0,229,255,.10) 0 9px,transparent 9px 12px)}
+html body #splash .pbar i{position:relative;height:100%;border-radius:0;background:repeating-linear-gradient(90deg,#00e5ff 0 9px,transparent 9px 12px)!important;filter:drop-shadow(0 0 6px rgba(0,229,255,.8));transition:width .25s cubic-bezier(.3,.7,.3,1)!important}
+html body #splash .sprow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:min(72vw,380px);margin-top:-10px}
+html body #splash .sprow .tx{color:var(--mut);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #splash .sppc{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;color:#00e5ff;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(0,229,255,.55)}
+html body #splash.off{opacity:0!important;transform:none!important;transition:opacity .35s ease!important}
+/* la app aparece con un fundido corto, sin desenfoque ni zoom */
+html body>*:not(#splash){transition:opacity .4s ease!important}
+html body.booting>*:not(#splash){filter:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){html body #splash .lg{animation:none!important}html body #splash .pbar i{transition:none!important}}
+
+
+/* ---------- v2.99 · Alineación: sin monitores abiertos, la columna derecha no ocupa lugar (la última lista llega al mismo borde derecho que el encabezado y el editor) ---------- */
+#rcol:not(:has(>.vpa.open,>.mon.open:not(.hid))){width:0!important;min-width:0!important;margin-left:-16px!important;padding:0!important;border:0!important}
+#rcol:not(:has(>.vpa.open,>.mon.open:not(.hid)))>.rsz-v{display:none!important}
+
+/* ---------- v2.99 · Las listas nunca se apilan: el monitor se angosta solo (s-rcwa) o baja a su fila (rcdown) ---------- */
+body.s-rcwa #rcol .vpa.open,body.s-rcwa #rcol .mon.open:not(.hid){width:var(--rcwa)!important;max-width:var(--rcwa)!important}
+@media (min-width:901px){#stage.mpl #lstL,#stage.mpl #lstR{flex-shrink:0}}
+@media (min-width:1000px){#stage.mpl #lstL,#stage.mpl #lstR{flex-wrap:nowrap!important}}
+body.rcdown #stage.mpl{flex-wrap:wrap!important;row-gap:16px}
+body.rcdown #stage.mpl #gcol{flex-basis:var(--gmin)!important}
+body.rcdown #stage.mpl #lstL,body.rcdown #stage.mpl #lstR{flex-wrap:nowrap!important}
+body.rcdown #rcol{order:99;flex:0 0 100%!important;width:auto!important;position:static!important;align-items:flex-end;margin-left:0!important}
+
+/* listas angostas (cuando cede el ancho): Listas / Vaciar / Agregar con el ícono arriba del texto, sin encimarse */
+#stage .plp{container-type:inline-size}
+@container (max-width:240px){
+  .plact{gap:4px!important}
+  .plact .plb{flex-direction:column!important;gap:3px!important;padding:5px 2px!important;letter-spacing:.02em!important;min-width:0!important;line-height:1.1}
+}
+
+/* ---------- v2.99 · Buscador del helper: con resultados, Voz IA queda compacta y los resultados usan el resto del panel con scroll propio (nada se encima) ---------- */
+@media (min-width:901px){
+  html body .lk:has(>#lkres:not(:empty)){grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+  html body .lk:has(>#lkres:not(:empty))>.lktts{min-height:min-content!important;overflow:visible}
+  html body .lk:has(>#lkres:not(:empty))>.lktts textarea{height:40px!important;min-height:40px!important;max-height:40px!important;resize:none}
+  html body .lk>#lkres{min-height:0!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;contain:size;align-self:stretch}
+  html body .lk>#lkres .lkl{max-height:none!important;overflow:visible!important}
+}
+html body #lkres .lkl>*{background-color:#0a0f18}
+@media (min-width:901px){html body .lk:has(>#lkres:not(:empty))>.lktts:not(:focus-within):has(#ttxt:placeholder-shown)>.lkr.acts{display:none!important}}
 </style>
 </head>
 <body class="booting">
@@ -1860,7 +1910,7 @@ html body .plr .plnwt{flex:none;margin-left:6px;padding:0 5px;background:#fff;co
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.98 · 13 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.98</span></footer>
+<footer id="sig" title="Versión 2.99 · 13 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.99</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -3769,21 +3819,34 @@ function plGeom(){const st=$("stage");const ls=[...document.querySelectorAll("#s
   const gaps=16*(bx+(rw>0?1:0))+14*Math.max(0,ls.length-bx);
   return{ls,rw,gaps,cw:st?st.clientWidth:1200}}
 function plPlan(){ // anchos finales de cada lista y mínimo de la botonera
+  /* v2.99 · las listas NUNCA se apilan: si no entra todo, primero ceden listas (220→190 px) y botonera (380→320 px),
+     después el monitor se angosta solo (sin tocar el ancho guardado, mínimo 280 px) y, como último recurso, el monitor baja a su propia fila. */
   const g=plGeom(),ls=g.ls;const d=ls.map(p=>{const e=Math.round(plEff(p));return e>0?e:plAuto()});
-  let room=g.cw-g.rw-g.gaps-GC_MIN,gm=GC_MIN,f=d.slice();
-  if(d.reduce((a,x)=>a+x,0)>room){
-    let lo=PL_MIN,hi=Math.max(...d,PL_MIN);const sum=L=>d.reduce((a,x)=>a+Math.min(x,Math.max(L,0)),0);
-    if(sum(PL_MIN)<=room){for(let i=0;i<24;i++){const m=(lo+hi)/2;if(sum(m)<=room)lo=m;else hi=m}f=d.map(x=>Math.floor(Math.min(x,lo)))}
-    else{f=d.map(x=>Math.min(x,PL_MIN));const need=f.reduce((a,x)=>a+x,0);gm=Math.max(GC_MIN2,Math.min(GC_MIN,g.cw-g.rw-g.gaps-need))}}
-  return{ls,d,f,gm,g}}
+  const rc=$("rcol"),B=document.body,sig=rc?[...rc.children].filter(k=>k.matches(".vpa.open,.mon.open:not(.hid)")).map(k=>k.id+"."+k.className).join("|"):"";
+  if(rc&&(B.classList.contains("s-rcwa")||B.classList.contains("rcdown"))&&rc._sig!==sig){B.classList.remove("s-rcwa","rcdown");g.rw=rc.offsetParent!==null?rc.getBoundingClientRect().width:0;rc._nat=g.rw;rc._sig=sig}
+  else if(rc&&!B.classList.contains("s-rcwa")&&!B.classList.contains("rcdown")){rc._nat=g.rw;rc._sig=sig;const kw=[...rc.children].filter(k=>k.matches(".vpa.open,.mon.open:not(.hid)")).map(k=>k.getBoundingClientRect().width);rc._pad=kw.length?Math.max(0,Math.round(g.rw-Math.max(...kw))):0}
+  const nat=sig?(rc._nat||g.rw||460):0,gw=rw=>g.gaps-(g.rw>0?16:0)+(rw>0?16:0);
+  const solve=(rw,pm,gm2)=>{const cw=g.cw-rw-gw(rw)-3;let room=cw-GC_MIN,gm=GC_MIN,f=d.slice();
+    if(d.reduce((a,x)=>a+x,0)>room){
+      let lo=pm,hi=Math.max(...d,pm);const sum=L=>d.reduce((a,x)=>a+Math.min(x,Math.max(L,0)),0);
+      if(sum(pm)<=room){for(let i=0;i<24;i++){const m=(lo+hi)/2;if(sum(m)<=room)lo=m;else hi=m}f=d.map(x=>Math.floor(Math.min(x,lo)))}
+      else{f=d.map(x=>Math.min(x,pm));const need=f.reduce((a,x)=>a+x,0);gm=Math.max(gm2,Math.min(GC_MIN,cw-need))}}
+    return{f,gm,ok:f.reduce((a,x)=>a+x,0)+gm<=cw+1}};
+  let s=solve(nat,PL_MIN,GC_MIN2),rcw=0,down=false;
+  if(!s.ok)s=solve(nat,PL_MIN2,GC_MIN3);
+  if(!s.ok&&nat>0){const need=d.reduce((a,x)=>a+Math.min(x,PL_MIN2),0)+GC_MIN3,fw=Math.floor(g.cw-gw(1)-need-6); /* -6: margen para el borde del monitor y el redondeo, si no la botonera quedaba unos px por encima de su mínimo */
+    if(fw>=RC_MIN){rcw=Math.min(nat,fw);s=solve(rcw,PL_MIN2,GC_MIN3)}else{down=true;s=solve(0,PL_MIN2,GC_MIN3)}}
+  return{ls,d,f:s.f,gm:s.gm,g,rcw,down}}
+const PL_MIN2=190,GC_MIN3=320,RC_MIN=280;
 function plCap(me){const pl=plPlan(),g=pl.g,i=pl.ls.indexOf(me);
   const oth=pl.ls.reduce((a,p,k)=>k===i?a:a+pl.f[k],0);
   return Math.max(PL_MIN,Math.min(720,Math.floor(g.cw-g.rw-g.gaps-GC_MIN-oth-3)))}
 function rszApply(){const h=document.documentElement,b=document.body,st=$("stage");
   const mp=window.innerWidth>=901&&st&&st.classList.contains("mpl");
   if(mp){const pl=plPlan();pl.ls.forEach((p,i)=>{const e=Math.round(plEff(p)),n=(e>0||pl.f[i]<pl.d[i])?pl.f[i]:0;p._w=n;if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});
-    st.style.setProperty("--gmin",pl.gm+"px")}
-  else{document.querySelectorAll("#stage .plp").forEach(p=>{const n=Math.round(plEff(p));p._w=n>0?n:0;if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});if(st)st.style.removeProperty("--gmin")}
+    st.style.setProperty("--gmin",pl.gm+"px");
+    b.classList.toggle("rcdown",!!pl.down);if(pl.rcw>0){const rc=$("rcol");h.style.setProperty("--rcwa",Math.max(RC_MIN-20,pl.rcw-((rc&&rc._pad)||0))+"px");b.classList.add("s-rcwa")}else{h.style.removeProperty("--rcwa");b.classList.remove("s-rcwa")}}
+  else{b.classList.remove("rcdown","s-rcwa");h.style.removeProperty("--rcwa");document.querySelectorAll("#stage .plp").forEach(p=>{const n=Math.round(plEff(p));p._w=n>0?n:0;if(n>0){p.style.setProperty("--plw",n+"px");p.classList.add("plw-s")}else{p.style.removeProperty("--plw");p.classList.remove("plw-s")}});if(st)st.style.removeProperty("--gmin")}
   [["lkw","--lkw","s-lkw"],["stgh","--stgh","s-stgh"],["rcw","--rcw","s-rcw"]].forEach(([k,v,c])=>{const n=Math.round(+LAY[k]||0);if(n>0){h.style.setProperty(v,n+"px");b.classList.add(c)}else{h.style.removeProperty(v);b.classList.remove(c)}})}
 const RSZ_DEF={edh:150};
 const rszBox={ // cada manija: tamaño actual, límites y de qué lado se agranda
@@ -5864,7 +5927,7 @@ window.addEventListener("error",e=>{if(/ResizeObserver loop/i.test(e.message||""
     for(const x of[L,R]){x.style.flex="";x.style.width=""}
     if(!st.classList.contains("mpl")||matchMedia("(max-width:900px)").matches)return;
     const a=vis(L),b=vis(R);if(!a.length&&!b.length)return;
-    const rw=rc?rc.getBoundingClientRect().width:0;
+    const rw=rc&&!document.body.classList.contains("rcdown")?rc.getBoundingClientRect().width:0; // v2.99: con el monitor en su propia fila no resta ancho
     const items=1+(a.length?1:0)+(b.length?1:0)+(rc&&rw>0?1:0);
     const avail=st.clientWidth-MINC-rw-(items-1)*SG;
     /* v2.78 · las listas pueden tener anchos distintos (manijas por lista): se arman filas según el ancho REAL de cada una.
@@ -5873,6 +5936,8 @@ window.addEventListener("error",e=>{if(/ResizeObserver loop/i.test(e.message||""
     const rowsW=(ws,lim)=>{let mx=0,cur=0,n=0;ws.forEach(x=>{if(n&&cur+G+x>lim){mx=Math.max(mx,cur);cur=x;n=1}else{cur=n?cur+G+x:x;n++}});return Math.max(mx,cur)};
     const wa=W(a),wb=W(b);let la=1e9,lb=1e9;
     const boxW=()=>[a.length?rowsW(wa,la):0,b.length?rowsW(wb,lb):0];
+    const nowrap=matchMedia("(min-width:1000px)").matches; /* v2.99.1: desde 1000 px las listas no se parten en filas (CSS: nowrap), así que cada caja mide la suma de sus listas; antes una lista de más quedaba tapada por el monitor */
+    if(nowrap){const sm=ws=>ws.reduce((t,x)=>t+x,0)+G*Math.max(0,ws.length-1);la=lb=1e9;if(a.length)L.style.flex="0 0 "+(sm(wa)+1)+"px";if(b.length)R.style.flex="0 0 "+(sm(wb)+1)+"px";return}
     for(let k=0;k<20;k++){const[ba,bb]=boxW();if(ba+bb+(ba&&bb?0:0)<=avail)break;
       const minA=wa.length?Math.max(...wa):0,minB=wb.length?Math.max(...wb):0;
       if(ba>=bb&&ba>minA)la=ba-1;else if(bb>minB)lb=bb-1;else if(ba>minA)la=ba-1;else break}
@@ -6460,6 +6525,18 @@ document.addEventListener("keydown",e=>{if(e.key==="F1"&&!e.ctrlKey&&!e.altKey&&
     }catch(e){console.warn(e)}
     return out};
 })();
+
+/* v2.99 · Pantalla de carga: el texto de estado va a la izquierda y el porcentaje a la derecha, debajo de la barra (se lee del ancho que ya pone setProg). */
+(function(){const sp=$("splash"),bar=$("spbar"),tx=$("sptx");if(!sp||!bar||!tx)return;
+  const row=document.createElement("div");row.className="sprow";const pc=document.createElement("span");pc.className="sppc";pc.setAttribute("aria-hidden","true");
+  tx.parentNode.insertBefore(row,tx);row.appendChild(tx);row.appendChild(pc);
+  const upd=()=>{const w=parseFloat(bar.style.width)||0;pc.textContent=Math.round(w)+" %"};upd();
+  new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:["style"]});
+})();
+
+
+/* v2.99 · al abrir, cerrar u ocultar un monitor se recalcula el reparto de la fila (las listas no se apilan) */
+(function(){const rc=$("rcol");if(!rc)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{try{rszApply()}catch(e){}},60)}).observe(rc,{attributes:true,subtree:true,attributeFilter:["class"]})})();
 </script>
 </body>
 </html>
