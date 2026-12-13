@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.102 · 13 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.103 · 13 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -174,6 +174,7 @@ details div{padding:0 14px 12px}
 <ul>
   <li><b>Selección</b>: arrastrá sobre la onda. Copiar <kbd>Ctrl+C</kbd>, cortar <kbd>Ctrl+X</kbd>, pegar <kbd>Ctrl+V</kbd> (en el cursor o reemplazando la selección), borrar <kbd>Supr</kbd>. <b>Deshacer</b> <kbd>Ctrl+Z</kbd> y <b>rehacer</b> <kbd>Ctrl+Y</kbd>.</li>
   <li><b>Play / pausa</b>: <kbd>Espacio</kbd>. <kbd>Inicio</kbd> y <kbd>Fin</kbd> llevan el cursor al principio o al final.</li>
+  <li><b>Loop</b> (desde la 2.103): el botón <b>Loop</b>, al lado de <b>Play</b>, repite el audio: cuando llega al final vuelve a empezar solo, hasta que toques <b>Stop</b>. Si hacés una <b>selección</b> en la forma de onda, se repite <b>solo ese tramo</b>, y si la cambiás mientras suena, el loop pasa al tramo nuevo apenas la dejás quieta un instante. Se puede prender y apagar mientras suena (sigue desde donde estaba). Cuando está prendido el botón se ve en verde; la botonera se acuerda de cómo lo dejaste. Un tramo de menos de 50 milisegundos no hace loop. Es solo para escuchar y ajustar en el editor: no cambia el audio ni lo que se guarda.</li>
   <li><b>Crear botón con la selección</b>: genera un botón nuevo solo con ese fragmento.</li>
   <li><b>Fade in / Fade out</b> y <b>Comprimir</b> (umbral y ratio; 0 o 1 = sin compresión) se aplican a la selección, o a todo el audio si no hay selección.</li>
 </ul>
@@ -189,6 +190,7 @@ details div{padding:0 14px 12px}
 <ul>
   <li>crear <b>un botón</b> con la mezcla, o <b>un botón por pista</b> que esté sonando,</li>
   <li><b>descargar</b> la mezcla (WAV o MP3),</li>
+  <li><b>bajar las pistas separadas</b> (desde la 2.103) con <b>Bajar pistas</b>: elegís cuáles (las 4 o las 6, o solo algunas) y baja cada una <b>completa y sin tocar</b> como archivo WAV; si elegís varias vienen juntas en <b>un solo ZIP</b> con un WAV por pista (por ejemplo «Tema · Voz.wav», «Tema · Batería.wav»…), y si elegís una sola baja directamente el WAV. Los faders, M y S no se aplican a lo que se baja (para eso están <b>Descargar</b> y <b>Crear audio nuevo</b>, que usan la mezcla). Los audios protegidos del repositorio no se pueden bajar.</li>
   <li><b>aplicar al editor</b> (se puede deshacer) o cerrar sin cambios.</li>
 </ul>
 <p>Atajos (desde la 2.98, en el panel de pistas): <b>Quitar voz</b> silencia la voz y deja todo lo demás al 100 % (la base para cantar encima), <b>Solo voz</b> deja únicamente la voz y <b>Todas al 100 %</b> vuelve todo a como estaba. Siguen funcionando <b>M</b>, <b>S</b> y los faders por pista.</p>
@@ -390,6 +392,8 @@ details div{padding:0 14px 12px}
 <details><summary>¿Cómo separo la voz de la música?</summary><div>En el editor, <b>Separar pistas</b>. Con el helper hace un solo proceso con IA (Demucs) y deja 4 pistas: voz, batería, bajo y melodía/sintes (la lista desplegable ofrece 6 pistas con guitarra y piano aparte). Para la base de karaoke apretá <b>Quitar voz</b>; para la voz sola, <b>Solo voz</b>. Después podés usar los faders o crear botones. Sin el helper se usa el modo rápido del navegador (solo voz y música, no sirve con mono).</div></details>
 <details><summary>¿Por qué había dos botones de IA y se procesaba dos veces?</summary><div>Era un defecto de diseño: «Separar con IA» (voz y música) y «Separar en pistas» mandaban trabajos distintos al helper, y si usabas los dos el tema se procesaba dos veces. Desde la versión 2.98 hay un solo camino: <b>Separar pistas</b> separa una sola vez y de esas pistas salen también la voz y la música. El modo rápido del navegador queda solo para cuando no hay helper.</div></details>
 
+<details><summary>¿Puedo bajar las pistas separadas (voz, batería, bajo…)?</summary><div>Sí, desde la versión 2.103: cuando termina de separar, en el panel de pistas apretá <b>Bajar pistas</b>. Se abre una lista con las pistas (4 o 6, según lo que separaste); dejá las que quieras y tocá <b>Bajar</b>. Con varias baja <b>un ZIP</b> con un archivo WAV por pista; con una sola baja el WAV. Salen completas, sin los faders ni los M/S. Si el helper ya no tiene las pistas (se reinició), las arma desde la memoria del navegador, así que sigue funcionando mientras no cierres el editor. Los audios protegidos no se pueden bajar.</div></details>
+<details><summary>¿Cómo repito un audio o solo un pedazo en el editor?</summary><div>Con el botón <b>Loop</b>, al lado de <b>Play</b> (desde la 2.103). Prendelo (queda en verde) y apretá Play: al llegar al final vuelve a empezar. Para repetir solo un tramo, arrastrá sobre la forma de onda para seleccionarlo antes o durante la reproducción: se repite solo esa parte. Apagando <b>Loop</b> el audio sigue hasta el final y se detiene; <b>Stop</b> (o la barra espaciadora) corta el loop en cualquier momento.</div></details>
 <details><summary>¿Cómo dejo la base para cantar encima?</summary><div>En Separar pistas, bajá la voz al mínimo y dejá la música al 100 %. Luego creá un botón o descargá la mezcla.</div></details>
 
 <details><summary>La voz suena metálica o «bajo el agua» al limpiar audio</summary><div>Bajaste demasiado el ruido: reducí la cantidad. Subila de a poco hasta que moleste el ruido y no se note el efecto en la voz.</div></details>
