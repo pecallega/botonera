@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.94 · 10 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.95 · 13 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -86,6 +86,15 @@ details div{padding:0 14px 12px}
   <li>Elegí tu carpeta <b>Media</b> (menú Media de la barra de arriba) para que los audios y la botonera queden guardados en tu computadora.</li>
   <li>Elegí la placa de sonido en <b>Salida</b>: la botonera, la lista y el editor pueden salir por placas distintas.</li>
 </ol>
+<h3>Colores de la pantalla (desde 2.95)</h3>
+<p>La botonera usa un estilo oscuro azulado con un código de colores fijo, para entender de un vistazo qué pasa en pleno aire:</p>
+<ul>
+  <li><b>Rojo</b>: lo que está sonando al aire (el botón que suena se enciende en rojo), <b>Parar todo</b> y la luz <b>AIRE</b>.</li>
+  <li><b>Cian</b>: lo que elegiste (por ejemplo Español, Femenina o Audio + video) y el borde que se ilumina al pasar el mouse. Con el teclado (<kbd>Tab</kbd>) el control enfocado se marca con un contorno cian.</li>
+  <li><b>Vúmetros</b>: cian en nivel normal, amarillo cerca del máximo y rojo en el pico, en el vúmetro general, en el de cada botón, en las listas y en el editor.</li>
+  <li>Los botones con <b>color propio</b> (elegido en el menú Color) y los marcados <b>NUEVO</b> conservan su color.</li>
+</ul>
+<p>En la computadora, el <b>logo</b> va en una tarjeta del mismo alto que los paneles de al lado y, debajo, la luz <b>AIRE</b>: queda apagada (gris) y se enciende en rojo mientras suena un botón o el Live audio FX está en ON. Los tamaños de letra y la ubicación de los controles no cambiaron.</p>
 <div class="tip">Los audios se guardan en memoria en <b>16 bits</b> (el estándar de radio, 44,1 kHz estéreo), lo que ocupa la mitad que antes: unos 11 MB por minuto de audio estéreo. En el pie de la página se ve cuánta RAM ocupan; con 8 GB de RAM la zona sana llega a unos 1500 MB. Al tocar, mostrar o editar un audio se arma un momento en 32 bits y se suelta solo cuando no se usa (el tema que sigue en la lista se deja armado de antemano para que el cambio no tenga demora).</div>
 
 <h2 id="m-botonera">2. La botonera</h2>
@@ -322,6 +331,10 @@ details div{padding:0 14px 12px}
 <details><summary>¿Se pierden mis botones si cierro el navegador?</summary><div>La botonera se guarda en el navegador y, si elegiste una carpeta <b>Media</b>, también en tu computadora. Además podés bajar una <b>sesión</b> desde el menú Sesión como respaldo.</div></details>
 
 <details><summary>¿Dónde se guardan mis audios?</summary><div>En el navegador (IndexedDB) y, si la elegiste, en la carpeta Media. Las sesiones guardadas no incluyen audios: se vuelven a tomar de esa carpeta. Las listas guardadas como <code>.botolista</code> sí los incluyen.</div></details>
+
+<details><summary>¿Por qué cambiaron los colores en la versión 2.95?</summary><div>Es solo el aspecto: un estilo «neón techno» más moderno con un código de colores fijo. El <b>rojo</b> quedó solo para lo que está al aire, el <b>cian</b> marca lo elegido y el control que tocás, y los vúmetros van de cian a amarillo y rojo. Todo funciona igual, con los mismos tamaños y en el mismo lugar. Los botones a los que les pusiste un color propio lo conservan.</div></details>
+
+<details><summary>¿Qué es la luz «AIRE» debajo del logo?</summary><div>Es el indicador de aire: está apagada en gris y se enciende en rojo mientras suena un botón de la botonera o cuando el Live audio FX está en <b>ON</b>. Solo indica, no se toca. En el celular no se muestra.</div></details>
 
 <details><summary>¿Necesito el helper?</summary><div>No para tocar botones, listas, editor, efectos ni grabar. Sí para bajar audio/video de links y para las funciones de IA (Separar pistas con Demucs, aislar voz).</div></details>
 
