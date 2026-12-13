@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.96 · 13 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.97 · 13 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -148,6 +148,7 @@ details div{padding:0 14px 12px}
   <li><b>Acomodar secciones</b>: arrastrá el título de la <i>Botonera</i>, de cada <i>Lista</i> o del <i>Editor</i> para ponerlas de un lado u otro (el editor va arriba o abajo de todo).</li>
   <li>Las <b>marcas</b> (M, I, O, C) se colocan sobre un botón; al tocar una marca podés cambiar su tipo o eliminarla.</li>
   <li>Al pasar el mouse sobre la botonera, listas, monitor, helper, FX o editor aparece un resalte claro que indica sobre qué sección estás.</li>
+  <li><b>Botones nuevos</b> (desde 2.97): los últimos botones creados o cargados titilan en <b>blanco</b> además de llevar el cartel <b>NUEVO</b>, para que veas dónde cayeron. La marca queda hasta que creás o cargás los próximos.</li>
 </ul>
 
 <h2 id="m-listas">3. Las listas</h2>
@@ -157,6 +158,9 @@ details div{padding:0 14px 12px}
   <li><b>Controles</b> (en este orden, desde 2.80): anterior / play / pausa / stop / siguiente, retroceder o adelantar 1 y 5 segundos. «Anterior» y «Siguiente» funcionan mientras suena y pasan con un fade corto. Con el tema detenido, cada toque en Stop borra su cue más antiguo.</li>
   <li><b>Rueda del mouse</b> (desde 2.85): mueve los temas de la lista en cualquier parte de ella y también en el hueco entre listas (se mueve la más cercana).</li>
   <li><b>Play actual</b> (<kbd>Ctrl</kbd>+<kbd>A</kbd>): lleva la lista hasta el tema que suena o el elegido.</li>
+  <li><b>Siempre a la vista</b> (desde 2.97): en la computadora cada lista acompaña el scroll y queda pegada debajo de la barra de arriba, sin que se tape su nombre. La lista entra siempre entera en la pantalla: si tiene muchos temas, se desplazan adentro (rueda del mouse o barrita) y los controles quedan fijos. Al crear una lista nueva con <b>+</b>, la página la trae a la vista.</li>
+  <li><b>Menú Listas</b> (guardar, cargar, borrar, descargar o abrir archivo): desde 2.97 se abre <b>flotando</b> sobre la lista, sin empujar los temas. Se cierra con <kbd>Esc</kbd>, con un clic afuera o tocando de nuevo <b>Listas</b>, y se cierra solo al cargar o abrir una lista para que la veas enseguida.</li>
+  <li><b>Temas nuevos</b> (desde 2.97): los últimos temas que entraron a una lista titilan en blanco con el cartel <b>NUEVO</b>, así sabés dónde cayeron. La marca queda hasta que agregás los próximos.</li>
   <li><b>Un solo archivo por vez</b>: al terminar el tema no suena el siguiente; queda listo.</li>
   <li><b>Guardar / abrir</b>: guarda la lista en el navegador, reemplaza la actual por una guardada, la borra, o la baja/abre como archivo <code>.botolista</code> (incluye los audios).</li>
   <li><b>Vaciar</b>: quita todos los temas y stops; pide confirmar con un segundo clic.</li>
@@ -179,7 +183,7 @@ details div{padding:0 14px 12px}
   <li>Mientras hay cambios sin guardar o un proceso en curso, el editor <b>mantiene su archivo</b> y la botonera sigue funcionando en paralelo. Hasta que guardes o descartes, el editor no cambia de audio.</li>
 </ul>
 <h3>Separar pistas</h3>
-<p>Separa voz y música (o hasta 6 instrumentos) para subir o bajar cada pista con faders. Hay modo rápido (en el navegador) y modo con IA (<b>Demucs</b>, requiere el helper): tarda más pero separa mucho mejor y es lo único que sirve con audios mono. Por defecto separa en <b>4 pistas</b> (desde la 2.96): <b>voz, batería, bajo y melodía y sintes</b> (pianos, guitarras, vientos, cuerdas y sintetizadores juntos: la IA no los distingue entre sí). Si querés más detalle, elegí <b>6 pistas (+ guitarra y piano)</b> en la lista desplegable que está al lado del botón: separa además la guitarra y el piano y deja los sintes, cuerdas y vientos en <b>Sintes y otros</b> (la guitarra anda bien, el piano regular). Podés usar <b>M</b> (mute) y <b>S</b> (solo), y después:</p>
+<p>Separa voz y música (o hasta 6 instrumentos) para subir o bajar cada pista con faders. Hay modo rápido (en el navegador) y modo con IA (<b>Demucs</b>, requiere el helper): tarda más pero separa mucho mejor y es lo único que sirve con audios mono. Por defecto separa en <b>4 pistas</b> (desde la 2.96): <b>voz, batería, bajo y melodía y sintes</b> (pianos, guitarras, vientos, cuerdas y sintetizadores juntos: la IA no los distingue entre sí). Si querés más detalle, elegí <b>6 pistas (+ guitarra y piano)</b> en la lista desplegable que está al lado del botón: separa además la guitarra y el piano y deja los sintes, cuerdas y vientos en <b>Sintes y otros</b> (la guitarra anda bien, el piano regular). Cada pista se ve en su propia tarjeta (desde 2.97): nombre y porcentaje arriba, el fader abajo y <b>M</b> (mute) y <b>S</b> (solo) a la derecha, en 3 columnas parejas (2 en pantallas chicas, 1 en el celular). Mientras la IA separa, las tarjetas quedan en gris hasta que termina. Después podés:</p>
 <ul>
   <li>crear <b>un botón</b> con la mezcla, o <b>un botón por pista</b> que esté sonando,</li>
   <li><b>descargar</b> la mezcla (WAV o MP3),</li>
@@ -335,6 +339,12 @@ details div{padding:0 14px 12px}
 <details><summary>¿Por qué cambiaron los colores en la versión 2.95?</summary><div>Es solo el aspecto: un estilo «neón techno» más moderno con un código de colores fijo. El <b>rojo</b> quedó solo para lo que está al aire, el <b>cian</b> marca lo elegido y el control que tocás, y los vúmetros van de cian a amarillo y rojo. Todo funciona igual, con los mismos tamaños y en el mismo lugar. Los botones a los que les pusiste un color propio lo conservan.</div></details>
 
 <details><summary>¿Qué es la luz «AIRE» debajo del logo?</summary><div>Es el indicador de aire: está apagada en gris y se enciende en rojo mientras suena un botón de la botonera o cuando el Live audio FX está en <b>ON</b>. Solo indica, no se toca. En el celular no se muestra.</div></details>
+
+<details><summary>¿Por qué titila en blanco un botón o un tema?</summary><div>Es lo último que entró: los botones recién creados o cargados y los últimos temas agregados a una lista titilan en blanco con el cartel <b>NUEVO</b>, para que encuentres enseguida dónde cayeron. Dejan de titilar cuando entra lo próximo nuevo (en la botonera o en esa lista).</div></details>
+
+<details><summary>Al bajar por la página se tapaba el nombre de la lista</summary><div>Desde la versión 2.97 la lista queda pegada debajo de la barra de arriba y nunca es más alta que la pantalla: el nombre y los controles quedan siempre a la vista y los temas se desplazan adentro.</div></details>
+
+<details><summary>El menú «Listas» me desarmaba la lista</summary><div>Desde la versión 2.97 se abre flotando sobre la lista y no empuja los temas. Cerralo con <kbd>Esc</kbd>, con un clic afuera o tocando otra vez <b>Listas</b>; al cargar una lista se cierra solo.</div></details>
 
 <details><summary>¿Necesito el helper?</summary><div>No para tocar botones, listas, editor, efectos ni grabar. Sí para bajar audio/video de links y para las funciones de IA (Separar pistas con Demucs, aislar voz).</div></details>
 
