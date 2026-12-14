@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.105 · 13 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.106 · 14 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -279,6 +279,7 @@ details div{padding:0 14px 12px}
   <li>Los colores son <b>temporales</b>: la botonera nunca guarda nada en la memoria del pad. Si algo sale mal, apagar y prender el pad deja los colores guardados.</li>
   <li>Si el pad no responde, se desconecta o es otro modelo, la botonera avisa y <b>sigue funcionando normal, sin colores</b>.</li>
   <li>Es un protocolo no oficial, probado por la comunidad con el firmware v4 del SMC-PAD Pocket.</li>
+  <li><b>En Windows</b> (desde la 2.106) el pad no muestra un puerto llamado «Private»: sus puertos extra se llaman <b>MIDIIN2 (SMC-PAD Pocket)</b> y <b>MIDIIN3 (SMC-PAD Pocket)</b>. La botonera le pregunta «¿quién sos?» a cada uno (solo lee, no escribe nada en el pad) y usa el que contesta. Por eso la primera vez la conexión puede tardar unos 3 a 5 segundos. Se acuerda del puerto que funcionó para probarlo primero la próxima vez. Si ninguno contesta, el aviso dice qué puertos probó.</li>
 </ul>
 
 <h2 id="m-movil">10. Móvil en vivo</h2>
@@ -410,7 +411,7 @@ details div{padding:0 14px 12px}
 
 <details><summary>Cambié el nombre de un botón en modo instrumento, ¿lo pierde?</summary><div>No: el modo instrumento y el pad asignado se conservan al cambiar el nombre.</div></details>
 
-<details><summary>¿Cómo hago que los pads del SMC-PAD Pocket tomen el color de mis botones?</summary><div>Conectalo por USB, cerrá Midi Suite, activá MIDI y en el menú <b>MIDI</b> elegí <b>Activar colores del pad</b>. Aceptá el permiso de SysEx. Los pads asignados toman el color de su botón y titilan mientras suena.</div></details>
+<details><summary>¿Cómo hago que los pads del SMC-PAD Pocket tomen el color de mis botones?</summary><div>Conectalo por USB, cerrá Midi Suite, activá MIDI y en el menú <b>MIDI</b> elegí <b>Activar colores del pad</b>. Aceptá el permiso de SysEx. Los pads asignados toman el color de su botón y titilan mientras suena. <b>Si en Windows aparece «No encuentro el puerto SMC-PAD Pocket-Private»</b>, actualizá a la versión 2.106 o más nueva: desde ahí la botonera prueba los puertos MIDIIN2 y MIDIIN3 y usa el que corresponde.</div></details>
 
 <details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto.</div></details>
 
