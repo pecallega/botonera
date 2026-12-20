@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.110 · 20 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.111 · 20 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -299,6 +299,24 @@ details div{padding:0 14px 12px}
 <h3>Informe de la conexión del pad (desde la 2.108)</h3>
 <p>Si los colores no andan, menú <b>MIDI</b> → <b>Informe de la conexión del pad</b>. Muestra, con letra grande, qué puertos MIDI ve el navegador, si tiene el permiso de SysEx y <b>en qué paso falla</b>. Tocá <b>Copiar informe</b> para pegarlo en un mensaje. <b>Volver a conectar</b> lo intenta de nuevo y actualiza el informe. No hace falta instalar ningún driver: se usa el que trae Windows.</p>
 
+<h3>Play y Stop de cada lista desde un pad (desde la 2.111)</h3>
+<p>Podés elegir <b>un pad para el Play y otro para el Stop de cada lista de reproducción</b>, y se ven con colores fijos en el pad: <b>Play en verde</b> y <b>Stop en rojo</b>. El pad de Play <b>titila mientras esa lista está sonando</b>, igual que los pads de los botones de sonido.</p>
+<ol>
+  <li>Abrí el menú <b>MIDI</b>. Más abajo de «Parar el más antiguo» está la sección <b>Listas de reproducción (pad)</b>, con un renglón de <b>Play</b> y uno de <b>Stop</b> por cada lista abierta (<b>Lista 1</b>, <b>Lista 2</b>, <b>Lista 3</b>; si hay una sola, se llama «Lista»).</li>
+  <li>Tocá el renglón que quieras (por ejemplo <b>Lista 1 · Play</b>) y después apretá el pad. Queda asignado y el renglón muestra cuál es.</li>
+  <li><b>Para cambiarlo</b>, tocá el mismo renglón otra vez y apretá otro pad: el anterior deja de funcionar.</li>
+  <li><b>Para sacarlos</b>: <b>Quitar Play y Stop de las listas</b> (aparece cuando hay alguno asignado).</li>
+</ol>
+<ul>
+  <li><b>Play solo arranca</b> la lista (o la reanuda si estaba en pausa). Si la lista <b>ya está sonando</b>, apretarlo otra vez <b>no hace nada</b>: así un golpe de más en pleno aire no te cambia el tema. Para pasar de tema usá los botones de la pantalla.</li>
+  <li><b>Stop solo detiene</b> la lista, igual que el cuadrado de la pantalla, y con la lista ya parada no hace nada (no borra los cues).</li>
+  <li>Cada lista tiene sus propios pads: tocar el de una <b>no mueve ni corta</b> a las demás, y pueden sonar varias a la vez.</li>
+  <li>Estos pads valen <b>en todas las páginas</b> del pad, igual que «Parar todo». Si asignás ese pad a un botón de sonido, se le saca a la lista (la botonera te avisa); y si elegís para la lista un pad que ya era de un botón, se le saca al botón.</li>
+  <li>Los colores verde y rojo salen cuando los <b>colores del pad</b> están activos. El color se puede cambiar con <b>Elegir colores de los pads</b>, como en cualquier otro pad.</li>
+  <li>Si una lista se cierra (la X), su pad no hace nada; si la volvés a abrir, vuelve a funcionar con el mismo pad.</li>
+  <li>Desde la 2.111, los <b>menús de la barra de arriba</b> (también el de MIDI, que ahora es más largo) <b>nunca se salen de la pantalla</b>: si no entran, se deslizan con una barra bien visible.</li>
+</ul>
+
 <h3>Páginas del pad (desde la 2.107)</h3>
 <p>Un pad tiene solo 16 teclas, pero la botonera puede tener muchos más botones. Con las <b>páginas</b>, <b>los mismos pads disparan otros botones en cada página</b>, y dos pads que vos elegís sirven para <b>pasar de página</b>. Sirve con cualquier controlador MIDI, no solo con el SMC-PAD Pocket.</p>
 <ol>
@@ -451,6 +469,8 @@ details div{padding:0 14px 12px}
 <details><summary>Algunos pads del SMC-PAD Pocket no disparan lo que asigné</summary><div>La botonera reconoce cada pad por su <b>nota y canal</b>, y el SMC-PAD Pocket manda <b>notas distintas en cada banco</b> (tiene 7 bancos de 16 pads). Si asignaste un botón con el pad en un banco o preset, y después el pad está en otro, esa nota ya no llega. Volvé al banco con el que asignaste, o asigná de nuevo con el banco actual. Los colores del pad muestran el banco que estaba activo cuando conectó; si cambiás de banco o de preset, usá el menú <b>MIDI</b> → <b>Releer el pad</b>.</div></details>
 <details><summary>¿Cómo cambio el color de un pad a mano, como en Midi Suite?</summary><div>Menú <b>MIDI</b> → <b>Elegir colores de los pads</b> (con el pad conectado y los colores activados). Tocá el cuadro del pad y elegí el color. Se guarda en el navegador y se pone solo cada vez que conectás el pad; no se graba dentro del pad. Está explicado en la sección <b>Elegir el color de cada pad</b>.</div></details>
 <details><summary>¿Tengo que instalar un driver para usar el SMC-PAD Pocket con la botonera?</summary><div>No. Si Windows reconoce el pad, el navegador lo ve con el mismo driver de Windows. Lo que sí hace falta es que <b>ninguna otra app use el pad a la vez</b> (Midi Suite, otro navegador u otra pestaña con la botonera): Windows no deja que dos programas abran el mismo puerto.</div></details>
+<details><summary>¿Puedo asignar un pad al Play y al Stop de una lista de reproducción?</summary><div>Sí, desde la 2.111: menú <b>MIDI</b> → <b>Listas de reproducción (pad)</b> → <b>Lista 1 · Play</b> (o <b>Stop</b>), y apretás el pad. El Play se ve <b>verde</b> en el pad y titila mientras la lista suena; el Stop se ve <b>rojo</b>. Para cambiar de pad, repetís el paso con otro pad. Play solo arranca (si ya suena, no hace nada) y Stop solo detiene.</div></details>
+<details><summary>El pad de Play de la lista no se pone verde</summary><div>Los colores se mandan al pad solo si están activos: menú <b>MIDI</b> → <b>Activar colores del pad</b> (con Midi Suite cerrado). Si el pad no está conectado, el Play y el Stop igual funcionan, pero sin colores. Además, un color que elegiste a mano en <b>Elegir colores de los pads</b> manda sobre el verde y el rojo.</div></details>
 <details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto. Para ver en qué paso falla, abrí el menú <b>MIDI</b> → <b>Informe de la conexión del pad</b> y tocá <b>Copiar informe</b>.</div></details>
 <details><summary>El pad queda «Conectando…» o «Buscando el pad…» y nunca termina</summary><div>Pasaba en la 2.108: si el pad no contestaba, la botonera volvía a intentar sola una y otra vez. <b>Desde la 2.109</b> hace como máximo 3 intentos automáticos y se frena en «sin conexión»; después probás a mano con <b>MIDI</b> → <b>Reintentar</b>. Si enchufás el pad de nuevo, vuelve a probar sola. Además ahora espera más a la respuesta del pad, anota en el informe lo que le llega y, si las entradas y salidas del pad están numeradas distinto, prueba todas las combinaciones. Si igual no conecta: cerrá Midi Suite, desenchufá y enchufá el pad, cerrá Chrome del todo y abrilo de nuevo, y mandá el <b>Informe de la conexión del pad</b>.</div></details>
 <details><summary>El pad hace sonar los botones, pero los colores no conectan (desde la 2.110)</summary><div>En algunas compus con Windows 11 el pad no contestaba al pedido de colores aunque Midi Suite sí lo conseguía. La <b>2.110</b> prueba dos cosas más: (1) mientras busca el pad, el MIDI de la botonera <b>deja de escuchar un momento los puertos extra</b> del pad (MIDIIN2 y MIDIIN3), para no «quitarle» la respuesta; el puerto principal <b>«SMC-PAD Pocket»</b>, por donde suenan los pads, sigue escuchándose sin cortes; (2) como último recurso, <b>pregunta también por el puerto principal</b>, que nunca se cierra. Cuando los colores quedan activos, la botonera sigue sin escuchar el puerto extra que usan los colores y al apagarlos lo vuelve a escuchar. Si un pad deja de sonar mientras los colores están activos, apagá los colores desde el menú <b>MIDI</b> → <b>Apagar colores del pad</b> y avisá. Si igual no conecta, mandá el <b>Informe de la conexión del pad</b>: ahora anota qué puertos se saltearon.</div></details>
