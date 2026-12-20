@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.107 · 17 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.108 · 19 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -274,13 +274,30 @@ details div{padding:0 14px 12px}
   <li>Para apagarlo: <b>Apagar colores del pad</b>. El pad vuelve a sus colores originales. <b>Releer el pad</b> vuelve a leer el preset, el banco y las notas (usalo si cambiás de banco en el pad).</li>
 </ol>
 <ul>
-  <li>Solo se colorean los pads cuya nota esté asignada a un botón. Los demás <b>no se tocan</b>. Un botón sin color propio se ve en gris.</li>
+  <li>Se colorean los pads cuya nota esté asignada a un botón (con el color del botón) y los pads a los que <b>vos les elegiste un color</b> (ver más abajo). Los demás <b>no se tocan</b>. Un botón sin color propio se ve en gris.</li>
   <li>Se colorea el <b>banco y preset que están activos</b> en el pad en ese momento.</li>
   <li>Los colores son <b>temporales</b>: la botonera nunca guarda nada en la memoria del pad. Si algo sale mal, apagar y prender el pad deja los colores guardados.</li>
   <li>Si el pad no responde, se desconecta o es otro modelo, la botonera avisa y <b>sigue funcionando normal, sin colores</b>.</li>
   <li>Es un protocolo no oficial, probado por la comunidad con el firmware v4 del SMC-PAD Pocket.</li>
+  <li>Si en tu compu los puertos tienen otros nombres, desde la <b>2.108</b> la botonera prueba también cualquier puerto que nombre al pad (menos el principal «SMC-PAD Pocket», que usa el MIDI). Siempre empieza solo preguntando «¿quién sos?».</li>
   <li><b>En Windows</b> (desde la 2.106) el pad no muestra un puerto llamado «Private»: sus puertos extra se llaman <b>MIDIIN2 (SMC-PAD Pocket)</b> y <b>MIDIIN3 (SMC-PAD Pocket)</b>. La botonera le pregunta «¿quién sos?» a cada uno (solo lee, no escribe nada en el pad) y usa el que contesta. Por eso la primera vez la conexión puede tardar unos 3 a 5 segundos. Se acuerda del puerto que funcionó para probarlo primero la próxima vez. Si ninguno contesta, el aviso dice qué puertos probó.</li>
 </ul>
+
+<h3>Elegir el color de cada pad (desde la 2.108)</h3>
+<p>Como en Midi Suite, podés elegir a mano el color de cada uno de los 16 pads. Con el pad conectado y los colores activados: menú <b>MIDI</b> → <b>Elegir colores de los pads</b>.</p>
+<ol>
+  <li>Se abre una cuadrícula con los 16 pads, con letra grande. <b>Tocá un cuadro de color</b> y elegí el color de ese pad: el pad cambia al instante.</li>
+  <li>Si no sabés cuál es cuál, <b>tocá el número</b> del pad: ese pad se ilumina de blanco un segundo y medio y después vuelve a su color. Los números son los mismos de Midi Suite.</li>
+  <li><b>Probar colores</b> pinta los 16 pads con colores distintos durante 4 segundos. Sirve para comprobar que la conexión escribe bien.</li>
+  <li><b>Quitar mis colores</b> borra los colores que elegiste en el banco actual: los pads vuelven al color de su botón o a los originales.</li>
+</ol>
+<ul>
+  <li>El color que elegís <b>manda sobre el color del botón</b>. Si el botón suena, el pad titila con el color elegido.</li>
+  <li>Los colores se guardan <b>en este navegador, por banco y preset del pad</b>, y se vuelven a poner solos cada vez que se conecta el pad. <b>No se graba nada dentro del pad</b>: si querés que queden fijos en el pad, hacelo con Midi Suite.</li>
+  <li>Si el pad no está conectado, la pantalla ofrece <b>Conectar el pad</b>.</li>
+</ul>
+<h3>Informe de la conexión del pad (desde la 2.108)</h3>
+<p>Si los colores no andan, menú <b>MIDI</b> → <b>Informe de la conexión del pad</b>. Muestra, con letra grande, qué puertos MIDI ve el navegador, si tiene el permiso de SysEx y <b>en qué paso falla</b>. Tocá <b>Copiar informe</b> para pegarlo en un mensaje. <b>Volver a conectar</b> lo intenta de nuevo y actualiza el informe. No hace falta instalar ningún driver: se usa el que trae Windows.</p>
 
 <h3>Páginas del pad (desde la 2.107)</h3>
 <p>Un pad tiene solo 16 teclas, pero la botonera puede tener muchos más botones. Con las <b>páginas</b>, <b>los mismos pads disparan otros botones en cada página</b>, y dos pads que vos elegís sirven para <b>pasar de página</b>. Sirve con cualquier controlador MIDI, no solo con el SMC-PAD Pocket.</p>
@@ -432,7 +449,9 @@ details div{padding:0 14px 12px}
 
 <details><summary>¿Cómo hago varias páginas de botones en el pad?</summary><div>Menú <b>MIDI</b> → <b>Agregar página</b>, y después elegí los pads de <b>Página siguiente</b> y <b>Página anterior</b>. En cada página asignás los botones como siempre. Está explicado paso a paso en la sección de <b>Páginas del pad</b> (desde la 2.107).</div></details>
 <details><summary>Algunos pads del SMC-PAD Pocket no disparan lo que asigné</summary><div>La botonera reconoce cada pad por su <b>nota y canal</b>, y el SMC-PAD Pocket manda <b>notas distintas en cada banco</b> (tiene 7 bancos de 16 pads). Si asignaste un botón con el pad en un banco o preset, y después el pad está en otro, esa nota ya no llega. Volvé al banco con el que asignaste, o asigná de nuevo con el banco actual. Los colores del pad muestran el banco que estaba activo cuando conectó; si cambiás de banco o de preset, usá el menú <b>MIDI</b> → <b>Releer el pad</b>.</div></details>
-<details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto.</div></details>
+<details><summary>¿Cómo cambio el color de un pad a mano, como en Midi Suite?</summary><div>Menú <b>MIDI</b> → <b>Elegir colores de los pads</b> (con el pad conectado y los colores activados). Tocá el cuadro del pad y elegí el color. Se guarda en el navegador y se pone solo cada vez que conectás el pad; no se graba dentro del pad. Está explicado en la sección <b>Elegir el color de cada pad</b>.</div></details>
+<details><summary>¿Tengo que instalar un driver para usar el SMC-PAD Pocket con la botonera?</summary><div>No. Si Windows reconoce el pad, el navegador lo ve con el mismo driver de Windows. Lo que sí hace falta es que <b>ninguna otra app use el pad a la vez</b> (Midi Suite, otro navegador u otra pestaña con la botonera): Windows no deja que dos programas abran el mismo puerto.</div></details>
+<details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto. Para ver en qué paso falla, abrí el menú <b>MIDI</b> → <b>Informe de la conexión del pad</b> y tocá <b>Copiar informe</b>.</div></details>
 
 <details><summary>¿Los colores quedan guardados en el pad?</summary><div>No. Son temporales: la botonera nunca usa el comando de guardado. Al apagar la función el pad vuelve a sus colores originales, y si algo falla alcanza con apagar y prender el pad.</div></details>
 

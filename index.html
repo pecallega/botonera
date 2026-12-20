@@ -1779,6 +1779,24 @@ html body #rld .rrow .rgo{border-color:var(--on)!important}
 /* v2.107 · páginas del pad: indicador «Pág. 2/3» dentro del botón MIDI (letra grande, alto contraste) */
 #gbar .mbtn .mpg{font-size:.85rem;font-weight:800;letter-spacing:0;text-transform:none;line-height:1.3;padding:1px 8px;border-radius:8px;background:#fff;color:#000}
 #gbar .mbtn.lm .mpg{background:#06140b;color:#3dff7a}
+/* v2.108 · colores propios del pad e informe: letra grande y alto contraste */
+#dlg .dbox.dpad{width:min(680px,100%);max-height:96vh;overflow:auto;gap:14px}
+#dlg .dpad b{font-size:1.15rem}
+#dlg .dpad p{font-size:1.1rem;line-height:1.5;font-weight:400}
+#dlg .dpad .dpi{font-size:1rem;color:#d8d8dc}
+#dlg .dpg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#dlg .dpc{display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+#dlg .dpsw{display:block;height:60px;border:2px solid rgba(255,255,255,.55);cursor:pointer;position:relative;overflow:hidden;background:#000}
+#dlg .dpsw input{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);border:0;padding:0;margin:0;cursor:pointer;background:none}
+#dlg .dpsw input::-webkit-color-swatch-wrapper{padding:0}#dlg .dpsw input::-webkit-color-swatch{border:0}#dlg .dpsw input::-moz-color-swatch{border:0}
+#dlg .dpsw:focus-within{outline:3px solid #fff;outline-offset:2px}
+#dlg .dpc.own .dpsw{border-color:#fff;box-shadow:0 0 0 3px var(--on)}
+#dlg .dpn{position:absolute;left:2px;top:2px;width:48px;height:56px;min-height:0;padding:0;background:rgba(0,0,0,.78);color:#fff;border:0;border-right:2px solid rgba(255,255,255,.6);font-size:1.3rem;font-weight:800;cursor:pointer}
+#dlg .dprow{display:flex;gap:10px;flex-wrap:wrap}
+#dlg .dprow button{min-height:50px;font-size:1.1rem;flex:1 1 auto;padding:8px 14px}
+#dlg .dpad .drow button{min-height:50px;font-size:1.1rem;padding:8px 18px}
+#dlg .dprep{width:100%;min-height:40vh;font:500 1rem/1.45 "JetBrains Mono",monospace;background:#000;color:#fff;border:2px solid rgba(255,255,255,.55);padding:10px;resize:vertical;box-sizing:border-box}
+@media (max-width:520px){#dlg .dpg{gap:6px}#dlg .dpsw{height:50px}#dlg .dpn{position:static;width:auto;height:auto;min-height:46px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.3)}}
 </style>
 </head>
 <body class="booting">
@@ -1984,7 +2002,7 @@ html body #rld .rrow .rgo{border-color:var(--on)!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.107 · 17 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.107</span></footer>
+<footer id="sig" title="Versión 2.108 · 19 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.108</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -6490,7 +6508,7 @@ function midiGlobal(key,label){
   clearTimeout(MIDI.lt);MIDI.lt=setTimeout(()=>{if(MIDI.learn){midiLearnOff();note("Se canceló la asignación (no llegó ninguna señal).","warn","midi",4000)}},15000)}
 function midiItems(I){
   if(!MIDI.ok){I.push({h:"No disponible en este navegador"},{i:"link",t:"Por qué no está",fn:()=>note("MIDI funciona en Chrome y Edge de escritorio (y Android). Safari, Firefox y el iPhone no lo permiten.","warn","midi",9000)});return}
-  if(!MIDI.on){I.push({h:"MIDI apagado"},{i:"plus",t:"Activar MIDI",s:"pide permiso",fn:()=>midiEnable()});return}
+  if(!MIDI.on){I.push({h:"MIDI apagado"},{i:"plus",t:"Activar MIDI",s:"pide permiso",fn:()=>midiEnable()});smcMenuItems(I);return}
   I.push({h:MIDI.ins.size?"Conectado · "+[...MIDI.ins.values()].join(", "):"Sin controlador · conectalo por USB"});
   I.push({i:"link",t:"Última señal",s:MIDI.last||"ninguna todavía",off:true});
   I.push({sep:1},{i:"list",t:"Asignar a un botón",s:"clic derecho → letra",fn:()=>note("Para asignar: clic derecho en un botón → «Cambiar letra o número» y tocá el pad del controlador.","info","midi",9000)});
@@ -6501,8 +6519,7 @@ function midiItems(I){
     {i:"link",t:"Página siguiente (pad)",s:MIDI.glob.pnext?sigText(MIDI.glob.pnext):"asignar",fn:()=>midiGlobal("pnext","Página siguiente")},
     {i:"link",t:"Página anterior (pad)",s:MIDI.glob.pprev?sigText(MIDI.glob.pprev):"asignar",fn:()=>midiGlobal("pprev","Página anterior")},
     {i:"trash",t:"Quitar esta página",del:1,off:MIDI.all.length<2,fn:midiDelPage});
-  I.push({sep:1},{h:"Colores del pad (SMC-PAD Pocket)"},{i:SMC.want?"off":"plus",t:SMC.want?"Apagar colores del pad":"Activar colores del pad",s:SMC.want?smcStTxt():"pide permiso SysEx",fn:()=>SMC.want?smcStop():smcStart(true)});
-  if(SMC.want)I.push({i:"link",t:SMC.live?"Releer el pad":"Reintentar",s:SMC.live?SMC.info:(SMC.msg||"").slice(0,60),fn:()=>smcStart(true)});
+  smcMenuItems(I);
   const n=MIDI.all.reduce((a,m)=>a+Object.keys(m).length,0)+Object.keys(MIDI.glob).length;
   I.push({sep:1},{i:"trash",t:"Borrar asignaciones",s:n+"",del:1,off:!n,fn:async()=>{if(await askDlg("Borrar asignaciones MIDI","Se quitan las "+n+" asignaciones MIDI de este usuario (en todas las páginas). Las teclas no se tocan.","Borrar")){MIDI.all=[{}];MIDI.pg=0;MIDI.map=MIDI.all[0];MIDI.glob={};midiSave();midiUI();note("Asignaciones MIDI borradas.","info","midi",3500)}}},
     {i:"off",t:"Apagar MIDI",fn:midiOff})}
@@ -6511,6 +6528,13 @@ function midiItems(I){
    NUNCA se manda el comando Save, así que al apagar (o reiniciar el pad) vuelven los colores originales.
    Si el pad no responde o es otro modelo, la botonera sigue andando igual, sin colores. */
 const SMC={want:false,live:false,st:"off",msg:"",acc:null,inp:null,out:null,pr:0,bk:0,sigs:[],orig:[],shown:[],tgt:[],ph:0,fail:0,pp:null,chain:Promise.resolve(),wait:null,rx:null,ms:2000,info:"",tm:0,rt:0,busy:false,frozen:false,any:false};
+SMC.log=[];SMC.cols={};SMC.demo=null;SMC.fl=-1;SMC.onst=null;
+const SMC_COLS="botonera_smc_cols";
+function smcLog(t){try{SMC.log.push(new Date().toTimeString().slice(0,8)+" "+t);if(SMC.log.length>250)SMC.log.shift()}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(SMC_COLS)||"{}");if(o&&typeof o==="object")Object.keys(o).forEach(k=>{const m=o[k],r={};if(m&&typeof m==="object")Object.keys(m).forEach(i=>{const c=m[i];if(+i>=0&&+i<16&&Array.isArray(c)&&c.length===3&&c.every(v=>Number.isInteger(v)&&v>=0&&v<=250))r[i]=c});SMC.cols[k]=r})}catch(e){}
+const smcColsSave=()=>{try{localStorage.setItem(SMC_COLS,JSON.stringify(SMC.cols))}catch(e){}};
+const smcKey=()=>SMC.pr+"."+SMC.bk;
+const smcCustom=p=>{const m=SMC.cols[smcKey()],c=m&&m[p];return Array.isArray(c)?c:null};
 const SMC_ON="botonera_smc_on",SMC_DIRTY="botonera_smc_dirty",SMC_PORT="smc-pad pocket-private",SMC_REC=26,SMC_SLOT=2931,SMC_DEF=[110,110,110],SMC_NXT=[250,250,250],SMC_PRV=[250,110,0]; // v2.107: «página siguiente» blanco, «anterior» naranja
 /* ---- empaquetado: bytes -> flujo de bits LSB primero -> grupos de 7 bits (se completa con ceros) ---- */
 function smcPack(raw){const o=[];let a=0,n=0;for(const b of raw){a|=b<<n;n+=8;while(n>=7){o.push(a&127);a>>=7;n-=7}}if(n>0)o.push(a&127);return o}
@@ -6542,11 +6566,15 @@ const smcSleep=ms=>new Promise(r=>setTimeout(r,ms));
 const smcHex=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
 const smcCol=it=>{const h=colors[it.name];return/^#[0-9a-f]{6}$/i.test(h||"")?smcHex(h):SMC_DEF.slice()};
 function smcApply(){if(!SMC.live||SMC.frozen)return;let any=false;
-  for(let p=0;p<16;p++){const sg=SMC.sigs[p];let c=null;
+  for(let p=0;p<16;p++){const sg=SMC.sigs[p];let c=null,pl=false;
     if(sg&&MIDI.all.length>1&&(sigEq(MIDI.glob.pnext,sg)||sigEq(MIDI.glob.pprev,sg)))c=(sigEq(MIDI.glob.pnext,sg)?SMC_NXT:SMC_PRV).slice();
     else if(sg){const nm=Object.keys(MIDI.map).find(k=>sigEq(MIDI.map[k],sg)),it=nm&&items.find(i=>i.name===nm&&!i.hid);
-      if(it){c=smcCol(it);if(it.playing.size){any=true;if(SMC.ph)c=c.map(v=>Math.round(v*.12))}}} // titila: color pleno / casi apagado
-    SMC.tgt[p]=c||SMC.orig[p].slice()} // pad sin botón asignado: no se toca
+      if(it){c=smcCol(it);pl=it.playing.size>0}}
+    const cu=smcCustom(p);if(cu)c=cu.slice(); // v2.108: el color que elegiste a mano para ese pad manda sobre el del botón
+    if(c&&pl){any=true;if(SMC.ph)c=c.map(v=>Math.round(v*.12))} // titila mientras suena: color pleno / casi apagado
+    if(SMC.demo)c=SMC.demo[p].slice();
+    if(SMC.fl===p)c=[250,250,250];
+    SMC.tgt[p]=c?c.map(v=>Math.min(250,v)):SMC.orig[p].slice()} // pad sin botón ni color propio: no se toca
   SMC.any=any;smcPump()}
 const smcDirty=()=>{for(let i=0;i<16;i++)if(SMC.tgt[i]&&SMC.shown[i]&&!smcEq(SMC.tgt[i],SMC.shown[i]))return true;return false};
 function smcPump(){if(SMC.pp)return SMC.pp;
@@ -6559,7 +6587,7 @@ function smcPump(){if(SMC.pp)return SMC.pp;
 function smcMark(idx){if(!SMC.live)return;const it=items[idx];if(it&&it.playing.size)SMC.ph=1;smcApply()}
 function smcRefresh(){if(!SMC.live)return;clearTimeout(SMC.rt);SMC.rt=setTimeout(smcApply,250)}
 /* ---- estado ---- */
-function smcSt(st,msg){SMC.st=st;SMC.msg=msg||"";try{if($("gmidi"))midiUI()}catch(e){}}
+function smcSt(st,msg){SMC.st=st;SMC.msg=msg||"";try{if($("gmidi"))midiUI()}catch(e){}try{if(SMC.onst)SMC.onst()}catch(e){}}
 const smcStTxt=()=>SMC.st==="ok"?"activos":SMC.st==="busy"?"conectando…":SMC.st==="err"?"sin conexión":"apagado";
 function smcClose(){clearInterval(SMC.tm);SMC.tm=0;SMC.live=false;SMC.frozen=false;
   try{if(SMC.inp){SMC.inp.onmidimessage=null;SMC.inp.close()}}catch(e){}try{if(SMC.out)SMC.out.close()}catch(e){}SMC.inp=SMC.out=null;SMC.wait=null;SMC.rx=null}
@@ -6570,34 +6598,45 @@ async function smcRestore(){if(!SMC.live)return true;SMC.frozen=true;SMC.tgt=SMC
 async function smcStop(){SMC.want=false;try{localStorage.setItem(SMC_ON,"0")}catch(e){}
   const was=SMC.live,ok=await smcRestore();smcClose();smcSt("off","");
   note(was?(ok?"Colores del pad apagados: el pad volvió a sus colores originales.":"Colores del pad apagados, pero no pude confirmar que el pad volviera a sus colores. Apagalo y prendelo y quedan los guardados."):"Colores del pad apagados.","info","midi",5000)}
+const smcOpen=p=>Promise.race([p.open(),new Promise((_,no)=>setTimeout(()=>no(new Error("tardó más de 5 segundos en abrirse")),5000))]);
 async function smcStart(user){
   if(!MIDI.ok){if(user)note("Este navegador no permite MIDI (usá Chrome o Edge en la compu).","warn","midi",6000);return}
   if(SMC.busy)return;SMC.busy=true;SMC.want=true;try{localStorage.setItem(SMC_ON,"1")}catch(e){}
+  smcLog("— conectar ("+(user?"a mano":"automático")+")");
   try{
     if(SMC.live){await smcRestore();smcClose()}
     smcSt("busy","Buscando el pad…");
     if(!SMC.acc){ // el permiso SysEx se pide recién ahora, solo para los colores
       try{SMC.acc=await navigator.requestMIDIAccess({sysex:true})}catch(e){throw smcErr("El navegador no dio el permiso de SysEx ("+((e&&e.message)||e)+"). Habilitalo desde el candado de la barra de direcciones y probá de nuevo.")}
       SMC.acc.onstatechange=smcState}
+    smcLog("permiso SysEx concedido");
     const has=p=>p.state!=="disconnected"&&String(p.name||"").toLowerCase().includes(SMC_PORT);
     const ins=[...SMC.acc.inputs.values()],outs=[...SMC.acc.outputs.values()],pI=ins.find(has),pO=outs.find(has),cands=[];
+    smcLog("entradas: "+(ins.map(x=>x.name+" ["+x.state+"]").join(" | ")||"ninguna")+" · salidas: "+(outs.map(x=>x.name+" ["+x.state+"]").join(" | ")||"ninguna"));
     if(pI&&pO)cands.push([pI,pO]); // Mac y Linux: el puerto se llama «SMC-PAD Pocket-Private»
     else{ // v2.106 · Windows: los puertos extra se llaman «MIDIIN2 (SMC-PAD Pocket)», «MIDIIN3 (…)»: no se sabe cuál es el privado, así que se le pregunta «¿quién sos?» a cada uno (solo lectura) y se queda con el que contesta
       const num=p=>{const m=/^midi(?:in|out)(\d+)/i.exec(String(p.name||""));return m?+m[1]:0},pk=p=>p.state!=="disconnected"&&/smc-pad pocket/i.test(String(p.name||""))&&num(p)>1;
       let sv="";try{sv=localStorage.getItem("botonera_smc_port")||""}catch(e){}
       ins.filter(pk).sort((x,y)=>(y.name===sv)-(x.name===sv)||num(y)-num(x)).forEach(i=>{const o=outs.find(q=>pk(q)&&num(q)===num(i));if(o)cands.push([i,o])})}
+    { // v2.108 · si en esta compu los puertos se llaman distinto, se prueban también los que nombran al pad (salvo el principal «SMC-PAD Pocket», que usa el MIDI de la botonera). Solo se pregunta «¿quién sos?».
+      const pad=q=>q.state!=="disconnected"&&/smc|pad pocket|m-?vave/i.test(String(q.name||""))&&!/^smc-pad pocket$/i.test(String(q.name||"").trim());
+      const pin=ins.filter(pad),pout=outs.filter(pad);
+      pin.forEach((i,k)=>{if(cands.some(c=>c[0]===i))return;const o=pout.find(q=>q.name===i.name&&!cands.some(c=>c[1]===q))||pout.find(q=>!cands.some(c=>c[1]===q))||pout[k];if(o)cands.push([i,o])});
+      smcLog("parejas de puertos a probar: "+(cands.map(c=>c[0].name+" ⇄ "+c[1].name).join(" | ")||"ninguna"))}
     if(!cands.length)throw smcErr("No encuentro el puerto «SMC-PAD Pocket-Private» ni los MIDIIN2/MIDIIN3 del pad. Revisá que el pad esté por USB y que Midi Suite esté cerrado. Puertos de entrada que veo: "+(ins.map(x=>x.name).join(", ")||"ninguno")+". De salida: "+(outs.map(x=>x.name).join(", ")||"ninguno")+".");
     let id=null,openErr=null;
     for(const [ci,co] of cands){
-      try{await ci.open();await co.open()}catch(e){openErr=e;continue}
+      try{await smcOpen(ci);await smcOpen(co);smcLog("abierto: "+ci.name)}catch(e){openErr=e;smcLog("no se pudo abrir "+ci.name+": "+((e&&e.message)||e));continue}
       SMC.inp=ci;SMC.out=co;SMC.rx=null;SMC.wait=null;SMC.chain=Promise.resolve();SMC.fail=0;ci.onmidimessage=ev=>smcRx(ev.data);
       await smcSleep(400); // al abrir el USB la primera lectura a veces se pierde
       for(let k=0;k<2&&id===null;k++){try{const r=await smcSend(smcPkt(0x11,[]),x=>x.op===0x11,cands.length>1?1200:undefined);id=r.id||""}catch(e){}}
+      smcLog(ci.name+": "+(id===null?"no contestó":"contestó «"+id+"»"));
       if(id!==null){if(cands.length>1||!pI){try{localStorage.setItem("botonera_smc_port",ci.name||"")}catch(e){}}break}
       ci.onmidimessage=null;try{ci.close()}catch(e){}try{co.close()}catch(e){}SMC.inp=SMC.out=null;SMC.wait=null}
     if(id===null&&openErr&&!SMC.inp)throw smcErr("No pude abrir el puerto del pad ("+((openErr&&openErr.message)||openErr)+"). Cerrá Midi Suite u otra app que lo use y probá de nuevo.");
     if(id===null)throw smcErr("El pad no contestó"+(cands.length>1?" en ninguno de los puertos que probé ("+cands.map(c=>c[0].name).join(", ")+")":"")+". Probá desenchufarlo y enchufarlo, y cerrá Midi Suite.");
     if(!/SMC[- ]?PAD/i.test(id)){SMC.want=false;try{localStorage.setItem(SMC_ON,"0")}catch(e){}throw smcErr("El aparato se identificó como «"+id+"», que no parece un SMC-PAD Pocket. Los colores quedan apagados.")}
+    smcLog("el pad se identificó: «"+id+"»");
     const pr=(await smcRead(4,7,1))[0];if(pr>3)throw smcErr("El pad informó un preset inválido ("+pr+"); no toco los colores.");
     const bk=(await smcRead(5,pr*SMC_SLOT+2928,1))[0];if(bk>6)throw smcErr("El pad informó un banco inválido ("+bk+"); no toco los colores.");
     const sigs=[],read=[];
@@ -6608,12 +6647,14 @@ async function smcStart(user){
       if(dz&&dz.pr===pr&&dz.bk===bk&&Array.isArray(dz.orig)&&dz.orig.length===16)orig=dz.orig.map(c=>c.slice())}catch(e){}
     SMC.pr=pr;SMC.bk=bk;SMC.sigs=sigs;SMC.orig=orig;SMC.shown=read;SMC.tgt=read.map(c=>c.slice());SMC.frozen=false;SMC.ph=0;
     try{localStorage.setItem(SMC_DIRTY,JSON.stringify({pr,bk,orig}))}catch(e){}
+    smcLog("preset "+(pr+1)+" · banco "+(bk+1)+" · colores leídos: "+read.map(c=>c.join(",")).join(" ; "));
     SMC.info="preset "+(pr+1)+" · banco "+(bk+1)+" · "+(id||"SMC-PAD Pocket");SMC.live=true;smcSt("ok",SMC.info);
     clearInterval(SMC.tm);SMC.tm=setInterval(()=>{if(SMC.live&&SMC.any){SMC.ph^=1;smcApply()}},300);
     smcApply();
     const n=sigs.filter(sg=>sg&&Object.keys(MIDI.map).some(k=>sigEq(MIDI.map[k],sg))).length;
     note("Colores del pad activados ("+SMC.info+"). "+(n?n+" pad"+(n>1?"s":"")+" con botón asignado.":"Todavía no hay botones asignados a los pads de este banco: asignalos con clic derecho → «Cambiar letra o número».")+(MIDI.on?"":" Activá también MIDI para poder tocarlos."),"info","midi",8000)
   }catch(e){const m=e&&e.m?e.m:"No pude activar los colores del pad ("+((e&&e.message)||e)+"). La botonera sigue funcionando normal.";
+    smcLog("ERROR: "+m);
     smcClose();smcSt("err",m);if(user)note(m,"warn","midi",12000)}
   finally{SMC.busy=false}}
 function smcState(ev){const p=ev&&ev.port;if(!p||!/smc-pad pocket/i.test(String(p.name||"")))return;
@@ -6621,6 +6662,81 @@ function smcState(ev){const p=ev&&ev.port;if(!p||!/smc-pad pocket/i.test(String(
   else if(p.state==="connected"&&SMC.want&&!SMC.live&&!SMC.busy)setTimeout(()=>{if(SMC.want&&!SMC.live&&!SMC.busy)smcStart(false)},900)}
 /* al cerrar la pestaña se intenta dejar el pad como estaba (si no alcanza, queda anotado y se corrige al volver a activar; reiniciar el pad también lo arregla) */
 addEventListener("pagehide",()=>{if(!SMC.live)return;try{for(let p=0;p<16;p++)if(!smcEq(SMC.shown[p],SMC.orig[p]))SMC.out.send(smcWr(smcOff(SMC.pr,SMC.bk,p)+5,SMC.orig[p]))}catch(e){}});
+/* ---------- v2.108 · elegir el color de cada pad + informe de la conexión ---------- */
+const smcHexOf=c=>"#"+c.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0")).join("");
+function smcHsv(h){const f=n=>{const k=(n+h*6)%6;return Math.round(250*(1-Math.max(0,Math.min(k,4-k,1))*.92))};return[f(5),f(3),f(1)]}
+function smcDemo(){if(!SMC.live)return;SMC.demo=Array.from({length:16},(_,p)=>smcHsv(p/16));smcApply();clearTimeout(SMC.dt);SMC.dt=setTimeout(()=>{SMC.demo=null;smcApply()},4000)}
+function smcFlash(p){if(!SMC.live)return;SMC.fl=p;smcApply();clearTimeout(SMC.ft);SMC.ft=setTimeout(()=>{SMC.fl=-1;smcApply()},1500)}
+function smcDlgOpen(cls,onClose){
+  if($("dlg"))return null;const prev=document.activeElement;
+  const w=document.createElement("div");w.id="dlg";w.innerHTML='<div class="dbox '+cls+'" role="dialog" aria-modal="true"></div>';
+  const end=()=>{document.removeEventListener("keydown",kd,true);if(onClose)onClose();w.remove();try{if(prev&&prev.focus)prev.focus()}catch(e){}};
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();end()}};
+  document.addEventListener("keydown",kd,true);w.addEventListener("pointerdown",e=>{if(e.target===w)end()});document.body.appendChild(w);
+  return{box:w.firstChild,end}}
+function smcColorDlg(){
+  const d=smcDlgOpen("dpad",()=>{SMC.onst=null});if(!d)return;const box=d.box;
+  const draw=()=>{
+    box.textContent="";
+    const t=document.createElement("b");t.textContent="Colores de los pads";box.appendChild(t);
+    const st=document.createElement("p");box.appendChild(st);
+    if(!SMC.live){
+      st.textContent=SMC.st==="busy"?"Conectando con el pad…":"El pad todavía no está conectado."+(SMC.msg?" "+SMC.msg:"");
+      const r=document.createElement("div");r.className="dprow";const b=document.createElement("button");b.type="button";b.className="dok";b.textContent="Conectar el pad";b.disabled=SMC.st==="busy";b.onclick=()=>smcStart(true);r.appendChild(b);
+      const c=document.createElement("button");c.type="button";c.textContent="Informe de la conexión";c.onclick=()=>{d.end();smcReportDlg()};r.appendChild(c);box.appendChild(r);
+      const x=document.createElement("div");x.className="drow";const cl=document.createElement("button");cl.type="button";cl.textContent="Cerrar";cl.onclick=d.end;x.appendChild(cl);box.appendChild(x);return}
+    st.textContent="Pad conectado ("+SMC.info+"). Tocá un cuadro para elegir su color. Tocá el número para ver cuál es en el pad.";
+    const g=document.createElement("div");g.className="dpg";
+    for(let p=0;p<16;p++){
+      const cell=document.createElement("div");cell.className="dpc"+(smcCustom(p)?" own":"");
+      const sw=document.createElement("label");sw.className="dpsw";const inp=document.createElement("input");inp.type="color";inp.value=smcHexOf(smcCustom(p)||SMC.tgt[p]||SMC.orig[p]||SMC_DEF);inp.setAttribute("aria-label","Color del pad "+(p+1));
+      inp.oninput=()=>{const c=smcHex(inp.value).map(v=>Math.min(250,v));const k=smcKey();(SMC.cols[k]=SMC.cols[k]||{})[p]=c;smcColsSave();cell.classList.add("own");smcApply()};
+      sw.appendChild(inp);
+      const n=document.createElement("button");n.type="button";n.className="dpn";n.textContent=String(p+1);n.setAttribute("aria-label","Iluminar el pad "+(p+1));n.onclick=()=>smcFlash(p);
+      cell.append(sw,n);g.appendChild(cell)}
+    box.appendChild(g);
+    const r=document.createElement("div");r.className="dprow";
+    const demo=document.createElement("button");demo.type="button";demo.textContent="Probar colores";demo.onclick=smcDemo;
+    const clr=document.createElement("button");clr.type="button";clr.textContent="Quitar mis colores";clr.onclick=()=>{delete SMC.cols[smcKey()];smcColsSave();smcApply();draw()};
+    r.append(demo,clr);box.appendChild(r);
+    const inf=document.createElement("p");inf.className="dpi";inf.textContent="Los números son los de Midi Suite. El color que elegís manda sobre el del botón. Se guarda en este navegador y no se graba nada dentro del pad.";box.appendChild(inf);
+    const x=document.createElement("div");x.className="drow";const cl=document.createElement("button");cl.type="button";cl.className="dok";cl.textContent="Cerrar";cl.onclick=d.end;x.appendChild(cl);box.appendChild(x)};
+  SMC.onst=()=>{if(!box.isConnected)return;if(!box.querySelector(".dpg")||SMC.live)draw()};
+  draw();const f=box.querySelector("button");if(f)f.focus()}
+async function smcReport(){
+  const L=[],A=t=>L.push(t);
+  A("INFORME DEL PAD · Botonera "+((document.querySelector("#sig .ver")||{}).textContent||"")+" · "+new Date().toLocaleString());
+  A("Navegador: "+navigator.userAgent);
+  A("Sistema: "+((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"?"));
+  A("MIDI en el navegador: "+(MIDI.ok?"sí":"NO")+" · MIDI de la botonera: "+(MIDI.on?"activo":"apagado"));
+  let perm="no se pudo leer";try{perm=(await navigator.permissions.query({name:"midi",sysex:true})).state}catch(e){}
+  A("Permiso SysEx: "+perm);
+  A("Colores del pad: pedidos "+(SMC.want?"sí":"no")+" · estado «"+smcStTxt()+"»"+(SMC.live?" · "+SMC.info:SMC.msg?" · "+SMC.msg:""));
+  const acc=SMC.acc||MIDI.acc;
+  if(acc){const f=m=>[...m.values()].map(x=>'  - «'+x.name+'» · fabricante «'+(x.manufacturer||"?")+'» · '+x.state+' · '+x.connection);
+    A("Puertos de entrada que ve el navegador ("+acc.inputs.size+"):");f(acc.inputs).forEach(A);A("Puertos de salida que ve el navegador ("+acc.outputs.size+"):");f(acc.outputs).forEach(A)}
+  else A("Puertos: todavía no se pidió acceso MIDI (activá MIDI o los colores del pad y volvé a abrir este informe).");
+  const k=smcKey(),m=SMC.cols[k]||{};
+  if(SMC.live)A("Colores propios en este banco: "+(Object.keys(m).length?Object.keys(m).map(i=>(+i+1)+"="+m[i].join(",")).join(" ; "):"ninguno"));
+  A("");A("Pasos de la última conexión:");(SMC.log.length?SMC.log:["(todavía no se intentó conectar)"]).forEach(x=>A("  "+x));
+  return L.join("\n")}
+async function smcReportDlg(){
+  const d=smcDlgOpen("dpad");if(!d)return;const box=d.box;
+  const t=document.createElement("b");t.textContent="Informe de la conexión del pad";
+  const p=document.createElement("p");p.textContent="Si los colores no andan, tocá «Copiar informe» y pegalo en el chat: muestra qué puertos ve el navegador y en qué paso falla.";
+  const ta=document.createElement("textarea");ta.className="dprep";ta.readOnly=true;ta.setAttribute("aria-label","Informe de la conexión del pad");
+  const r=document.createElement("div");r.className="dprow";
+  const cp=document.createElement("button");cp.type="button";cp.className="dok";cp.textContent="Copiar informe";
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.focus();ta.select();try{document.execCommand("copy")}catch(e2){}}
+    cp.textContent="¡Copiado!";setTimeout(()=>{cp.textContent="Copiar informe"},2500)};
+  const rc=document.createElement("button");rc.type="button";rc.textContent="Volver a conectar";
+  rc.onclick=async()=>{rc.disabled=true;ta.value="Conectando…";await smcStart(true);ta.value=await smcReport();rc.disabled=false;ta.scrollTop=ta.scrollHeight};
+  const cl=document.createElement("button");cl.type="button";cl.textContent="Cerrar";cl.onclick=d.end;
+  r.append(cp,rc,cl);box.append(t,p,ta,r);ta.value=await smcReport();cp.focus()}
+function smcMenuItems(I){
+  I.push({sep:1},{h:"Colores del pad (SMC-PAD Pocket)"},{i:SMC.want?"off":"plus",t:SMC.want?"Apagar colores del pad":"Activar colores del pad",s:SMC.want?smcStTxt():"pide permiso SysEx",fn:()=>SMC.want?smcStop():smcStart(true)});
+  if(SMC.want)I.push({i:"link",t:SMC.live?"Releer el pad":"Reintentar",s:SMC.live?SMC.info:(SMC.msg||"").slice(0,60),fn:()=>smcStart(true)});
+  I.push({i:"list",t:"Elegir colores de los pads",s:SMC.live?"uno por uno":"conectá el pad primero",fn:smcColorDlg},{i:"list",t:"Informe de la conexión del pad",s:"para copiar y mandar",fn:smcReportDlg})}
 /* ---------- v2.46 · insignias MIDI en los botones + modo «asignar» desde la botonera ---------- */
 const sigShort=g=>g?(g.t==="n"?"♪":"CC")+g.n:"";
 function midiBadges(){try{grid.querySelectorAll(".pad").forEach(b=>{const idx=+b.id.slice(1),it=items[idx],sg=it&&MIDI.map[it.name],ins=isInst(it);let e=b.querySelector(".mb");
@@ -6662,6 +6778,8 @@ document.addEventListener("keydown",e=>{if(e.key==="F1"&&!e.ctrlKey&&!e.altKey&&
 (function(){const D={"? Ayuda":"? Help","Ayuda: manual de usuario y preguntas frecuentes (F1)":"Help: user manual and FAQ (F1)"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.65 · modo instrumento y colores del pad */
 (function(){const D={"Colores del pad (SMC-PAD Pocket)": "Pad colors (SMC-PAD Pocket)", "Activar colores del pad": "Turn on pad colors", "Apagar colores del pad": "Turn off pad colors", "Releer el pad": "Re-read the pad", "Reintentar": "Retry", "pide permiso SysEx": "asks for SysEx permission", "activos": "on", "conectando…": "connecting…", "sin conexión": "not connected", "apagado": "off", "Modo instrumento": "Instrument mode"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
+/* v2.108 · colores propios del pad e informe de conexión */
+(function(){const D={"Colores de los pads":"Pad colors","Conectar el pad":"Connect the pad","Informe de la conexión":"Connection report","Cerrar":"Close","Probar colores":"Test colors","Quitar mis colores":"Remove my colors","Elegir colores de los pads":"Choose pad colors","uno por uno":"one by one","conectá el pad primero":"connect the pad first","Informe de la conexión del pad":"Pad connection report","para copiar y mandar":"to copy and send","Copiar informe":"Copy report","¡Copiado!":"Copied!","Volver a conectar":"Reconnect","Conectando con el pad…":"Connecting to the pad…","El pad todavía no está conectado.":"The pad is not connected yet."};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.107 · páginas del pad */
 (function(){const D={"Agregar página":"Add page","nueva y vacía":"new and empty","máximo":"maximum","Pasar a la página siguiente":"Go to the next page","Página siguiente (pad)":"Next page (pad)","Página anterior (pad)":"Previous page (pad)","Quitar esta página":"Remove this page"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.64 · ajustes FX */
