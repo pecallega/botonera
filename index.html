@@ -2008,7 +2008,7 @@ html body #rld .rrow .rgo{border-color:var(--on)!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.116 · 20 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.116</span></footer>
+<footer id="sig" title="Versión 2.117 · 20 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.117</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -6462,8 +6462,9 @@ function midiDlg(it,box,done){
   draw();MIDI.redraw=draw;if(MIDI.ok&&MIDI.on)MIDI.learn=sg=>{midiAssign(it,sg);draw();if(done)done(true)}}
 /* ---------- v2.112 · pad por Bluetooth (BLE-MIDI con Web Bluetooth): sin cable, mismas notas, asignaciones y (si el pad lo permite) colores ---------- */
 const BT={ok:!!(navigator.bluetooth&&navigator.bluetooth.requestDevice),dev:null,chr:null,st:"off",msg:"",name:"",busy:false,tries:0,sx:null,rs:0,cur:null,ts:false,mtu:20,alt:0,tr:{rx:[],tx:[],props:""},q:Promise.resolve(),
-  SVC:"03b80e5a-ede8-4b33-a751-6ce34ec4c700",CHR:"7772e5db-3868-4112-a1a9-f2669d106bf3",vin:null,vout:null};
+  SV2:["0000ae00-0000-1000-8000-00805f9b34fb","0000ae40-0000-1000-8000-00805f9b34fb"],ven:[],vrx:[],autoMsg:"",SVC:"03b80e5a-ede8-4b33-a751-6ce34ec4c700",CHR:"7772e5db-3868-4112-a1a9-f2669d106bf3",vin:null,vout:null};
 const btOn=()=>!!(BT.dev&&BT.dev.gatt&&BT.dev.gatt.connected&&BT.chr);
+const btOpt=()=>[BT.SVC].concat(BT.SV2); // v2.117: además del servicio MIDI, se pide permiso para MIRAR (solo lectura) los dos servicios propios que mostró el pad
 const btLog=t=>{try{smcLog("Bluetooth: "+t)}catch(e){}};
 /* BLE-MIDI → mensajes MIDI. Cada notificación: cabecera (1xxxxxxx), y por cada mensaje un byte de tiempo (1xxxxxxx) + estado + datos; el SysEx puede venir partido en varios paquetes. */
 function btParse(v){const out=[];if(!v||!v.length||!(v[0]&0x80))return out;
@@ -6516,18 +6517,46 @@ async function btOpen(dev){
   const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(BT.SVC),chr=await svc.getCharacteristic(BT.CHR);
   BT.onv=ev=>btRx(ev.target.value);chr.addEventListener("characteristicvaluechanged",BT.onv);BT.lc=chr;try{const q=chr.properties||{};BT.tr.props=Object.keys(q).filter(k=>q[k]===true).join(", ")}catch(e){}await chr.startNotifications();
   BT.chr=chr;BT.name=dev.name||"pad Bluetooth";BT.tries=0;BT.sx=null;BT.cur=null;BT.rs=0;BT.ts=false;if(!BT.vin)btMkPorts();
-  btSt("ok","Conectado · "+BT.name);btLog("conectado con «"+BT.name+"» (servicio y característica MIDI abiertos)")}
+  btSt("ok","Conectado · "+BT.name);btLog("conectado con «"+BT.name+"» (servicio y característica MIDI abiertos)");btScan(srv)}
+/* v2.117 · el pad tiene dos servicios propios (ae00 y ae40). Acá SOLO se listan sus características y se ESCUCHAN los avisos del pad (suscripción estándar); no se escribe ni se lee nada en ellos. */
+async function btScan(srv){const L=[];for(const u of BT.SV2){const k=u.slice(4,8);try{const sv=await srv.getPrimaryService(u),cs=await sv.getCharacteristics();for(const c of cs){if(c.properties&&c.properties.notify&&c.startNotifications){try{c.addEventListener("characteristicvaluechanged",ev=>{const v=ev.target.value,a=[];for(let i=0;i<v.byteLength&&i<24;i++)a.push(v.getUint8(i).toString(16).padStart(2,"0"));BT.vrx.push(k+"/"+c.uuid.slice(4,8)+": "+a.join(" "));if(BT.vrx.length>10)BT.vrx.shift()});await c.startNotifications()}catch(e){}}}L.push(k+": "+(cs.map(c=>c.uuid.slice(4,8)+" ["+Object.keys(c.properties||{}).filter(q=>c.properties[q]===true).join("/")+"]").join(", ")||"sin características"))}catch(e){L.push(k+": no accesible ("+((e&&e.name)||e)+")")}}BT.ven=L;btLog("servicios propios del pad (solo lectura): "+L.join(" ; "))}
+/* v2.117 · al recargar la página Chrome corta el Bluetooth. Si el navegador se acuerda del pad (getDevices), la botonera se reconecta sola, sin lista. */
+const BT_KEY="botonera_bt";
+const btSaveId=d=>{try{localStorage.setItem(BT_KEY,JSON.stringify({id:d.id,name:d.name||""}))}catch(e){}};
+const btForget=()=>{try{localStorage.removeItem(BT_KEY)}catch(e){}};
+const btTo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("tardó más de "+Math.round(ms/1000)+" s")),ms))]);
+async function btAuto(){
+  if(!BT.ok||BT.dev||BT.busy)return;let sv=null;try{sv=JSON.parse(localStorage.getItem(BT_KEY)||"null")}catch(e){}if(!sv)return;
+  if(!navigator.bluetooth.getDevices){BT.autoMsg="este Chrome no puede acordarse del pad (getDevices no existe)";btLog("reconexión automática: "+BT.autoMsg);return}
+  if(!MIDI.on){BT.autoMsg="el MIDI está apagado: no se reconecta solo";btLog("reconexión automática: "+BT.autoMsg);return}
+  BT.busy=true;let dev=null;
+  try{let ds=[];try{ds=await navigator.bluetooth.getDevices()}catch(e){BT.autoMsg="getDevices falló ("+((e&&e.message)||e)+")";btLog("reconexión automática: "+BT.autoMsg);return}
+    dev=ds.find(d=>d.id===sv.id)||ds.find(d=>sv.name&&d.name===sv.name);
+    if(!dev){BT.autoMsg="el navegador no recuerda el pad: elegilo de nuevo en «Buscar pad por Bluetooth»";btLog("reconexión automática: "+BT.autoMsg+" (recuerda "+ds.length+" aparatos)");return}
+    note("Reconectando el pad Bluetooth…","info","midi",4000);btLog("reconexión automática: busco «"+(dev.name||"pad")+"» que el navegador recuerda");
+    BT.dev=dev;dev.removeEventListener("gattserverdisconnected",btLost);dev.addEventListener("gattserverdisconnected",btLost);
+    let ok=false;try{await btTo(btOpen(dev),10000);ok=true}catch(e){btLog("reconexión automática: conexión directa no pudo ("+((e&&e.message)||e)+")")}
+    if(!ok&&dev.watchAdvertisements){ // el pad no estaba a la vista: se espera a que aparezca (hasta 40 s)
+      btLog("reconexión automática: espero a que el pad se anuncie");
+      await new Promise(res=>{const ac=new AbortController();let t=0;const f=()=>{clearTimeout(t);dev.removeEventListener("advertisementreceived",f);try{ac.abort()}catch(e){}res()};
+        t=setTimeout(f,40000);dev.addEventListener("advertisementreceived",f);try{dev.watchAdvertisements({signal:ac.signal}).catch(()=>{})}catch(e){f()}});
+      try{await btTo(btOpen(dev),10000);ok=true}catch(e){btLog("reconexión automática: tampoco al anunciarse ("+((e&&e.message)||e)+")")}}
+    if(ok){BT.autoMsg="";note("Pad Bluetooth reconectado: «"+BT.name+"».","info","midi",5000);if(SMC.want&&!SMC.live){SMC.auto=0;smcStart(false)}}
+    else{BT.autoMsg="no se pudo reconectar solo: tocá «Buscar pad por Bluetooth»";try{dev.removeEventListener("gattserverdisconnected",btLost);if(dev.gatt.connected)dev.gatt.disconnect()}catch(e){}BT.dev=null;BT.chr=null;btSt("off","");btLog("reconexión automática: "+BT.autoMsg)}}
+  catch(e){btLog("reconexión automática: error ("+((e&&e.message)||e)+")")}
+  finally{BT.busy=false}}
+addEventListener("load",()=>setTimeout(btAuto,2500));
 async function btConnect(user,all){
   if(!BT.ok){note("Este navegador no permite Bluetooth. Usá Chrome o Edge en la compu (o Chrome en Android).","warn","midi",8000);return}
   if(BT.busy)return;BT.busy=true;
   try{
     let dev=BT.dev; // la lista de aparatos tiene que abrirse enseguida después del clic (Chrome lo exige): el MIDI se enciende recién después
     if(user||!dev){btLog("busco aparatos"+(all?" (todos los que se vean)":" que anuncien MIDI")+" — elegí el pad en la lista");
-      dev=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices:[BT.SVC]}:{filters:[{services:[BT.SVC]}],optionalServices:[BT.SVC]})}
+      dev=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices:btOpt()}:{filters:[{services:[BT.SVC]}],optionalServices:btOpt()})}
     if(BT.dev&&BT.dev!==dev){try{BT.dev.removeEventListener("gattserverdisconnected",btLost);if(BT.dev.gatt.connected)BT.dev.gatt.disconnect()}catch(e){}}
     if(!MIDI.on){try{await midiEnable(true)}catch(e){}if(!MIDI.on){MIDI.on=true;midiUI()}}
     BT.dev=dev;dev.removeEventListener("gattserverdisconnected",btLost);dev.addEventListener("gattserverdisconnected",btLost);
-    await btOpen(dev);
+    await btOpen(dev);btSaveId(dev);
     note("Pad conectado por Bluetooth: «"+BT.name+"». Los pads y las asignaciones funcionan igual que por cable."+(SMC.want?" Probando los colores…":""),"info","midi",6500);
     if(SMC.want&&!SMC.live){SMC.auto=0;smcStart(false)}
   }catch(e){const t=btErrTxt(e);btSt(btOn()?"ok":"err",t);btLog("ERROR: "+((e&&e.name)||"")+" "+((e&&e.message)||e));
@@ -6541,7 +6570,7 @@ async function btLost(){
     await smcSleep(k*2000);if(dev!==BT.dev||btOn())break;
     try{await btOpen(dev);note("Bluetooth del pad reconectado.","info","midi",4000);if(SMC.want&&!SMC.live){SMC.auto=0;smcStart(false)}return}catch(e){BT.tries=k;btLog("reintento "+k+" falló ("+((e&&e.message)||e)+")")}}
   if(!btOn())btSt("err","Se perdió la conexión Bluetooth. Tocá «Reconectar el pad Bluetooth» en el menú MIDI.")}
-function btDisconnect(){const d=BT.dev;BT.dev=null;BT.chr=null;try{if(d){d.removeEventListener("gattserverdisconnected",btLost);if(d.gatt&&d.gatt.connected)d.gatt.disconnect()}}catch(e){}
+function btDisconnect(){btForget();const d=BT.dev;BT.dev=null;BT.chr=null;try{if(d){d.removeEventListener("gattserverdisconnected",btLost);if(d.gatt&&d.gatt.connected)d.gatt.disconnect()}}catch(e){}
   if(SMC.live&&SMC.inp===BT.vin)smcDown("Bluetooth desconectado: los colores se apagaron.");
   btSt("off","");btLog("desconectado a mano");note("Bluetooth del pad desconectado.","info","midi",3500)}
 function btMenuItems(I){
@@ -6859,6 +6888,7 @@ async function smcReport(){
   A("Permiso SysEx: "+perm);
   A("Reintentos automáticos seguidos: "+SMC.auto);
   if(BT.ok&&(BT.tr.tx.length||BT.tr.rx.length)){A("Bluetooth · la característica MIDI permite: "+(BT.tr.props||"?")+" · armado del SysEx: "+(BT.alt?"alternativo (sin tiempo antes del F7)":"estándar")+" · MTU usado: "+BT.mtu+" bytes");A("Bluetooth · lo último que se ENVIÓ (paquetes): "+(BT.tr.tx.join(" | ")||"nada"));A("Bluetooth · lo último que LLEGÓ (paquetes): "+(BT.tr.rx.join(" | ")||"nada"))}
+  if(BT.ok){A("Bluetooth · puede acordarse del pad (getDevices): "+(navigator.bluetooth.getDevices?"sí":"NO")+(BT.autoMsg?" · reconexión automática: "+BT.autoMsg:""));if(BT.ven.length)A("Bluetooth · servicios propios del pad (solo lectura): "+BT.ven.join(" ; ")+" · lo que el pad avisó por ahí: "+(BT.vrx.length?BT.vrx.join(" | "):"nada"))}
   A("Bluetooth del navegador: "+(BT.ok?"sí":"NO")+(BT.ok?" · pad Bluetooth: "+(btOn()?"conectado «"+BT.name+"»":BT.dev?"elegido pero sin conexión «"+BT.name+"»":"ninguno")+(BT.msg?" · "+BT.msg:""):""));
   A("Colores del pad: pedidos "+(SMC.want?"sí":"no")+" · estado «"+smcStTxt()+"»"+(SMC.live?" · "+SMC.info:SMC.msg?" · "+SMC.msg:""));
   const acc=SMC.acc||MIDI.acc;
