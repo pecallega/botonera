@@ -2008,7 +2008,7 @@ html body #rld .rrow .rgo{border-color:var(--on)!important}
 </section>
 
 <div id="dz" aria-hidden="true">Soltá los audios para crear botones</div>
-<footer id="sig" title="Versión 2.111 · 20 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.111</span></footer>
+<footer id="sig" title="Versión 2.112 · 20 dic 2026"><a href="https://instagram.com/pecallega" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pecallega"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>© 2026 @pecallega</a><a href="ayuda.html" target="_blank" rel="noopener" id="hlpa" title="Ayuda: manual de usuario y preguntas frecuentes (F1)" style="padding:0">? Ayuda</a><span class="mem" id="memro" title="Memoria que ocupan los audios decodificados. Zona sana en 8 GB de RAM: hasta ~1500 MB."></span><span class="hver" id="hverro" title="Versión del helper (el programa de tu PC)"></span><span class="ver">v2.112</span></footer>
 
 <aside id="menu" aria-label="Configurar teclas">
   <div class="top"><h2>Teclas de cada audio</h2><button id="close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -6460,8 +6460,95 @@ function midiDlg(it,box,done){
     l.appendChild(c);l.appendChild(t);c.addEventListener("change",()=>{if(c.checked)MIDI.inst[it.name]=1;else delete MIDI.inst[it.name];midiSave();midiBadges();note("Botón «"+nice(it.name)+"»: modo instrumento "+(c.checked?"activado":"desactivado")+".","info","midi",3500)})};
   const draw=()=>{draw0();instRow()};
   draw();MIDI.redraw=draw;if(MIDI.ok&&MIDI.on)MIDI.learn=sg=>{midiAssign(it,sg);draw();if(done)done(true)}}
+/* ---------- v2.112 · pad por Bluetooth (BLE-MIDI con Web Bluetooth): sin cable, mismas notas, asignaciones y (si el pad lo permite) colores ---------- */
+const BT={ok:!!(navigator.bluetooth&&navigator.bluetooth.requestDevice),dev:null,chr:null,st:"off",msg:"",name:"",busy:false,tries:0,sx:null,rs:0,cur:null,ts:false,mtu:20,q:Promise.resolve(),
+  SVC:"03b80e5a-ede8-4b33-a751-6ce34ec4c700",CHR:"7772e5db-3868-4112-a1a9-f2669d106bf3",vin:null,vout:null};
+const btOn=()=>!!(BT.dev&&BT.dev.gatt&&BT.dev.gatt.connected&&BT.chr);
+const btLog=t=>{try{smcLog("Bluetooth: "+t)}catch(e){}};
+/* BLE-MIDI → mensajes MIDI. Cada notificación: cabecera (1xxxxxxx), y por cada mensaje un byte de tiempo (1xxxxxxx) + estado + datos; el SysEx puede venir partido en varios paquetes. */
+function btParse(v){const out=[];if(!v||!v.length||!(v[0]&0x80))return out;
+  const need=st=>{const h=st&0xF0;return h===0xC0||h===0xD0?1:2};
+  for(let i=1;i<v.length;i++){const b=v[i];
+    if(BT.sx){if(b===0xF7){BT.sx.push(0xF7);out.push(BT.sx);BT.sx=null;BT.ts=false;continue}
+      if(b&0x80){continue} // byte de tiempo (viene justo antes del F7) o tiempo real intercalado
+      BT.sx.push(b);continue}
+    if(b&0x80){
+      if(!BT.ts){BT.ts=true;continue} // byte de tiempo
+      BT.ts=false;
+      if(b===0xF0){BT.sx=[0xF0];BT.rs=0;BT.cur=null;continue}
+      if(b>=0xF8){out.push([b]);continue}
+      if(b>=0xF0){BT.rs=0;BT.cur=null;continue}
+      BT.rs=b;BT.cur=[b];continue}
+    BT.ts=false;if(!BT.rs)continue;if(!BT.cur)BT.cur=[BT.rs];BT.cur.push(b);
+    if(BT.cur.length===need(BT.rs)+1){out.push(BT.cur);BT.cur=null}}
+  return out}
+/* mensajes MIDI → paquetes BLE-MIDI (el SysEx se parte en trozos del tamaño que entra en una escritura) */
+function btPackets(b){const T=Date.now()&0x1FFF,hi=0x80|(T>>7&0x3F),lo=0x80|(T&0x7F),max=BT.mtu,out=[];
+  if(!b||!b.length)return out;
+  if(b[0]!==0xF0){out.push(Uint8Array.from([hi,lo].concat(Array.from(b))));return out}
+  const body=Array.from(b).slice(1,b[b.length-1]===0xF7?-1:undefined);let cur=[hi,lo,0xF0],k=0;
+  while(k<body.length){if(cur.length>=max){out.push(Uint8Array.from(cur));cur=[hi]}cur.push(body[k++])}
+  if(cur.length+2>max){out.push(Uint8Array.from(cur));cur=[hi]}
+  cur.push(lo,0xF7);out.push(Uint8Array.from(cur));return out}
+function btSend(b){const ch=BT.chr;if(!ch)throw new Error("Bluetooth sin conexión");
+  btPackets(b).forEach(pk=>{BT.q=BT.q.then(()=>ch.writeValueWithoutResponse?ch.writeValueWithoutResponse(pk):ch.writeValue(pk)).catch(e=>{btLog("no pude escribir ("+((e&&e.message)||e)+")")})})}
+function btRx(dv){try{const v=new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength);
+  for(const m of btParse(v)){
+    if(BT.vin&&BT.vin.onmidimessage)try{BT.vin.onmidimessage({data:Uint8Array.from(m)})}catch(e){}
+    if(m[0]<0xF0&&MIDI.on)midiMsg({data:Uint8Array.from(m)})}}catch(e){}}
+function btMkPorts(){const nm=()=>"Bluetooth · "+(BT.name||"pad");
+  BT.vin={get name(){return nm()},state:"connected",type:"input",connection:"closed",onmidimessage:null,open(){return Promise.resolve(this)},close(){this.onmidimessage=null;return Promise.resolve(this)}};
+  BT.vout={get name(){return nm()},state:"connected",type:"output",connection:"closed",open(){return Promise.resolve(this)},close(){return Promise.resolve(this)},send(d){btSend(d)}}}
+function btSt(st,msg){BT.st=st;BT.msg=msg||"";try{midiWire();midiUI()}catch(e){}}
+function btErrTxt(e){const n=e&&e.name,m=String((e&&e.message)||e);
+  if(n==="NotFoundError"&&/cancel/i.test(m))return"";
+  if(n==="NotFoundError"&&/service/i.test(m))return"Ese aparato no es un controlador MIDI por Bluetooth.";
+  if(n==="NotFoundError")return"No apareció ningún aparato. Prendé el pad, acercalo, y si estaba emparejado en Windows quitalo de Bluetooth y probá de nuevo.";
+  if(n==="SecurityError"||n==="NotAllowedError")return"El navegador no dio permiso para Bluetooth ("+m+"). Revisá el candado de la barra de direcciones.";
+  if(n==="NetworkError")return"No pude conectar con el pad ("+m+"). ¿Está prendido y cerca? Si Windows lo tiene conectado como dispositivo Bluetooth, desconectalo ahí primero.";
+  return"No pude conectar por Bluetooth ("+m+").";}
+async function btOpen(dev){
+  btSt("busy","Conectando por Bluetooth…");btLog("conectando con «"+(dev.name||"aparato sin nombre")+"»");
+  if(BT.lc&&BT.onv){try{BT.lc.removeEventListener("characteristicvaluechanged",BT.onv)}catch(e){}} // el último que se escuchó (aunque BT.chr ya se haya borrado al cortarse)
+  const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(BT.SVC),chr=await svc.getCharacteristic(BT.CHR);
+  BT.onv=ev=>btRx(ev.target.value);chr.addEventListener("characteristicvaluechanged",BT.onv);BT.lc=chr;await chr.startNotifications();
+  BT.chr=chr;BT.name=dev.name||"pad Bluetooth";BT.tries=0;BT.sx=null;BT.cur=null;BT.rs=0;BT.ts=false;if(!BT.vin)btMkPorts();
+  btSt("ok","Conectado · "+BT.name);btLog("conectado con «"+BT.name+"» (servicio y característica MIDI abiertos)")}
+async function btConnect(user,all){
+  if(!BT.ok){note("Este navegador no permite Bluetooth. Usá Chrome o Edge en la compu (o Chrome en Android).","warn","midi",8000);return}
+  if(BT.busy)return;BT.busy=true;
+  try{
+    let dev=BT.dev; // la lista de aparatos tiene que abrirse enseguida después del clic (Chrome lo exige): el MIDI se enciende recién después
+    if(user||!dev){btLog("busco aparatos"+(all?" (todos los que se vean)":" que anuncien MIDI")+" — elegí el pad en la lista");
+      dev=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices:[BT.SVC]}:{filters:[{services:[BT.SVC]}],optionalServices:[BT.SVC]})}
+    if(BT.dev&&BT.dev!==dev){try{BT.dev.removeEventListener("gattserverdisconnected",btLost);if(BT.dev.gatt.connected)BT.dev.gatt.disconnect()}catch(e){}}
+    if(!MIDI.on){try{await midiEnable(true)}catch(e){}if(!MIDI.on){MIDI.on=true;midiUI()}}
+    BT.dev=dev;dev.removeEventListener("gattserverdisconnected",btLost);dev.addEventListener("gattserverdisconnected",btLost);
+    await btOpen(dev);
+    note("Pad conectado por Bluetooth: «"+BT.name+"». Los pads y las asignaciones funcionan igual que por cable."+(SMC.want?" Probando los colores…":""),"info","midi",6500);
+    if(SMC.want&&!SMC.live){SMC.auto=0;smcStart(false)}
+  }catch(e){const t=btErrTxt(e);btSt(btOn()?"ok":"err",t);btLog("ERROR: "+((e&&e.name)||"")+" "+((e&&e.message)||e));
+    if(t)note(t,"warn","midi",12000);else note("No elegiste ningún aparato en la lista.","info","midi",4000)}
+  finally{BT.busy=false}}
+async function btLost(){
+  btLog("se cortó la conexión");BT.chr=null;
+  if(SMC.live&&SMC.inp===BT.vin)smcDown("El pad Bluetooth se desconectó: los colores se apagaron. Si vuelve solo, se reactivan.");
+  btSt("busy","Bluetooth cortado, reintentando…");note("Se cortó el Bluetooth del pad. Intento reconectar…","warn","midi",5000);
+  const dev=BT.dev;for(let k=1;k<=5&&dev&&dev===BT.dev&&!btOn();k++){
+    await smcSleep(k*2000);if(dev!==BT.dev||btOn())break;
+    try{await btOpen(dev);note("Bluetooth del pad reconectado.","info","midi",4000);if(SMC.want&&!SMC.live){SMC.auto=0;smcStart(false)}return}catch(e){BT.tries=k;btLog("reintento "+k+" falló ("+((e&&e.message)||e)+")")}}
+  if(!btOn())btSt("err","Se perdió la conexión Bluetooth. Tocá «Reconectar el pad Bluetooth» en el menú MIDI.")}
+function btDisconnect(){const d=BT.dev;BT.dev=null;BT.chr=null;try{if(d){d.removeEventListener("gattserverdisconnected",btLost);if(d.gatt&&d.gatt.connected)d.gatt.disconnect()}}catch(e){}
+  if(SMC.live&&SMC.inp===BT.vin)smcDown("Bluetooth desconectado: los colores se apagaron.");
+  btSt("off","");btLog("desconectado a mano");note("Bluetooth del pad desconectado.","info","midi",3500)}
+function btMenuItems(I){
+  I.push({sep:1},{h:BT.ok?(btOn()?"Bluetooth · conectado: "+BT.name:"Bluetooth (pad sin cable)"):"Bluetooth no disponible en este navegador"});
+  if(!BT.ok){I.push({i:"link",t:"Por qué no está",fn:()=>note("El Bluetooth del pad funciona en Chrome y Edge de escritorio (y Chrome en Android). Safari, Firefox y el iPhone no lo permiten.","warn","midi",9000)});return}
+  if(btOn()){I.push({i:"off",t:"Desconectar el Bluetooth",s:BT.name,fn:btDisconnect},{i:"link",t:"Elegir otro pad Bluetooth",fn:()=>btConnect(true)});return}
+  if(BT.dev)I.push({i:"link",t:"Reconectar el pad Bluetooth",s:BT.name,fn:()=>btConnect(false)});
+  I.push({i:"link",t:"Buscar pad por Bluetooth",s:"abre la lista",fn:()=>btConnect(true)},{i:"list",t:"Buscar (ver todos los aparatos)",s:"si no aparece el pad",fn:()=>btConnect(true,true)})}
 function midiWire(){if(!MIDI.acc)return;MIDI.ins.clear();if(MIDI.redraw)setTimeout(()=>MIDI.redraw&&MIDI.redraw(),0);
-  MIDI.acc.inputs.forEach(inp=>{if(inp.state==="connected"){MIDI.ins.set(inp.id,inp.name||"Controlador");inp.onmidimessage=MIDI.skip.has(inp.name)?null:midiMsg}});midiUI()} /* v2.110: MIDI.skip = puertos del pad que la botonera deja de escuchar mientras se prueban/usan los colores */
+  MIDI.acc.inputs.forEach(inp=>{if(inp.state==="connected"){MIDI.ins.set(inp.id,inp.name||"Controlador");inp.onmidimessage=MIDI.skip.has(inp.name)?null:midiMsg}});if(btOn())MIDI.ins.set("bt:pad","Bluetooth · "+BT.name);midiUI()} /* v2.110: MIDI.skip = puertos del pad que la botonera deja de escuchar mientras se prueban/usan los colores */
 async function midiEnable(quiet){
   if(!MIDI.ok){note("Este navegador no permite MIDI. Usá Chrome o Edge en la compu (Safari y el iPhone no lo soportan).","warn","midi",8000);return false}
   if(MIDI.acc){MIDI.on=true;midiWire();return true}
@@ -6520,7 +6607,7 @@ function midiGlobal(key,label){
   clearTimeout(MIDI.lt);MIDI.lt=setTimeout(()=>{if(MIDI.learn){midiLearnOff();note("Se canceló la asignación (no llegó ninguna señal).","warn","midi",4000)}},15000)}
 function midiItems(I){
   if(!MIDI.ok){I.push({h:"No disponible en este navegador"},{i:"link",t:"Por qué no está",fn:()=>note("MIDI funciona en Chrome y Edge de escritorio (y Android). Safari, Firefox y el iPhone no lo permiten.","warn","midi",9000)});return}
-  if(!MIDI.on){I.push({h:"MIDI apagado"},{i:"plus",t:"Activar MIDI",s:"pide permiso",fn:()=>midiEnable()});smcMenuItems(I);return}
+  if(!MIDI.on){I.push({h:"MIDI apagado"},{i:"plus",t:"Activar MIDI",s:"pide permiso",fn:()=>midiEnable()});btMenuItems(I);smcMenuItems(I);return}
   I.push({h:MIDI.ins.size?"Conectado · "+[...MIDI.ins.values()].join(", "):"Sin controlador · conectalo por USB"});
   I.push({i:"link",t:"Última señal",s:MIDI.last||"ninguna todavía",off:true});
   I.push({sep:1},{i:"list",t:"Asignar a un botón",s:"clic derecho → letra",fn:()=>note("Para asignar: clic derecho en un botón → «Cambiar letra o número» y tocá el pad del controlador.","info","midi",9000)});
@@ -6536,7 +6623,7 @@ function midiItems(I){
     {i:"link",t:"Página siguiente (pad)",s:MIDI.glob.pnext?sigText(MIDI.glob.pnext):"asignar",fn:()=>midiGlobal("pnext","Página siguiente")},
     {i:"link",t:"Página anterior (pad)",s:MIDI.glob.pprev?sigText(MIDI.glob.pprev):"asignar",fn:()=>midiGlobal("pprev","Página anterior")},
     {i:"trash",t:"Quitar esta página",del:1,off:MIDI.all.length<2,fn:midiDelPage});
-  smcMenuItems(I);
+  btMenuItems(I);smcMenuItems(I);
   const n=MIDI.all.reduce((a,m)=>a+Object.keys(m).length,0)+Object.keys(MIDI.glob).length;
   I.push({sep:1},{i:"trash",t:"Borrar asignaciones",s:n+"",del:1,off:!n,fn:async()=>{if(await askDlg("Borrar asignaciones MIDI","Se quitan las "+n+" asignaciones MIDI de este usuario (en todas las páginas). Las teclas no se tocan.","Borrar")){MIDI.all=[{}];MIDI.pg=0;MIDI.map=MIDI.all[0];MIDI.glob={};midiSave();midiUI();note("Asignaciones MIDI borradas.","info","midi",3500)}}},
     {i:"off",t:"Apagar MIDI",fn:midiOff})}
@@ -6651,6 +6738,7 @@ async function smcStart(user){
       const pin=ins.filter(pad),pout=outs.filter(pad);
       pin.forEach((i,k)=>{if(cands.some(c=>c[0]===i))return;const o=pout.find(q=>q.name===i.name&&!cands.some(c=>c[1]===q))||pout.find(q=>!cands.some(c=>c[1]===q))||pout[k];if(o)cands.push([i,o])});
       smcLog("parejas de puertos a probar: "+(cands.map(c=>c[0].name+" ⇄ "+c[1].name).join(" | ")||"ninguna"))}
+    if(btOn()){cands.unshift([BT.vin,BT.vout]);smcLog("Bluetooth: el pad está conectado por Bluetooth; se prueba primero por ahí")} // v2.112
     if(!cands.length)throw smcErr("No encuentro el puerto «SMC-PAD Pocket-Private» ni los MIDIIN2/MIDIIN3 del pad. Revisá que el pad esté por USB y que Midi Suite esté cerrado. Puertos de entrada que veo: "+(ins.map(x=>x.name).join(", ")||"ninguno")+". De salida: "+(outs.map(x=>x.name).join(", ")||"ninguno")+".");
     let id=null,openErr=null;
     smcMidiPausa(cands.map(c=>c[0].name).filter(n=>!/^smc-pad pocket$/i.test(String(n).trim())));smcLog("v2.110: el MIDI de la botonera deja de escuchar en "+[...MIDI.skip].join(", ")+" mientras se prueba (los pads siguen sonando por el puerto principal)");await smcSleep(300);
@@ -6756,6 +6844,7 @@ async function smcReport(){
   let perm="no se pudo leer";try{perm=(await navigator.permissions.query({name:"midi",sysex:true})).state}catch(e){}
   A("Permiso SysEx: "+perm);
   A("Reintentos automáticos seguidos: "+SMC.auto);
+  A("Bluetooth del navegador: "+(BT.ok?"sí":"NO")+(BT.ok?" · pad Bluetooth: "+(btOn()?"conectado «"+BT.name+"»":BT.dev?"elegido pero sin conexión «"+BT.name+"»":"ninguno")+(BT.msg?" · "+BT.msg:""):""));
   A("Colores del pad: pedidos "+(SMC.want?"sí":"no")+" · estado «"+smcStTxt()+"»"+(SMC.live?" · "+SMC.info:SMC.msg?" · "+SMC.msg:""));
   const acc=SMC.acc||MIDI.acc;
   if(acc){const f=m=>[...m.values()].map(x=>'  - «'+x.name+'» · fabricante «'+(x.manufacturer||"?")+'» · '+x.state+' · '+x.connection);
@@ -6825,6 +6914,8 @@ document.addEventListener("keydown",e=>{if(e.key==="F1"&&!e.ctrlKey&&!e.altKey&&
 (function(){const D={"Colores del pad (SMC-PAD Pocket)": "Pad colors (SMC-PAD Pocket)", "Activar colores del pad": "Turn on pad colors", "Apagar colores del pad": "Turn off pad colors", "Releer el pad": "Re-read the pad", "Reintentar": "Retry", "pide permiso SysEx": "asks for SysEx permission", "activos": "on", "conectando…": "connecting…", "sin conexión": "not connected", "apagado": "off", "Modo instrumento": "Instrument mode"};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.108 · colores propios del pad e informe de conexión */
 (function(){const D={"Colores de los pads":"Pad colors","Conectar el pad":"Connect the pad","Informe de la conexión":"Connection report","Cerrar":"Close","Probar colores":"Test colors","Quitar mis colores":"Remove my colors","Elegir colores de los pads":"Choose pad colors","uno por uno":"one by one","conectá el pad primero":"connect the pad first","Informe de la conexión del pad":"Pad connection report","para copiar y mandar":"to copy and send","Copiar informe":"Copy report","¡Copiado!":"Copied!","Volver a conectar":"Reconnect","Conectando con el pad…":"Connecting to the pad…","El pad todavía no está conectado.":"The pad is not connected yet."};if(typeof I18_DIC!=="undefined")Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
+/* v2.112 · pad por Bluetooth */
+(function(){const D={"Bluetooth (pad sin cable)":"Bluetooth (cable-free pad)","Bluetooth no disponible en este navegador":"Bluetooth not available in this browser","Desconectar el Bluetooth":"Disconnect Bluetooth","Elegir otro pad Bluetooth":"Choose another Bluetooth pad","Reconectar el pad Bluetooth":"Reconnect the Bluetooth pad","Buscar pad por Bluetooth":"Search for a pad over Bluetooth","abre la lista":"opens the list","Buscar (ver todos los aparatos)":"Search (show all devices)","si no aparece el pad":"if the pad does not show up"};Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.111 · Play y Stop de las listas desde el pad */
 (function(){const D={"Listas de reproducción (pad)":"Playlists (pad)","Quitar Play y Stop de las listas":"Remove Play and Stop from the lists","Lista · Play":"List · Play","Lista · Stop":"List · Stop","Lista 1 · Play":"List 1 · Play","Lista 1 · Stop":"List 1 · Stop","Lista 2 · Play":"List 2 · Play","Lista 2 · Stop":"List 2 · Stop","Lista 3 · Play":"List 3 · Play","Lista 3 · Stop":"List 3 · Stop","Se quitaron los pads de Play y Stop de las listas.":"The Play and Stop pads were removed from the lists."};Object.keys(D).forEach(k=>I18_DIC.set(k,D[k]))})();
 /* v2.107 · páginas del pad */
