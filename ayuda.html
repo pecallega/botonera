@@ -51,7 +51,7 @@ details div{padding:0 14px 12px}
 <header class="top">
   <h1><span>●</span> Botonera al aire</h1>
   <nav><a href="#manual" id="n1" class="on">Manual</a><a href="#faq" id="n2">F.A.Q.</a></nav>
-  <span class="ver">Ayuda para la versión 2.108 · 19 dic 2026</span>
+  <span class="ver">Ayuda para la versión 2.109 · 19 dic 2026</span>
 </header>
 
 <div class="wrap">
@@ -452,6 +452,7 @@ details div{padding:0 14px 12px}
 <details><summary>¿Cómo cambio el color de un pad a mano, como en Midi Suite?</summary><div>Menú <b>MIDI</b> → <b>Elegir colores de los pads</b> (con el pad conectado y los colores activados). Tocá el cuadro del pad y elegí el color. Se guarda en el navegador y se pone solo cada vez que conectás el pad; no se graba dentro del pad. Está explicado en la sección <b>Elegir el color de cada pad</b>.</div></details>
 <details><summary>¿Tengo que instalar un driver para usar el SMC-PAD Pocket con la botonera?</summary><div>No. Si Windows reconoce el pad, el navegador lo ve con el mismo driver de Windows. Lo que sí hace falta es que <b>ninguna otra app use el pad a la vez</b> (Midi Suite, otro navegador u otra pestaña con la botonera): Windows no deja que dos programas abran el mismo puerto.</div></details>
 <details><summary>Los colores del pad no aparecen</summary><div>Revisá: (1) que Midi Suite esté cerrado; (2) que el pad esté por USB (no Bluetooth); (3) que hayas aceptado el permiso de SysEx; (4) que los pads tengan un botón asignado; (5) que estés en el mismo preset y banco que lee la botonera (probá <b>Releer el pad</b>). El mensaje de la botonera dice qué puertos ve; si no aparece «SMC-PAD Pocket-Private», es un tema de conexión o de otra app que usa el puerto. Para ver en qué paso falla, abrí el menú <b>MIDI</b> → <b>Informe de la conexión del pad</b> y tocá <b>Copiar informe</b>.</div></details>
+<details><summary>El pad queda «Conectando…» o «Buscando el pad…» y nunca termina</summary><div>Pasaba en la 2.108: si el pad no contestaba, la botonera volvía a intentar sola una y otra vez. <b>Desde la 2.109</b> hace como máximo 3 intentos automáticos y se frena en «sin conexión»; después probás a mano con <b>MIDI</b> → <b>Reintentar</b>. Si enchufás el pad de nuevo, vuelve a probar sola. Además ahora espera más a la respuesta del pad, anota en el informe lo que le llega y, si las entradas y salidas del pad están numeradas distinto, prueba todas las combinaciones. Si igual no conecta: cerrá Midi Suite, desenchufá y enchufá el pad, cerrá Chrome del todo y abrilo de nuevo, y mandá el <b>Informe de la conexión del pad</b>.</div></details>
 
 <details><summary>¿Los colores quedan guardados en el pad?</summary><div>No. Son temporales: la botonera nunca usa el comando de guardado. Al apagar la función el pad vuelve a sus colores originales, y si algo falla alcanza con apagar y prender el pad.</div></details>
 
